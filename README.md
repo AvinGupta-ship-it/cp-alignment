@@ -1,0 +1,48 @@
+# cp-alignment
+
+Coincident-peak transmission cost allocation and large-load flexibility in ERCOT after the
+change from four to twelve coincident peaks (PUCT Project No. 58000).
+
+The repository contains two Python packages and one study workflow:
+
+- `packages/cpalloc`: clause-traceable peak selection, billing determinants, large load
+  minimum billing demand, revenue allocation, retail pass-through and incentive density.
+- `packages/cpflex`: data acquisition and parsing, peak reconstruction, forecasting,
+  facility decisions, aggregation and incidence.
+- `studies/ercot12cp`: experiment drivers, validation checks, figures and tables.
+
+The research design is in `RESEARCH_MANUAL.md`; rule texts and interpretations are indexed
+in `docs/specs/REGULATORY_REGISTER.md`, and data sources in `docs/specs/DATA_CONTRACTS.md`.
+Rule specifications are under `specs/rules/`.
+
+## Setup
+
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install -e packages/cpalloc -e packages/cpflex
+pip install pytest hypothesis ruff mypy
+```
+
+## Data
+
+All inputs are public. Files are downloaded to `data/raw/<source>/` and recorded with
+SHA-256 digests in `data/raw/MANIFEST.jsonl`:
+
+```bash
+python -m cpflex.data.acquire R-01 R-03 R-04 R-06 R-15 DS-01 DS-02 DS-03 DS-04 DS-05 \
+    DS-07 DS-11 DS-12 DS-14 --root .
+```
+
+## Checks
+
+```bash
+pytest packages/cpalloc/tests                       # 200 examples per property
+HYPOTHESIS_PROFILE=full pytest packages/cpalloc/tests   # 10,000 examples per property
+python studies/ercot12cp/checks/component_a_reproduction.py --root .
+```
+
+The reproduction check writes `results/validation/component_a.json` and two CSV tables.
+
+## License
+
+Code: BSD-3-Clause (`LICENSE`).
