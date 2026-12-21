@@ -1,0 +1,552 @@
+{
+  "check": "component_a_reproduction",
+  "acceptance": {
+    "dsp_average_tolerance_mw": 5e-07,
+    "rate_tolerance_usd_per_kw_yr": 0.01
+  },
+  "four_cp": [
+    {
+      "year": 2002,
+      "file": "2002_4CP_revised.xls",
+      "n_dsp": 124,
+      "interval_labels": {
+        "6": null,
+        "7": null,
+        "8": null,
+        "9": null
+      },
+      "engine_peakset_used": false,
+      "dsp_average_max_abs_err_mw": 0.0,
+      "ercot_monthly_total_max_abs_err_mw": 5.093170329928398e-11,
+      "ercot_average_published_mw": 53520.537100000045,
+      "ercot_average_reproduced_mw": 53520.5371,
+      "ercot_average_abs_err_mw": 4.3655745685100555e-11
+    },
+    {
+      "year": 2003,
+      "file": "20034CP3.xls",
+      "n_dsp": 124,
+      "interval_labels": {
+        "6": null,
+        "7": null,
+        "8": null,
+        "9": null
+      },
+      "engine_peakset_used": false,
+      "dsp_average_max_abs_err_mw": 0.0,
+      "ercot_monthly_total_max_abs_err_mw": 4.3655745685100555e-11,
+      "ercot_average_published_mw": 54786.34860000003,
+      "ercot_average_reproduced_mw": 54786.348600000005,
+      "ercot_average_abs_err_mw": 2.1827872842550278e-11
+    },
+    {
+      "year": 2004,
+      "file": "20044CP.xls",
+      "n_dsp": 125,
+      "interval_labels": {
+        "6": null,
+        "7": null,
+        "8": null,
+        "9": null
+      },
+      "engine_peakset_used": false,
+      "dsp_average_max_abs_err_mw": 0.0,
+      "ercot_monthly_total_max_abs_err_mw": 4.3655745685100555e-11,
+      "ercot_average_published_mw": 56041.37379999997,
+      "ercot_average_reproduced_mw": 56041.373799999994,
+      "ercot_average_abs_err_mw": 2.1827872842550278e-11
+    },
+    {
+      "year": 2005,
+      "file": "Attch_A_2005_4CP_REVISED.xls",
+      "n_dsp": 124,
+      "interval_labels": {
+        "6": null,
+        "7": null,
+        "8": null,
+        "9": null
+      },
+      "engine_peakset_used": false,
+      "dsp_average_max_abs_err_mw": 0.0,
+      "ercot_monthly_total_max_abs_err_mw": 2.1827872842550278e-11,
+      "ercot_average_published_mw": 58858.28210000005,
+      "ercot_average_reproduced_mw": 58858.28210000001,
+      "ercot_average_abs_err_mw": 3.637978807091713e-11
+    },
+    {
+      "year": 2006,
+      "file": "FILING_20064CP.xls",
+      "n_dsp": 124,
+      "interval_labels": {
+        "6": "6/13/2006 16:15",
+        "7": "7/17/2006 16:30",
+        "8": "8/17/2006 17:00",
+        "9": "9/1/2006 16:30"
+      },
+      "engine_peakset_used": true,
+      "dsp_average_max_abs_err_mw": 0.0,
+      "ercot_monthly_total_max_abs_err_mw": 3.637978807091713e-11,
+      "ercot_average_published_mw": 59611.096099999995,
+      "ercot_average_reproduced_mw": 59611.0961,
+      "ercot_average_abs_err_mw": 7.275957614183426e-12
+    },
+    {
+      "year": 2007,
+      "file": "FILING_20074CP_revised_February_2008.xls",
+      "n_dsp": 124,
+      "interval_labels": {
+        "6": "6/19/2007 16:45",
+        "7": "7/12/2007 16:30",
+        "8": "8/13/2007 15:30",
+        "9": "9/7/2007 16:00"
+      },
+      "engine_peakset_used": true,
+      "dsp_average_max_abs_err_mw": 0.0,
+      "ercot_monthly_total_max_abs_err_mw": 5.820766091346741e-11,
+      "ercot_average_published_mw": 57650.014899999966,
+      "ercot_average_reproduced_mw": 57650.01489999999,
+      "ercot_average_abs_err_mw": 2.1827872842550278e-11
+    },
+    {
+      "year": 2008,
+      "file": "FILING_20084CP_revised_January_2009.xls",
+      "n_dsp": 125,
+      "interval_labels": {
+        "6": "6/16/2008 16:45",
+        "7": "7/31/2008 16:45",
+        "8": "8/4/2008 17:00",
+        "9": "9/2/2008 16:45"
+      },
+      "engine_peakset_used": true,
+      "dsp_average_max_abs_err_mw": 0.0,
+      "ercot_monthly_total_max_abs_err_mw": 2.9103830456733704e-11,
+      "ercot_average_published_mw": 59819.39989999998,
+      "ercot_average_reproduced_mw": 59819.39990000001,
+      "ercot_average_abs_err_mw": 2.9103830456733704e-11
+    },
+    {
+      "year": 2009,
+      "file": "FILING_20094CP_revised_January_2009.xls",
+      "n_dsp": 123,
+      "interval_labels": {
+        "6": "6/25/2009 16:15",
+        "7": "7/13/2009 17:00",
+        "8": "8/5/2009 16:00",
+        "9": "9/3/2009 16:00"
+      },
+      "engine_peakset_used": true,
+      "dsp_average_max_abs_err_mw": 0.0,
+      "ercot_monthly_total_max_abs_err_mw": 3.637978807091713e-11,
+      "ercot_average_published_mw": 60858.33140000015,
+      "ercot_average_reproduced_mw": 60858.33140000014,
+      "ercot_average_abs_err_mw": 7.275957614183426e-12
+    },
+    {
+      "year": 2010,
+      "file": "Filing_2010_4CP_revised__January_2011.xls",
+      "n_dsp": 124,
+      "interval_labels": {
+        "6": "6/21/2010 16:45",
+        "7": "7/16/2010 16:30",
+        "8": "8/23/2010 16:00",
+        "9": "9/14/2010 16:45"
+      },
+      "engine_peakset_used": true,
+      "dsp_average_max_abs_err_mw": 0.0,
+      "ercot_monthly_total_max_abs_err_mw": 2.1827872842550278e-11,
+      "ercot_average_published_mw": 61368.962621,
+      "ercot_average_reproduced_mw": 61368.962621000006,
+      "ercot_average_abs_err_mw": 7.275957614183426e-12
+    },
+    {
+      "year": 2011,
+      "file": "rpt.00013037.0000000000000000.20111129.090457.4CP20111129.xls",
+      "n_dsp": 125,
+      "interval_labels": {
+        "6": "6/15/2011 17:00",
+        "7": "7/27/2011 16:30",
+        "8": "8/03/2011 17:00",
+        "9": "9/02/2011 16:30"
+      },
+      "engine_peakset_used": true,
+      "dsp_average_max_abs_err_mw": 0.0,
+      "ercot_monthly_total_max_abs_err_mw": 2.9103830456733704e-11,
+      "ercot_average_published_mw": 64992.45208299997,
+      "ercot_average_reproduced_mw": 64992.45208299999,
+      "ercot_average_abs_err_mw": 2.1827872842550278e-11
+    },
+    {
+      "year": 2012,
+      "file": "rpt.00013037.0000000000000000.20121127.095944000.4CP20121126.xls",
+      "n_dsp": 126,
+      "interval_labels": {
+        "6": "6/26/2012 16:30",
+        "7": "7/31/2012 17:00",
+        "8": "8/01/2012 17:00",
+        "9": "9/05/2012 17:00"
+      },
+      "engine_peakset_used": true,
+      "dsp_average_max_abs_err_mw": 0.0,
+      "ercot_monthly_total_max_abs_err_mw": 5.820766091346741e-11,
+      "ercot_average_published_mw": 66014.37589500002,
+      "ercot_average_reproduced_mw": 66014.37589500005,
+      "ercot_average_abs_err_mw": 2.9103830456733704e-11
+    },
+    {
+      "year": 2013,
+      "file": "ERCOT_Four_Coincident_Peak_Calculations_2013.xls",
+      "n_dsp": 127,
+      "interval_labels": {
+        "6": "6/27/2013 17:00",
+        "7": "7/31/2013 17:00",
+        "8": "8/07/2013 16:45",
+        "9": "9/03/2013 16:45"
+      },
+      "engine_peakset_used": true,
+      "dsp_average_max_abs_err_mw": 0.0,
+      "ercot_monthly_total_max_abs_err_mw": 1.4551915228366852e-11,
+      "ercot_average_published_mw": 65120.709538999996,
+      "ercot_average_reproduced_mw": 65120.709539,
+      "ercot_average_abs_err_mw": 7.275957614183426e-12
+    },
+    {
+      "year": 2014,
+      "file": "ERCOT__FourCoincidentPeakLoadCalculation2014Amendment.xls",
+      "n_dsp": 128,
+      "interval_labels": {
+        "6": "6/30/2014 16:30",
+        "7": "7/21/2014 16:45",
+        "8": "8/25/2014 17:00",
+        "9": "9/10/2014 17:00"
+      },
+      "engine_peakset_used": true,
+      "dsp_average_max_abs_err_mw": 0.0,
+      "ercot_monthly_total_max_abs_err_mw": 0.0,
+      "ercot_average_published_mw": 63680.709638,
+      "ercot_average_reproduced_mw": 63680.709638,
+      "ercot_average_abs_err_mw": 0.0
+    },
+    {
+      "year": 2015,
+      "file": "ERCOTFourCoincidentPeakLoadCalculation2015.xls",
+      "n_dsp": 130,
+      "interval_labels": {
+        "6": "6/10/2015 16:45",
+        "7": "7/30/2015 16:45",
+        "8": "8/10/2015 17:00",
+        "9": "9/08/2015 16:30"
+      },
+      "engine_peakset_used": true,
+      "dsp_average_max_abs_err_mw": 0.0,
+      "ercot_monthly_total_max_abs_err_mw": 0.0,
+      "ercot_average_published_mw": 66036.438635,
+      "ercot_average_reproduced_mw": 66036.438635,
+      "ercot_average_abs_err_mw": 0.0
+    },
+    {
+      "year": 2016,
+      "file": "ERCOTFourCoincidentPeakLoadCalculation2016.xls",
+      "n_dsp": 133,
+      "interval_labels": {
+        "6": "6/15/2016 17:00",
+        "7": "7/14/2016 16:30",
+        "8": "8/11/2016 16:30",
+        "9": "9/19/2016 16:15"
+      },
+      "engine_peakset_used": true,
+      "dsp_average_max_abs_err_mw": 0.0,
+      "ercot_monthly_total_max_abs_err_mw": 0.0,
+      "ercot_average_published_mw": 67690.205595,
+      "ercot_average_reproduced_mw": 67690.205595,
+      "ercot_average_abs_err_mw": 0.0
+    },
+    {
+      "year": 2017,
+      "file": "ERCOTFourCoincidentPeakLoadCalculation2017.xlsx",
+      "n_dsp": 134,
+      "interval_labels": {
+        "6": "6/23/2017 16:45",
+        "7": "7/28/2017 17:00",
+        "8": "8/16/2017 17:00",
+        "9": "9/20/2017 16:45"
+      },
+      "engine_peakset_used": true,
+      "dsp_average_max_abs_err_mw": 0.0,
+      "ercot_monthly_total_max_abs_err_mw": 0.0,
+      "ercot_average_published_mw": 67273.101059,
+      "ercot_average_reproduced_mw": 67273.10105900001,
+      "ercot_average_abs_err_mw": 1.4551915228366852e-11
+    },
+    {
+      "year": 2018,
+      "file": "ERCOTFourCoincidentPeakLoadCalculation2018.xlsx",
+      "n_dsp": 130,
+      "interval_labels": {
+        "6": "6/27/2018 17:00",
+        "7": "7/19/2018 17:00",
+        "8": "8/23/2018 16:45",
+        "9": "9/19/2018 16:30"
+      },
+      "engine_peakset_used": true,
+      "dsp_average_max_abs_err_mw": 0.0,
+      "ercot_monthly_total_max_abs_err_mw": 0.0,
+      "ercot_average_published_mw": 69368.963513,
+      "ercot_average_reproduced_mw": 69368.963513,
+      "ercot_average_abs_err_mw": 0.0
+    },
+    {
+      "year": 2019,
+      "file": "ERCOTFourCoincidentPeakLoadCalculation2019.xlsx",
+      "n_dsp": 132,
+      "interval_labels": {
+        "6": "6/19/2019 17:00",
+        "7": "7/30/2019 16:30",
+        "8": "8/12/2019 17:00",
+        "9": "9/06/2019 16:45"
+      },
+      "engine_peakset_used": true,
+      "dsp_average_max_abs_err_mw": 0.0,
+      "ercot_monthly_total_max_abs_err_mw": 0.0,
+      "ercot_average_published_mw": 70980.872405,
+      "ercot_average_reproduced_mw": 70980.87240525,
+      "ercot_average_abs_err_mw": 2.500019036233425e-07
+    },
+    {
+      "year": 2020,
+      "file": "ERCOTFourCoincidentPeakLoadCalculation2020.xlsx",
+      "n_dsp": 134,
+      "interval_labels": {
+        "6": "6/08/2020 17:45",
+        "7": "7/13/2020 16:45",
+        "8": "8/13/2020 16:45",
+        "9": "9/01/2020 14:30"
+      },
+      "engine_peakset_used": true,
+      "dsp_average_max_abs_err_mw": 0.0,
+      "ercot_monthly_total_max_abs_err_mw": 0.0,
+      "ercot_average_published_mw": 70488.327697,
+      "ercot_average_reproduced_mw": 70488.327697,
+      "ercot_average_abs_err_mw": 0.0
+    },
+    {
+      "year": 2023,
+      "file": "4CP20231127_961277079.zip",
+      "n_dsp": 142,
+      "interval_labels": {
+        "6": "6/27/2023 17:00",
+        "7": "7/31/2023 17:00",
+        "8": "8/10/2023 17:00",
+        "9": "9/08/2023 16:45"
+      },
+      "engine_peakset_used": true,
+      "dsp_average_max_abs_err_mw": 0.0,
+      "ercot_monthly_total_max_abs_err_mw": 0.0,
+      "ercot_average_published_mw": 83556.845922,
+      "ercot_average_reproduced_mw": 83556.84592200001,
+      "ercot_average_abs_err_mw": 1.4551915228366852e-11
+    },
+    {
+      "year": 2024,
+      "file": "4CP20241125_1055377059.zip",
+      "n_dsp": 142,
+      "interval_labels": {
+        "6": "6/30/2024 17:45",
+        "7": "7/1/2024 17:00",
+        "8": "8/20/2024 17:00",
+        "9": "9/20/2024 16:00"
+      },
+      "engine_peakset_used": true,
+      "dsp_average_max_abs_err_mw": 0.0,
+      "ercot_monthly_total_max_abs_err_mw": 1.4551915228366852e-11,
+      "ercot_average_published_mw": 81042.656556,
+      "ercot_average_reproduced_mw": 81042.656556,
+      "ercot_average_abs_err_mw": 0.0
+    },
+    {
+      "year": 2025,
+      "file": "4CP20251124_1164129560.zip",
+      "n_dsp": 150,
+      "interval_labels": {
+        "6": "6/19/2025 17:00",
+        "7": "7/30/2025 17:00",
+        "8": "8/18/2025 17:00",
+        "9": "9/04/2025 17:30"
+      },
+      "engine_peakset_used": true,
+      "dsp_average_max_abs_err_mw": 0.0,
+      "ercot_monthly_total_max_abs_err_mw": 0.0,
+      "ercot_average_published_mw": 80859.771132,
+      "ercot_average_reproduced_mw": 80859.771132,
+      "ercot_average_abs_err_mw": 0.0
+    },
+    {
+      "year": 2026,
+      "file": "4CP20261130_1304948690.zip",
+      "n_dsp": 154,
+      "interval_labels": {
+        "6": "6/18/2026 17:00",
+        "7": "7/22/2026 17:30",
+        "8": "8/24/2026 17:00",
+        "9": "9/12/2026 16:45"
+      },
+      "engine_peakset_used": true,
+      "dsp_average_max_abs_err_mw": 0.0,
+      "ercot_monthly_total_max_abs_err_mw": 0.0,
+      "ercot_average_published_mw": 88020.662468,
+      "ercot_average_reproduced_mw": 88020.662468,
+      "ercot_average_abs_err_mw": 0.0
+    }
+  ],
+  "unparsed_files": [
+    {
+      "file": "20054CP.xls",
+      "reason": "20054CP.xls: no title with a year"
+    },
+    {
+      "file": "20054CP2.xls",
+      "reason": "20054CP2.xls: no title with a year"
+    },
+    {
+      "file": "4CPCAL200003262001.xls",
+      "reason": "4CPCAL200003262001.xls: no header row with June-September columns"
+    },
+    {
+      "file": "4CPCAL-12012001.xls",
+      "reason": "4CPCAL-12012001.xls: no total row"
+    },
+    {
+      "file": "4CPCalc-rev10112002.xls",
+      "reason": "4CPCalc-rev10112002.xls: no total row"
+    },
+    {
+      "file": "4CPCalc-rev03252002.xls",
+      "reason": "4CPCalc-rev03252002.xls: no total row"
+    },
+    {
+      "file": "4CPCAL-12202001.xls",
+      "reason": "4CPCAL-12202001.xls: no total row"
+    },
+    {
+      "file": "2001_4CP_Attachment_A_Revised_11.04.02.xls",
+      "reason": "2001_4CP_Attachment_A_Revised_11.04.02.xls: no total row"
+    },
+    {
+      "file": "994CPCALFiled.xls",
+      "reason": "994CPCALFiled.xls: no header row with June-September columns"
+    },
+    {
+      "file": "994CPCAL2.xls",
+      "reason": "994CPCAL2.xls: no header row with June-September columns"
+    },
+    {
+      "file": "994CPCAL1.xls",
+      "reason": "994CPCAL1.xls: no header row with June-September columns"
+    }
+  ],
+  "rates": [
+    {
+      "matrix": "Attachment C - 2023 NetWhPmt Final Matrix A.xlsx",
+      "measurement_year": 2022,
+      "total_tcos_usd": 4828272818.223499,
+      "total_dsp_4cp_kw": 76713857.88300003,
+      "dsp_4cp_column_sum_kw": 76713857.883,
+      "postage_stamp_published": 67.29803229200002,
+      "sum_of_tsp_access_fees": 67.298032292,
+      "sum_of_fees_minus_published": -1.4210854715202004e-14,
+      "tcos_over_current_4cp": 62.93873038672268,
+      "tcos_over_current_4cp_minus_published": -4.359301905277334,
+      "charges_at_published_rate_minus_tcos_usd": 334418866.83053493,
+      "n_tsp_with_rates": 42,
+      "n_tsp_denominator_matched": 19,
+      "max_abs_rate_error_at_nearest_official_4cp": 0.36604433330724717,
+      "n_tsp_within_0p01_at_nearest": 32
+    },
+    {
+      "matrix": "Attachment D - 2023 NetWhPmt Final Matrix B.xlsx",
+      "measurement_year": 2022,
+      "total_tcos_usd": 4828272818.223499,
+      "total_dsp_4cp_kw": 76848305.68800002,
+      "dsp_4cp_column_sum_kw": 76848305.688,
+      "postage_stamp_published": 67.29803229200002,
+      "sum_of_tsp_access_fees": 67.298032292,
+      "sum_of_fees_minus_published": -1.4210854715202004e-14,
+      "tcos_over_current_4cp": 62.82861769036297,
+      "tcos_over_current_4cp_minus_published": -4.469414601637048,
+      "charges_at_published_rate_minus_tcos_usd": 343466939.55301285,
+      "n_tsp_with_rates": 42,
+      "n_tsp_denominator_matched": 19,
+      "max_abs_rate_error_at_nearest_official_4cp": 0.36604433330724717,
+      "n_tsp_within_0p01_at_nearest": 32
+    },
+    {
+      "matrix": "MNoon Final Matrix v2.xlsx",
+      "measurement_year": 2023,
+      "total_tcos_usd": 5053858246.7,
+      "total_dsp_4cp_kw": 83685241.4345,
+      "dsp_4cp_column_sum_kw": 83685241.43450001,
+      "postage_stamp_published": 66.756998344,
+      "sum_of_tsp_access_fees": 66.756998344,
+      "sum_of_fees_minus_published": 0.0,
+      "tcos_over_current_4cp": 60.39127282264733,
+      "tcos_over_current_4cp_minus_published": -6.365725521352665,
+      "charges_at_published_rate_minus_tcos_usd": 532717277.1601572,
+      "n_tsp_with_rates": 41,
+      "n_tsp_denominator_matched": 24,
+      "max_abs_rate_error_at_nearest_official_4cp": 0.17495558887649387,
+      "n_tsp_within_0p01_at_nearest": 35
+    },
+    {
+      "matrix": "Final Staff Matrix GH DL.xlsx",
+      "measurement_year": 2024,
+      "total_tcos_usd": 5446864794.7,
+      "total_dsp_4cp_kw": 81042656.55599998,
+      "dsp_4cp_column_sum_kw": 81042656.556,
+      "postage_stamp_published": 68.54730054399998,
+      "sum_of_tsp_access_fees": 68.547300544,
+      "sum_of_fees_minus_published": 1.4210854715202004e-14,
+      "tcos_over_current_4cp": 67.20985004898316,
+      "tcos_over_current_4cp_minus_published": -1.3374504950168244,
+      "charges_at_published_rate_minus_tcos_usd": 108390541.12830257,
+      "n_tsp_with_rates": 46,
+      "n_tsp_denominator_matched": 33,
+      "max_abs_rate_error_at_nearest_official_4cp": 0.0675334418384721,
+      "n_tsp_within_0p01_at_nearest": 42
+    },
+    {
+      "matrix": "Attachment C - 59080 Final Matrix A.xlsx",
+      "measurement_year": 2025,
+      "total_tcos_usd": 6055595814.67,
+      "total_dsp_4cp_kw": 80859771.13200004,
+      "dsp_4cp_column_sum_kw": 80859771.132,
+      "postage_stamp_published": 75.52726962999999,
+      "sum_of_tsp_access_fees": 75.52726962999999,
+      "sum_of_fees_minus_published": 0.0,
+      "tcos_over_current_4cp": 74.89009342834404,
+      "tcos_over_current_4cp_minus_published": -0.6371762016559472,
+      "charges_at_published_rate_minus_tcos_usd": 51521921.83665371,
+      "n_tsp_with_rates": 46,
+      "n_tsp_denominator_matched": 35,
+      "max_abs_rate_error_at_nearest_official_4cp": 0.0675334418384721,
+      "n_tsp_within_0p01_at_nearest": 44
+    },
+    {
+      "matrix": "Attachment D - 59080 Final Matrix B.xlsx",
+      "measurement_year": 2025,
+      "total_tcos_usd": 6055595814.67,
+      "total_dsp_4cp_kw": 80874021.13200004,
+      "dsp_4cp_column_sum_kw": 80874021.132,
+      "postage_stamp_published": 75.52726962999999,
+      "sum_of_tsp_access_fees": 75.52726962999999,
+      "sum_of_fees_minus_published": 0.0,
+      "tcos_over_current_4cp": 74.87689779621871,
+      "tcos_over_current_4cp_minus_published": -0.6503718337812785,
+      "charges_at_published_rate_minus_tcos_usd": 52598185.428881645,
+      "n_tsp_with_rates": 46,
+      "n_tsp_denominator_matched": 35,
+      "max_abs_rate_error_at_nearest_official_4cp": 0.0675334418384721,
+      "n_tsp_within_0p01_at_nearest": 44
+    }
+  ],
+  "dsp_average_all_within_tolerance": true,
+  "ercot_average_all_within_tolerance": true
+}

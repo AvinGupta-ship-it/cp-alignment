@@ -1,0 +1,264 @@
+nearest_official_4cp,rate_error_at_nearest_usd_per_kw_yr,matrix,entity,source_docket,tcos_usd,access_fee_usd_per_kw_yr,implied_denominator_kw,matching_official_4cp
+ercot_4cp_2019,0.18677162091027455,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,AEP Texas,53917,636667096.0,8.782787,72490326.36223558,
+ercot_4cp_2019,0.02654518157906116,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,Austin Energy,53235,90483944.7,1.24822,72490382.06405921,
+ercot_4cp_2019,3.095811016567973e-07,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,Bandera Electric Coop,51420,5640517.0,0.079465,70981148.93349274,ercot_4cp_2019
+ercot_4cp_2019,8.015431873786838e-09,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,Brazos Electric Coop,51019,134150563.0,1.8899537,70980872.70603508,ercot_4cp_2019
+ercot_4cp_2019,-8.444096693213665e-05,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,Brownsville Public Utilities Board,51536,9851333.0,0.138873,70937712.87435283,
+ercot_4cp_2019,-1.6013776149570447e-07,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,Bryan Texas Utilities,51623,36291373.0,0.511284,70980850.17328921,ercot_4cp_2019
+ercot_4cp_2019,0.15165871975973477,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,CenterPoint Energy Houston Electric,54045,516975323.0,7.131646,72490323.13157439,
+ercot_4cp_2019,-2.2094678085293057e-07,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,Cherokee County Electric Coop,51535,205261.0,0.002892,70975449.51590595,ercot_4cp_2019
+ercot_4cp_2016,5.9121161256114885e-05,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,"College Station, City of",46847,3744319.0,0.0552564,67762630.21116106,
+ercot_4cp_2019,0.020965649431516797,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,"Cross Texas Transmission, LLC",53894,71468912.0,0.98591,72490300.33167328,
+ercot_4cp_2019,-2.956440312579939e-07,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,Deep East Texas Electric Coop,51562,148471.0,0.002092,70970841.3001912,ercot_4cp_2019
+ercot_4cp_2019,-0.0005132011557792415,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,Denton Municipal Electric,52449,59752472.0,0.8423241,70937626.0277962,
+ercot_4cp_2018,4.2610985681590385e-07,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,East Texas Electric Coop,50295,244902.0,0.00353,69377337.11048159,ercot_4cp_2018
+ercot_4cp_2019,0.09466620695026773,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,Electric Transmission Texas,54502,322700000.0,4.451629,72490317.58935887,
+ercot_4cp_2018,-2.561378979327837e-07,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,Fannin Electric Coop,50218,152039.0,0.002192,69360857.66423358,ercot_4cp_2018
+ercot_4cp_2016,-2.766367147299942e-07,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,Farmers Electric Coop,47470,670182.0,0.009901,67688314.31168568,ercot_4cp_2016
+ercot_4cp_2018,3.282171822669225e-07,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,Floresville Electric Power System,50205,446967.0,0.006443,69372497.28387398,ercot_4cp_2018
+ercot_4cp_2020,0.00037887125215507744,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,Garland Power and Light,51798,64090798.0,0.908861,70517711.72929634,
+ercot_4cp_2019,-2.57555664935627e-06,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,GEUS (Formerly Greenville),51556,3206733.0,0.04518,70976826.02921647,
+ercot_4cp_2019,-6.202862690463107e-05,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,Golden Spread Electric Coop,52828,7232452.0,0.101955,70937688.19577265,
+ercot_4cp_2019,9.48421586231818e-08,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,Grayson-Collin Electric Coop,51464,1613260.0,0.022728,70981168.60260472,ercot_4cp_2019
+ercot_4cp_2019,0.0004819392661547517,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,Houston County Electric Coop,53652,1642777.0,0.022662,72490380.37242961,
+ercot_4cp_2018,-2.9788719923835166e-07,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,Lamar County Electric Coop,50036,286820.0,0.004135,69363966.1426844,ercot_4cp_2018
+ercot_4cp_2019,-0.0008273901914890303,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,Lone Star Transmission,52480,96384686.0,1.358724,70937648.85289434,
+ercot_4cp_2017,-0.023052711357218314,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,Lower Colorado River Authority,54038 & 54126,555155248.0,8.2753146,67085697.01990545,
+ercot_4cp_2019,-0.0003536071053922285,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,Lubbock Power & Light,52390,40879048.0,0.57627,70937317.57683031,
+ercot_4cp_2018,-6.155959421556834e-08,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,Lyntegar Electric Coop,49943,788374.0,0.011365,69368587.76946767,ercot_4cp_2018
+ercot_4cp_2019,0.36604433330724717,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,Oncor Electric Delivery,53145,1247772772.0,17.212955892,72490325.30083475,
+ercot_4cp_2017,-2.061180878065727e-05,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,Oncor NTU,48929 & 49519,217044577.52350003,3.226341,67272671.27792753,
+ercot_4cp_2019,0.016702936830416237,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,Rayburn Country,54389,56936990.0,0.7854426,72490325.8366684,
+ercot_4cp_2018,-3.115409770090838e-07,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,Rio Grande Electric Coop,50302,683887.0,0.009859,69366771.47783752,ercot_4cp_2018
+ercot_4cp_2019,1.4562932415529417e-07,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,San Antonio City Public Service,51550,218926670.0,3.084305,70980875.7564508,ercot_4cp_2019
+ercot_4cp_2019,-8.999823662009243e-08,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,San Bernard Electric Coop,50732,4050872.0,0.05707,70980760.46959874,ercot_4cp_2019
+ercot_4cp_2018,4.307260549098191e-07,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,San Miguel Electric Coop,49900,1422163.0,0.020501,69370420.95507537,ercot_4cp_2018
+ercot_4cp_2019,-0.00034321675062798374,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,Sharyland Utilities (TDSP),51611,39968817.0,0.563436,70937634.44295359,
+ercot_4cp_2019,-0.0007872684773109206,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,South Texas Electric Coop,52720,91618542.0,1.291537,70937605.3492854,
+ercot_4cp_2018,-1.280731383759533e-07,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,Southwest Texas Electric Coop,50201,65961.0,0.000951,69359621.4511041,ercot_4cp_2018
+ercot_4cp_2019,4.796979568011395e-06,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,Texas Municipal Power Agency,51439,30910381.0,0.43547,70981654.30454451,
+ercot_4cp_2019,0.03608694071079954,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,Texas-New Mexico Power Company,53856,123012332.0,1.696948,72490336.76930584,
+ercot_4cp_2017,4.499325058082704e-07,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,Trinity Valley Electric Coop,48828,720727.0,0.010713,67275926.44450668,ercot_4cp_2017
+ercot_4cp_2019,-2.2085805039917354e-07,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,Wood County Electric Coop,51546,134777.0,0.001899,70972617.16692996,ercot_4cp_2019
+ercot_4cp_2014,-0.02246960765107664,Attachment C - 2023 NetWhPmt Final Matrix A.xlsx,"Wind Energy Transmission Texas, LLC","44746, 48127, 48874",89569554.0,1.4290109999999998,62679401.348205164,
+ercot_4cp_2019,0.18677162091027455,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,AEP Texas,53917,636667096.0,8.782787,72490326.36223558,
+ercot_4cp_2019,0.02654518157906116,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,Austin Energy,53235,90483944.7,1.24822,72490382.06405921,
+ercot_4cp_2019,3.095811016567973e-07,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,Bandera Electric Coop,51420,5640517.0,0.079465,70981148.93349274,ercot_4cp_2019
+ercot_4cp_2019,8.015431873786838e-09,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,Brazos Electric Coop,51019,134150563.0,1.8899537,70980872.70603508,ercot_4cp_2019
+ercot_4cp_2019,-8.444096693213665e-05,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,Brownsville Public Utilities Board,51536,9851333.0,0.138873,70937712.87435283,
+ercot_4cp_2019,-1.6013776149570447e-07,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,Bryan Texas Utilities,51623,36291373.0,0.511284,70980850.17328921,ercot_4cp_2019
+ercot_4cp_2019,0.15165871975973477,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,CenterPoint Energy Houston Electric,54045,516975323.0,7.131646,72490323.13157439,
+ercot_4cp_2019,-2.2094678085293057e-07,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,Cherokee County Electric Coop,51535,205261.0,0.002892,70975449.51590595,ercot_4cp_2019
+ercot_4cp_2016,5.9121161256114885e-05,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,"College Station, City of",46847,3744319.0,0.0552564,67762630.21116106,
+ercot_4cp_2019,0.020965649431516797,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,"Cross Texas Transmission, LLC",53894,71468912.0,0.98591,72490300.33167328,
+ercot_4cp_2019,-2.956440312579939e-07,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,Deep East Texas Electric Coop,51562,148471.0,0.002092,70970841.3001912,ercot_4cp_2019
+ercot_4cp_2019,-0.0005132011557792415,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,Denton Municipal Electric,52449,59752472.0,0.8423241,70937626.0277962,
+ercot_4cp_2018,4.2610985681590385e-07,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,East Texas Electric Coop,50295,244902.0,0.00353,69377337.11048159,ercot_4cp_2018
+ercot_4cp_2019,0.09466620695026773,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,Electric Transmission Texas,54502,322700000.0,4.451629,72490317.58935887,
+ercot_4cp_2018,-2.561378979327837e-07,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,Fannin Electric Coop,50218,152039.0,0.002192,69360857.66423358,ercot_4cp_2018
+ercot_4cp_2016,-2.766367147299942e-07,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,Farmers Electric Coop,47470,670182.0,0.009901,67688314.31168568,ercot_4cp_2016
+ercot_4cp_2018,3.282171822669225e-07,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,Floresville Electric Power System,50205,446967.0,0.006443,69372497.28387398,ercot_4cp_2018
+ercot_4cp_2020,0.00037887125215507744,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,Garland Power and Light,51798,64090798.0,0.908861,70517711.72929634,
+ercot_4cp_2019,-2.57555664935627e-06,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,GEUS (Formerly Greenville),51556,3206733.0,0.04518,70976826.02921647,
+ercot_4cp_2019,-6.202862690463107e-05,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,Golden Spread Electric Coop,52828,7232452.0,0.101955,70937688.19577265,
+ercot_4cp_2019,9.48421586231818e-08,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,Grayson-Collin Electric Coop,51464,1613260.0,0.022728,70981168.60260472,ercot_4cp_2019
+ercot_4cp_2019,0.0004819392661547517,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,Houston County Electric Coop,53652,1642777.0,0.022662,72490380.37242961,
+ercot_4cp_2018,-2.9788719923835166e-07,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,Lamar County Electric Coop,50036,286820.0,0.004135,69363966.1426844,ercot_4cp_2018
+ercot_4cp_2019,-0.0008273901914890303,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,Lone Star Transmission,52480,96384686.0,1.358724,70937648.85289434,
+ercot_4cp_2017,-0.023052711357218314,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,Lower Colorado River Authority,54038 & 54126,555155248.0,8.2753146,67085697.01990545,
+ercot_4cp_2019,-0.0003536071053922285,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,Lubbock Power & Light,52390,40879048.0,0.57627,70937317.57683031,
+ercot_4cp_2018,-6.155959421556834e-08,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,Lyntegar Electric Coop,49943,788374.0,0.011365,69368587.76946767,ercot_4cp_2018
+ercot_4cp_2019,0.36604433330724717,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,Oncor Electric Delivery,53145,1247772772.0,17.212955892,72490325.30083475,
+ercot_4cp_2017,-2.061180878065727e-05,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,Oncor NTU,48929 & 49519,217044577.52350003,3.226341,67272671.27792753,
+ercot_4cp_2019,0.016702936830416237,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,Rayburn Country,54389,56936990.0,0.7854426,72490325.8366684,
+ercot_4cp_2018,-3.115409770090838e-07,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,Rio Grande Electric Coop,50302,683887.0,0.009859,69366771.47783752,ercot_4cp_2018
+ercot_4cp_2019,1.4562932415529417e-07,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,San Antonio City Public Service,51550,218926670.0,3.084305,70980875.7564508,ercot_4cp_2019
+ercot_4cp_2019,-8.999823662009243e-08,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,San Bernard Electric Coop,50732,4050872.0,0.05707,70980760.46959874,ercot_4cp_2019
+ercot_4cp_2018,4.307260549098191e-07,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,San Miguel Electric Coop,49900,1422163.0,0.020501,69370420.95507537,ercot_4cp_2018
+ercot_4cp_2019,-0.00034321675062798374,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,Sharyland Utilities (TDSP),51611,39968817.0,0.563436,70937634.44295359,
+ercot_4cp_2019,-0.0007872684773109206,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,South Texas Electric Coop,52720,91618542.0,1.291537,70937605.3492854,
+ercot_4cp_2018,-1.280731383759533e-07,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,Southwest Texas Electric Coop,50201,65961.0,0.000951,69359621.4511041,ercot_4cp_2018
+ercot_4cp_2019,4.796979568011395e-06,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,Texas Municipal Power Agency,51439,30910381.0,0.43547,70981654.30454451,
+ercot_4cp_2019,0.03608694071079954,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,Texas-New Mexico Power Company,53856,123012332.0,1.696948,72490336.76930584,
+ercot_4cp_2017,4.499325058082704e-07,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,Trinity Valley Electric Coop,48828,720727.0,0.010713,67275926.44450668,ercot_4cp_2017
+ercot_4cp_2019,-2.2085805039917354e-07,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,Wood County Electric Coop,51546,134777.0,0.001899,70972617.16692996,ercot_4cp_2019
+ercot_4cp_2014,-0.02246960765107664,Attachment D - 2023 NetWhPmt Final Matrix B.xlsx,"Wind Energy Transmission Texas, LLC","44746, 48127, 48874",89569554.0,1.4290109999999998,62679401.348205164,
+matrix_Attachment_C_-_2023_NetWhPmt_Final_Matrix_A,-4.5844920748550066e-08,MNoon Final Matrix v2.xlsx,AEP Texas,55651,679461540.0,8.85709,76713857.48592371,matrix_Attachment_C_-_2023_NetWhPmt_Final_Matrix_A
+ercot_4cp_2019,0.02654518157906116,MNoon Final Matrix v2.xlsx,Austin Energy,53235,90483944.7,1.24822,72490382.06405921,
+ercot_4cp_2019,3.095811016567973e-07,MNoon Final Matrix v2.xlsx,Bandera Electric Coop,51420,5640517.0,0.079465,70981148.93349274,ercot_4cp_2019
+ercot_4cp_2019,8.015431873786838e-09,MNoon Final Matrix v2.xlsx,Brazos Electric Coop,51019,134150563.0,1.8899537,70980872.70603508,ercot_4cp_2019
+ercot_4cp_2019,-8.444096693213665e-05,MNoon Final Matrix v2.xlsx,Brownsville Public Utilities Board,51536,9851333.0,0.138873,70937712.87435283,
+ercot_4cp_2019,0.013885702574381154,MNoon Final Matrix v2.xlsx,Bryan Texas Utilities,54945,38867685.0,0.533694,72827659.67014806,
+matrix_Attachment_C_-_2023_NetWhPmt_Final_Matrix_A,2.1221085244604865e-07,MNoon Final Matrix v2.xlsx,CenterPoint Energy Houston Electric,55383,600657326.0,7.829841,76713859.9621627,matrix_Attachment_C_-_2023_NetWhPmt_Final_Matrix_A
+ercot_4cp_2019,-2.2094678085293057e-07,MNoon Final Matrix v2.xlsx,Cherokee County Electric Coop,51535,205261.0,0.002892,70975449.51590595,ercot_4cp_2019
+ercot_4cp_2016,5.9121161256114885e-05,MNoon Final Matrix v2.xlsx,"College Station, City of",46847,3744319.0,0.0552564,67762630.21116106,
+ercot_4cp_2019,0.020965649431516797,MNoon Final Matrix v2.xlsx,"Cross Texas Transmission, LLC",53894,71468912.0,0.98591,72490300.33167328,
+ercot_4cp_2019,-2.956440312579939e-07,MNoon Final Matrix v2.xlsx,Deep East Texas Electric Coop,51562,148471.0,0.002092,70970841.3001912,ercot_4cp_2019
+matrix_Attachment_D_-_2023_NetWhPmt_Final_Matrix_B,1.4005042209275231e-07,MNoon Final Matrix v2.xlsx,Denton Municipal Electric,56102,25595338.0,0.333063,76848338.00211972,matrix_Attachment_D_-_2023_NetWhPmt_Final_Matrix_B
+ercot_4cp_2018,4.2610985681590385e-07,MNoon Final Matrix v2.xlsx,East Texas Electric Coop,50295,244902.0,0.00353,69377337.11048159,ercot_4cp_2018
+matrix_Attachment_C_-_2023_NetWhPmt_Final_Matrix_A,1.1837684343873889e-07,MNoon Final Matrix v2.xlsx,Electric Transmission Texas,55062,341443878.0,4.450876,76713859.92330499,matrix_Attachment_C_-_2023_NetWhPmt_Final_Matrix_A
+ercot_4cp_2018,-2.561378979327837e-07,MNoon Final Matrix v2.xlsx,Fannin Electric Coop,50218,152039.0,0.002192,69360857.66423358,ercot_4cp_2018
+ercot_4cp_2016,-2.766367147299942e-07,MNoon Final Matrix v2.xlsx,Farmers Electric Coop,47470,670182.0,0.009901,67688314.31168568,ercot_4cp_2016
+ercot_4cp_2018,3.282171822669225e-07,MNoon Final Matrix v2.xlsx,Floresville Electric Power System,50205,446967.0,0.006443,69372497.28387398,ercot_4cp_2018
+ercot_4cp_2020,0.00037887125215507744,MNoon Final Matrix v2.xlsx,Garland Power and Light,51798,64090798.0,0.908861,70517711.72929634,
+ercot_4cp_2019,-2.57555664935627e-06,MNoon Final Matrix v2.xlsx,GEUS (Formerly Greenville),51556,3206733.0,0.04518,70976826.02921647,
+ercot_4cp_2019,-6.202862690463107e-05,MNoon Final Matrix v2.xlsx,Golden Spread Electric Coop,52828,7232452.0,0.101955,70937688.19577265,
+ercot_4cp_2019,9.48421586231818e-08,MNoon Final Matrix v2.xlsx,Grayson-Collin Electric Coop,51464,1613260.0,0.022728,70981168.60260472,ercot_4cp_2019
+ercot_4cp_2019,0.0004819392661547517,MNoon Final Matrix v2.xlsx,Houston County Electric Coop,53652,1642777.0,0.022662,72490380.37242961,
+ercot_4cp_2018,-2.9788719923835166e-07,MNoon Final Matrix v2.xlsx,Lamar County Electric Coop,50036,286820.0,0.004135,69363966.1426844,ercot_4cp_2018
+ercot_4cp_2019,-0.0008273901914890303,MNoon Final Matrix v2.xlsx,Lone Star Transmission,52480,96384686.0,1.358724,70937648.85289434,
+ercot_4cp_2020,0.01391628468570083,MNoon Final Matrix v2.xlsx,Lower Colorado River Authority,"55375, 55927 and 56079",605898061.0,8.5818056,70602631.80512969,
+ercot_4cp_2026,0.17495558887649387,MNoon Final Matrix v2.xlsx,Lubbock Power & Light,"52390, 55439 & 56050",40879048.0,0.28947,141220326.8041593,
+ercot_4cp_2018,-6.155959421556834e-08,MNoon Final Matrix v2.xlsx,Lyntegar Electric Coop,49943,788374.0,0.011365,69368587.76946767,ercot_4cp_2018
+matrix_Attachment_C_-_2023_NetWhPmt_Final_Matrix_A,4.196635927655734e-09,MNoon Final Matrix v2.xlsx,Oncor Electric Delivery,55282,1488366495.0,19.401533644,76713857.89959358,matrix_Attachment_C_-_2023_NetWhPmt_Final_Matrix_A
+matrix_Attachment_C_-_2023_NetWhPmt_Final_Matrix_A,3.192760833492514e-09,MNoon Final Matrix v2.xlsx,Rayburn Country,55466,60803941.0,0.792607,76713858.19201699,matrix_Attachment_C_-_2023_NetWhPmt_Final_Matrix_A
+ercot_4cp_2018,-3.115409770090838e-07,MNoon Final Matrix v2.xlsx,Rio Grande Electric Coop,50302,683887.0,0.009859,69366771.47783752,ercot_4cp_2018
+ercot_4cp_2019,0.0675334418384721,MNoon Final Matrix v2.xlsx,San Antonio City Public Service,54035,230207965.0,3.175706,72490326.56045617,
+ercot_4cp_2019,-8.999823662009243e-08,MNoon Final Matrix v2.xlsx,San Bernard Electric Coop,50732,4050872.0,0.05707,70980760.46959874,ercot_4cp_2019
+ercot_4cp_2018,4.307260549098191e-07,MNoon Final Matrix v2.xlsx,San Miguel Electric Coop,49900,1422163.0,0.020501,69370420.95507537,ercot_4cp_2018
+ercot_4cp_2019,-0.00034321675062798374,MNoon Final Matrix v2.xlsx,Sharyland Utilities (TDSP),51611,39968817.0,0.563436,70937634.44295359,
+ercot_4cp_2019,-0.0007872684773109206,MNoon Final Matrix v2.xlsx,South Texas Electric Coop,52720,91618542.0,1.291537,70937605.3492854,
+ercot_4cp_2018,-1.280731383759533e-07,MNoon Final Matrix v2.xlsx,Southwest Texas Electric Coop,50201,65961.0,0.000951,69359621.4511041,ercot_4cp_2018
+ercot_4cp_2019,4.796979568011395e-06,MNoon Final Matrix v2.xlsx,Texas Municipal Power Agency,51439,30910381.0,0.43547,70981654.30454451,
+matrix_Attachment_C_-_2023_NetWhPmt_Final_Matrix_A,-4.455695683525107e-07,MNoon Final Matrix v2.xlsx,Texas-New Mexico Power Company,55270,146565090.0,1.910543,76713839.99208601,matrix_Attachment_C_-_2023_NetWhPmt_Final_Matrix_A
+ercot_4cp_2017,4.499325058082704e-07,MNoon Final Matrix v2.xlsx,Trinity Valley Electric Coop,48828,720727.0,0.010713,67275926.44450668,ercot_4cp_2017
+ercot_4cp_2019,-2.2085805039917354e-07,MNoon Final Matrix v2.xlsx,Wood County Electric Coop,51546,134777.0,0.001899,70972617.16692996,ercot_4cp_2019
+ercot_4cp_2010,0.00876483406190176,MNoon Final Matrix v2.xlsx,"Wind Energy Transmission Texas, LLC","44746, 48127, 48874 & 54349",80869554.0,1.308995,61779879.98426274,
+matrix_MNoon_Final_Matrix_v2,-3.2476617128907037e-07,Final Staff Matrix GH DL.xlsx,AEP Texas,57309,759516345.0,9.07587,83685238.43995121,matrix_MNoon_Final_Matrix_v2
+ercot_4cp_2019,0.02654518157906116,Final Staff Matrix GH DL.xlsx,Austin Energy,53235,90483944.7,1.24822,72490382.06405921,
+ercot_4cp_2019,3.095811016567973e-07,Final Staff Matrix GH DL.xlsx,Bandera Electric Coop,51420,5640517.0,0.079465,70981148.93349274,ercot_4cp_2019
+matrix_Attachment_D_-_2023_NetWhPmt_Final_Matrix_B,-2.586652394706568e-07,Final Staff Matrix GH DL.xlsx,Bluebonnet Electric Coop,56400,4536643.0,0.059034,76847968.96703593,matrix_Attachment_D_-_2023_NetWhPmt_Final_Matrix_B
+ercot_4cp_2019,8.015431873786838e-09,Final Staff Matrix GH DL.xlsx,Brazos Electric Coop,51019,134150563.0,1.8899537,70980872.70603508,ercot_4cp_2019
+ercot_4cp_2019,-8.444096693213665e-05,Final Staff Matrix GH DL.xlsx,Brownsville Public Utilities Board,51536,9851333.0,0.138873,70937712.87435283,
+ercot_4cp_2019,0.011349808129847427,Final Staff Matrix GH DL.xlsx,Bryan Texas Utilities,54945,38687685.0,0.533694,72490387.75028387,
+matrix_MNoon_Final_Matrix_v2,2.983890325936045e-07,Final Staff Matrix GH DL.xlsx,CenterPoint Energy Houston Electric,57304,663417287.0,7.92753,83685244.58437873,matrix_MNoon_Final_Matrix_v2
+ercot_4cp_2019,-2.2094678085293057e-07,Final Staff Matrix GH DL.xlsx,Cherokee County Electric Coop,51535,205261.0,0.002892,70975449.51590595,ercot_4cp_2019
+ercot_4cp_2019,-4.757412057199151e-05,Final Staff Matrix GH DL.xlsx,"College Station, City of",52728,5875259.0,0.08282,70940099.00990099,
+ercot_4cp_2019,0.020965649431516797,Final Staff Matrix GH DL.xlsx,"Cross Texas Transmission, LLC",53894,71468912.0,0.98591,72490300.33167328,
+ercot_4cp_2019,-2.956440312579939e-07,Final Staff Matrix GH DL.xlsx,Deep East Texas Electric Coop,51562,148471.0,0.002092,70970841.3001912,ercot_4cp_2019
+matrix_Attachment_D_-_2023_NetWhPmt_Final_Matrix_B,1.4005042209275231e-07,Final Staff Matrix GH DL.xlsx,Denton Municipal Electric,56102,25595338.0,0.333063,76848338.00211972,matrix_Attachment_D_-_2023_NetWhPmt_Final_Matrix_B
+ercot_4cp_2018,4.2610985681590385e-07,Final Staff Matrix GH DL.xlsx,East Texas Electric Coop,50295,244902.0,0.00353,69377337.11048159,ercot_4cp_2018
+matrix_MNoon_Final_Matrix_v2,3.1810924294717324e-07,Final Staff Matrix GH DL.xlsx,Electric Transmission Texas,56761,378012957.0,4.51708,83685247.32791981,matrix_MNoon_Final_Matrix_v2
+ercot_4cp_2018,-2.561378979327837e-07,Final Staff Matrix GH DL.xlsx,Fannin Electric Coop,50218,152039.0,0.002192,69360857.66423358,ercot_4cp_2018
+ercot_4cp_2016,-2.766367147299942e-07,Final Staff Matrix GH DL.xlsx,Farmers Electric Coop,47470,670182.0,0.009901,67688314.31168568,ercot_4cp_2016
+ercot_4cp_2018,-1.8195785621950237e-07,Final Staff Matrix GH DL.xlsx,Fayette Electric Coop,55958,66096.0,0.000953,69355718.78279118,ercot_4cp_2018
+ercot_4cp_2018,3.282171822669225e-07,Final Staff Matrix GH DL.xlsx,Floresville Electric Power System,50205,446967.0,0.006443,69372497.28387398,ercot_4cp_2018
+ercot_4cp_2020,0.00037887125215507744,Final Staff Matrix GH DL.xlsx,"Garland, City of",51798,64090798.0,0.908861,70517711.72929634,
+matrix_Attachment_D_-_2023_NetWhPmt_Final_Matrix_B,-4.158855440097864e-07,Final Staff Matrix GH DL.xlsx,GEUS (Formerly Greenville),56357,3877503.0,0.050457,76847672.27540281,matrix_Attachment_D_-_2023_NetWhPmt_Final_Matrix_B
+ercot_4cp_2019,-6.202862690463107e-05,Final Staff Matrix GH DL.xlsx,Golden Spread Electric Coop,52828,7232452.0,0.101955,70937688.19577265,
+ercot_4cp_2019,9.48421586231818e-08,Final Staff Matrix GH DL.xlsx,Grayson-Collin Electric Coop,51464,1613260.0,0.022728,70981168.60260472,ercot_4cp_2019
+matrix_Attachment_C_-_2023_NetWhPmt_Final_Matrix_A,-3.1699692204512075e-07,Final Staff Matrix GH DL.xlsx,Guadalupe Valley Electric Coop,56601,22023527.0,0.287087,76713773.1767722,matrix_Attachment_C_-_2023_NetWhPmt_Final_Matrix_A
+ercot_4cp_2019,0.0004819392661547517,Final Staff Matrix GH DL.xlsx,Houston County Electric Coop,53652,1642777.0,0.022662,72490380.37242961,
+ercot_4cp_2018,-3.1520629762988445e-09,Final Staff Matrix GH DL.xlsx,Kerrville Public Utility Board,56097,118149.0,0.0017032,69368835.13386567,ercot_4cp_2018
+ercot_4cp_2018,-2.9788719923835166e-07,Final Staff Matrix GH DL.xlsx,Lamar County Electric Coop,50036,286820.0,0.004135,69363966.1426844,ercot_4cp_2018
+ercot_4cp_2019,-0.0008273901914890303,Final Staff Matrix GH DL.xlsx,Lone Star Transmission,52480,96384686.0,1.358724,70937648.85289434,
+matrix_MNoon_Final_Matrix_v2,4.027422910723999e-07,Final Staff Matrix GH DL.xlsx,Lower Colorado River Authority,57313,725115830.0,8.664799,83685245.32421352,matrix_MNoon_Final_Matrix_v2
+matrix_Attachment_D_-_2023_NetWhPmt_Final_Matrix_B,3.482651723674124e-07,Final Staff Matrix GH DL.xlsx,Lubbock Power & Light,54657,43611056.0,0.567495,76848352.84892379,matrix_Attachment_D_-_2023_NetWhPmt_Final_Matrix_B
+ercot_4cp_2018,-6.155959421556834e-08,Final Staff Matrix GH DL.xlsx,Lyntegar Electric Coop,49943,788374.0,0.011365,69368587.76946767,ercot_4cp_2018
+matrix_Attachment_D_-_2023_NetWhPmt_Final_Matrix_B,-1.4711189462029983e-06,Final Staff Matrix GH DL.xlsx,New Braunfels Utilities,56440,3512623.0,0.04571,76845832.42178954,
+matrix_Attachment_C_-_2023_NetWhPmt_Final_Matrix_A,4.196635927655734e-09,Final Staff Matrix GH DL.xlsx,Oncor Electric Delivery,55282,1488366495.0,19.401533644,76713857.89959358,matrix_Attachment_C_-_2023_NetWhPmt_Final_Matrix_A
+matrix_MNoon_Final_Matrix_v2,-2.9688102903824287e-07,Final Staff Matrix GH DL.xlsx,Pedernales Electric Coop,57500,40378941.0,0.48251,83685189.94424987,matrix_MNoon_Final_Matrix_v2
+matrix_Attachment_C_-_2023_NetWhPmt_Final_Matrix_A,3.192760833492514e-09,Final Staff Matrix GH DL.xlsx,Rayburn Country,55466,60803941.0,0.792607,76713858.19201699,matrix_Attachment_C_-_2023_NetWhPmt_Final_Matrix_A
+ercot_4cp_2018,-3.115409770090838e-07,Final Staff Matrix GH DL.xlsx,Rio Grande Electric Coop,50302,683887.0,0.009859,69366771.47783752,ercot_4cp_2018
+ercot_4cp_2019,0.0675334418384721,Final Staff Matrix GH DL.xlsx,San Antonio City Public Service,54035,230207965.0,3.175706,72490326.56045617,
+ercot_4cp_2018,4.307260549098191e-07,Final Staff Matrix GH DL.xlsx,San Miguel Electric Coop,49900,1422163.0,0.020501,69370420.95507537,ercot_4cp_2018
+ercot_4cp_2019,-0.00034321675062798374,Final Staff Matrix GH DL.xlsx,Sharyland Utilities (TDSP),51611,39968817.0,0.563436,70937634.44295359,
+matrix_MNoon_Final_Matrix_v2,1.6977618977342956e-07,Final Staff Matrix GH DL.xlsx,South Texas Electric Coop,56170,109536882.0,1.308915,83685252.28910968,matrix_MNoon_Final_Matrix_v2
+ercot_4cp_2018,-1.280731383759533e-07,Final Staff Matrix GH DL.xlsx,Southwest Texas Electric Coop,50201,65961.0,0.000951,69359621.4511041,ercot_4cp_2018
+ercot_4cp_2019,4.796979568011395e-06,Final Staff Matrix GH DL.xlsx,Texas Municipal Power Agency,51439,30910381.0,0.43547,70981654.30454451,
+matrix_MNoon_Final_Matrix_v2,-2.5491240163155737e-07,Final Staff Matrix GH DL.xlsx,Texas-New Mexico Power Company,56860,163541527.0,1.954246,83685230.5185734,matrix_MNoon_Final_Matrix_v2
+ercot_4cp_2017,4.499325058082704e-07,Final Staff Matrix GH DL.xlsx,Trinity Valley Electric Coop,48828,720727.0,0.010713,67275926.44450668,ercot_4cp_2017
+ercot_4cp_2019,-2.2085805039917354e-07,Final Staff Matrix GH DL.xlsx,Wood County Electric Coop,51546,134777.0,0.001899,70972617.16692996,ercot_4cp_2019
+matrix_MNoon_Final_Matrix_v2,-1.0318283427679376e-07,Final Staff Matrix GH DL.xlsx,"Wind Energy Transmission Texas, LLC",56602,120653774.0,1.441757,83685235.44536285,matrix_MNoon_Final_Matrix_v2
+ercot_4cp_2024,1.5740543624076508e-07,Attachment C - 59080 Final Matrix A.xlsx,AEP Texas,58315,865011644.0,10.673535,81042657.75115742,ercot_4cp_2024;matrix_Final_Staff_Matrix_GH_DL
+matrix_Final_Staff_Matrix_GH_DL,-1.4100774259340199e-07,Attachment C - 59080 Final Matrix A.xlsx,Austin Energy,59026,103120366.67,1.272421,81042647.57497714,ercot_4cp_2024;matrix_Final_Staff_Matrix_GH_DL
+ercot_4cp_2019,3.095811016567973e-07,Attachment C - 59080 Final Matrix A.xlsx,Bandera Electric Coop,51420,5640517.0,0.079465,70981148.93349274,ercot_4cp_2019
+matrix_Attachment_D_-_2023_NetWhPmt_Final_Matrix_B,-2.586652394706568e-07,Attachment C - 59080 Final Matrix A.xlsx,Bluebonnet Electric Coop,56400,4536643.0,0.059034,76847968.96703593,matrix_Attachment_D_-_2023_NetWhPmt_Final_Matrix_B
+ercot_4cp_2024,9.92995330406643e-09,Attachment C - 59080 Final Matrix A.xlsx,Brazos Electric Coop,57131,151686058.0,1.8716817,81042656.98596081,ercot_4cp_2024;matrix_Final_Staff_Matrix_GH_DL
+ercot_4cp_2019,-8.444096693213665e-05,Attachment C - 59080 Final Matrix A.xlsx,Brownsville Public Utilities Board,51536,9851333.0,0.138873,70937712.87435283,
+ercot_4cp_2019,0.011349808129847427,Attachment C - 59080 Final Matrix A.xlsx,Bryan Texas Utilities,54945,38687685.0,0.533694,72490387.75028387,
+matrix_Final_Staff_Matrix_GH_DL,-1.4160568717613842e-07,Attachment C - 59080 Final Matrix A.xlsx,CenterPoint Energy Houston Electric,58516,744217216.0,9.183031,81042655.30629267,ercot_4cp_2024;matrix_Final_Staff_Matrix_GH_DL
+ercot_4cp_2019,-2.2094678085293057e-07,Attachment C - 59080 Final Matrix A.xlsx,Cherokee County Electric Coop,51535,205261.0,0.002892,70975449.51590595,ercot_4cp_2019
+ercot_4cp_2019,-4.757412057199151e-05,Attachment C - 59080 Final Matrix A.xlsx,"College Station, City of",52728,5875259.0,0.08282,70940099.00990099,
+ercot_4cp_2024,9.80605510014776e-07,Attachment C - 59080 Final Matrix A.xlsx,"Cross Texas Transmission, LLC",58892,75166333.0,0.92749,81042742.23980851,
+ercot_4cp_2019,-2.956440312579939e-07,Attachment C - 59080 Final Matrix A.xlsx,Deep East Texas Electric Coop,51562,148471.0,0.002092,70970841.3001912,ercot_4cp_2019
+matrix_Attachment_D_-_2023_NetWhPmt_Final_Matrix_B,1.4005042209275231e-07,Attachment C - 59080 Final Matrix A.xlsx,Denton Municipal Electric,56102,25595338.0,0.333063,76848338.00211972,matrix_Attachment_D_-_2023_NetWhPmt_Final_Matrix_B
+ercot_4cp_2018,4.2610985681590385e-07,Attachment C - 59080 Final Matrix A.xlsx,East Texas Electric Coop,50295,244902.0,0.00353,69377337.11048159,ercot_4cp_2018
+ercot_4cp_2024,4.2573072089879815e-07,Attachment C - 59080 Final Matrix A.xlsx,Electric Transmission Texas,58781,398135700.0,4.912668,81042663.57913867,ercot_4cp_2024;matrix_Final_Staff_Matrix_GH_DL
+ercot_4cp_2018,-2.561378979327837e-07,Attachment C - 59080 Final Matrix A.xlsx,Fannin Electric Coop,50218,152039.0,0.002192,69360857.66423358,ercot_4cp_2018
+matrix_Final_Staff_Matrix_GH_DL,-3.705300646826559e-07,Attachment C - 59080 Final Matrix A.xlsx,Farmers Electric Coop,58985,1073461.0,0.013246,81040389.55156273,ercot_4cp_2024;matrix_Final_Staff_Matrix_GH_DL
+ercot_4cp_2018,-1.8195785621950237e-07,Attachment C - 59080 Final Matrix A.xlsx,Fayette Electric Coop,55958,66096.0,0.000953,69355718.78279118,ercot_4cp_2018
+ercot_4cp_2018,3.282171822669225e-07,Attachment C - 59080 Final Matrix A.xlsx,Floresville Electric Power System,50205,446967.0,0.006443,69372497.28387398,ercot_4cp_2018
+matrix_Final_Staff_Matrix_GH_DL,-4.110199670614989e-07,Attachment C - 59080 Final Matrix A.xlsx,"Garland, City of",57821,74527442.0,0.919608,81042620.3338814,ercot_4cp_2024;matrix_Final_Staff_Matrix_GH_DL
+matrix_Attachment_D_-_2023_NetWhPmt_Final_Matrix_B,-4.158855440097864e-07,Attachment C - 59080 Final Matrix A.xlsx,GEUS (Formerly Greenville),56357,3877503.0,0.050457,76847672.27540281,matrix_Attachment_D_-_2023_NetWhPmt_Final_Matrix_B
+ercot_4cp_2019,-6.202862690463107e-05,Attachment C - 59080 Final Matrix A.xlsx,Golden Spread Electric Coop,52828,7232452.0,0.101955,70937688.19577265,
+ercot_4cp_2019,9.48421586231818e-08,Attachment C - 59080 Final Matrix A.xlsx,Grayson-Collin Electric Coop,51464,1613260.0,0.022728,70981168.60260472,ercot_4cp_2019
+matrix_Attachment_C_-_2023_NetWhPmt_Final_Matrix_A,-3.1699692204512075e-07,Attachment C - 59080 Final Matrix A.xlsx,Guadalupe Valley Electric Coop,56601,22023527.0,0.287087,76713773.1767722,matrix_Attachment_C_-_2023_NetWhPmt_Final_Matrix_A
+ercot_4cp_2019,0.0004819392661547517,Attachment C - 59080 Final Matrix A.xlsx,Houston County Electric Coop,53652,1642777.0,0.022662,72490380.37242961,
+ercot_4cp_2018,-3.1520629762988445e-09,Attachment C - 59080 Final Matrix A.xlsx,Kerrville Public Utility Board,56097,118149.0,0.0017032,69368835.13386567,ercot_4cp_2018
+ercot_4cp_2018,-2.9788719923835166e-07,Attachment C - 59080 Final Matrix A.xlsx,Lamar County Electric Coop,50036,286820.0,0.004135,69363966.1426844,ercot_4cp_2018
+ercot_4cp_2019,-0.0008273901914890303,Attachment C - 59080 Final Matrix A.xlsx,Lone Star Transmission,52480,96384686.0,1.358724,70937648.85289434,
+matrix_Final_Staff_Matrix_GH_DL,-2.5834854255890605e-09,Attachment C - 59080 Final Matrix A.xlsx,Lower Colorado River Authority,58535,780341181.0,9.628771,81042656.5342555,ercot_4cp_2024;matrix_Final_Staff_Matrix_GH_DL
+matrix_Attachment_D_-_2023_NetWhPmt_Final_Matrix_B,3.482651723674124e-07,Attachment C - 59080 Final Matrix A.xlsx,Lubbock Power & Light,54657,43611056.0,0.567495,76848352.84892379,matrix_Attachment_D_-_2023_NetWhPmt_Final_Matrix_B
+ercot_4cp_2018,-6.155959421556834e-08,Attachment C - 59080 Final Matrix A.xlsx,Lyntegar Electric Coop,49943,788374.0,0.011365,69368587.76946767,ercot_4cp_2018
+matrix_Attachment_D_-_2023_NetWhPmt_Final_Matrix_B,-1.4711189462029983e-06,Attachment C - 59080 Final Matrix A.xlsx,New Braunfels Utilities,56440,3512623.0,0.04571,76845832.42178954,
+ercot_4cp_2024,2.471135829296145e-08,Attachment C - 59080 Final Matrix A.xlsx,Oncor Electric Delivery,57610,1737120067.0,21.43463873,81042656.64943166,ercot_4cp_2024;matrix_Final_Staff_Matrix_GH_DL
+ercot_4cp_2024,3.9717699462649136e-07,Attachment C - 59080 Final Matrix A.xlsx,Pedernales Electric Coop,58893,46845200.0,0.578031,81042712.242077,ercot_4cp_2024;matrix_Final_Staff_Matrix_GH_DL
+matrix_Attachment_C_-_2023_NetWhPmt_Final_Matrix_A,3.192760833492514e-09,Attachment C - 59080 Final Matrix A.xlsx,Rayburn Country Electric Coop,55466,60803941.0,0.792607,76713858.19201699,matrix_Attachment_C_-_2023_NetWhPmt_Final_Matrix_A
+ercot_4cp_2018,-3.115409770090838e-07,Attachment C - 59080 Final Matrix A.xlsx,Rio Grande Electric Coop,50302,683887.0,0.009859,69366771.47783752,ercot_4cp_2018
+ercot_4cp_2019,0.0675334418384721,Attachment C - 59080 Final Matrix A.xlsx,San Antonio City Public Service,54035,230207965.0,3.175706,72490326.56045617,
+ercot_4cp_2018,4.307260549098191e-07,Attachment C - 59080 Final Matrix A.xlsx,San Miguel Electric Coop,49900,1422163.0,0.020501,69370420.95507537,ercot_4cp_2018
+ercot_4cp_2024,1.4677360482551194e-07,Attachment C - 59080 Final Matrix A.xlsx,Sharyland Utilities (TDSP),57994,51996332.0,0.641592,81042675.09569944,ercot_4cp_2024;matrix_Final_Staff_Matrix_GH_DL
+ercot_4cp_2024,1.9747541379899758e-08,Attachment C - 59080 Final Matrix A.xlsx,South Texas Electric Coop,58583,111130879.0,1.371264,81042657.72309344,ercot_4cp_2024;matrix_Final_Staff_Matrix_GH_DL
+ercot_4cp_2018,-1.280731383759533e-07,Attachment C - 59080 Final Matrix A.xlsx,Southwest Texas Electric Coop,50201,65961.0,0.000951,69359621.4511041,ercot_4cp_2018
+ercot_4cp_2019,4.796979568011395e-06,Attachment C - 59080 Final Matrix A.xlsx,Texas Municipal Power Agency,51439,30910381.0,0.43547,70981654.30454451,
+matrix_Final_Staff_Matrix_GH_DL,-2.559531417922756e-07,Attachment C - 59080 Final Matrix A.xlsx,Texas-New Mexico Power Company,58443,187335996.0,2.311573,81042647.58240384,ercot_4cp_2024;matrix_Final_Staff_Matrix_GH_DL
+ercot_4cp_2017,4.499325058082704e-07,Attachment C - 59080 Final Matrix A.xlsx,Trinity Valley Electric Coop,48828,720727.0,0.010713,67275926.44450668,ercot_4cp_2017
+ercot_4cp_2019,-2.2085805039917354e-07,Attachment C - 59080 Final Matrix A.xlsx,Wood County Electric Coop,51546,134777.0,0.001899,70972617.16692996,ercot_4cp_2019
+ercot_4cp_2025,-0.00831710588665091,Attachment C - 59080 Final Matrix A.xlsx,"Wind Energy Transmission Texas, LLC",57299,130396399.0,1.620941,80444876.7721959,
+ercot_4cp_2024,1.5740543624076508e-07,Attachment D - 59080 Final Matrix B.xlsx,AEP Texas,58315,865011644.0,10.673535,81042657.75115742,ercot_4cp_2024;matrix_Final_Staff_Matrix_GH_DL
+matrix_Final_Staff_Matrix_GH_DL,-1.4100774259340199e-07,Attachment D - 59080 Final Matrix B.xlsx,Austin Energy,59026,103120366.67,1.272421,81042647.57497714,ercot_4cp_2024;matrix_Final_Staff_Matrix_GH_DL
+ercot_4cp_2019,3.095811016567973e-07,Attachment D - 59080 Final Matrix B.xlsx,Bandera Electric Coop,51420,5640517.0,0.079465,70981148.93349274,ercot_4cp_2019
+matrix_Attachment_D_-_2023_NetWhPmt_Final_Matrix_B,-2.586652394706568e-07,Attachment D - 59080 Final Matrix B.xlsx,Bluebonnet Electric Coop,56400,4536643.0,0.059034,76847968.96703593,matrix_Attachment_D_-_2023_NetWhPmt_Final_Matrix_B
+ercot_4cp_2024,9.92995330406643e-09,Attachment D - 59080 Final Matrix B.xlsx,Brazos Electric Coop,57131,151686058.0,1.8716817,81042656.98596081,ercot_4cp_2024;matrix_Final_Staff_Matrix_GH_DL
+ercot_4cp_2019,-8.444096693213665e-05,Attachment D - 59080 Final Matrix B.xlsx,Brownsville Public Utilities Board,51536,9851333.0,0.138873,70937712.87435283,
+ercot_4cp_2019,0.011349808129847427,Attachment D - 59080 Final Matrix B.xlsx,Bryan Texas Utilities,54945,38687685.0,0.533694,72490387.75028387,
+matrix_Final_Staff_Matrix_GH_DL,-1.4160568717613842e-07,Attachment D - 59080 Final Matrix B.xlsx,CenterPoint Energy Houston Electric,58516,744217216.0,9.183031,81042655.30629267,ercot_4cp_2024;matrix_Final_Staff_Matrix_GH_DL
+ercot_4cp_2019,-2.2094678085293057e-07,Attachment D - 59080 Final Matrix B.xlsx,Cherokee County Electric Coop,51535,205261.0,0.002892,70975449.51590595,ercot_4cp_2019
+ercot_4cp_2019,-4.757412057199151e-05,Attachment D - 59080 Final Matrix B.xlsx,"College Station, City of",52728,5875259.0,0.08282,70940099.00990099,
+ercot_4cp_2024,9.80605510014776e-07,Attachment D - 59080 Final Matrix B.xlsx,"Cross Texas Transmission, LLC",58892,75166333.0,0.92749,81042742.23980851,
+ercot_4cp_2019,-2.956440312579939e-07,Attachment D - 59080 Final Matrix B.xlsx,Deep East Texas Electric Coop,51562,148471.0,0.002092,70970841.3001912,ercot_4cp_2019
+matrix_Attachment_D_-_2023_NetWhPmt_Final_Matrix_B,1.4005042209275231e-07,Attachment D - 59080 Final Matrix B.xlsx,Denton Municipal Electric,56102,25595338.0,0.333063,76848338.00211972,matrix_Attachment_D_-_2023_NetWhPmt_Final_Matrix_B
+ercot_4cp_2018,4.2610985681590385e-07,Attachment D - 59080 Final Matrix B.xlsx,East Texas Electric Coop,50295,244902.0,0.00353,69377337.11048159,ercot_4cp_2018
+ercot_4cp_2024,4.2573072089879815e-07,Attachment D - 59080 Final Matrix B.xlsx,Electric Transmission Texas,58781,398135700.0,4.912668,81042663.57913867,ercot_4cp_2024;matrix_Final_Staff_Matrix_GH_DL
+ercot_4cp_2018,-2.561378979327837e-07,Attachment D - 59080 Final Matrix B.xlsx,Fannin Electric Coop,50218,152039.0,0.002192,69360857.66423358,ercot_4cp_2018
+matrix_Final_Staff_Matrix_GH_DL,-3.705300646826559e-07,Attachment D - 59080 Final Matrix B.xlsx,Farmers Electric Coop,58985,1073461.0,0.013246,81040389.55156273,ercot_4cp_2024;matrix_Final_Staff_Matrix_GH_DL
+ercot_4cp_2018,-1.8195785621950237e-07,Attachment D - 59080 Final Matrix B.xlsx,Fayette Electric Coop,55958,66096.0,0.000953,69355718.78279118,ercot_4cp_2018
+ercot_4cp_2018,3.282171822669225e-07,Attachment D - 59080 Final Matrix B.xlsx,Floresville Electric Power System,50205,446967.0,0.006443,69372497.28387398,ercot_4cp_2018
+matrix_Final_Staff_Matrix_GH_DL,-4.110199670614989e-07,Attachment D - 59080 Final Matrix B.xlsx,"Garland, City of",57821,74527442.0,0.919608,81042620.3338814,ercot_4cp_2024;matrix_Final_Staff_Matrix_GH_DL
+matrix_Attachment_D_-_2023_NetWhPmt_Final_Matrix_B,-4.158855440097864e-07,Attachment D - 59080 Final Matrix B.xlsx,GEUS (Formerly Greenville),56357,3877503.0,0.050457,76847672.27540281,matrix_Attachment_D_-_2023_NetWhPmt_Final_Matrix_B
+ercot_4cp_2019,-6.202862690463107e-05,Attachment D - 59080 Final Matrix B.xlsx,Golden Spread Electric Coop,52828,7232452.0,0.101955,70937688.19577265,
+ercot_4cp_2019,9.48421586231818e-08,Attachment D - 59080 Final Matrix B.xlsx,Grayson-Collin Electric Coop,51464,1613260.0,0.022728,70981168.60260472,ercot_4cp_2019
+matrix_Attachment_C_-_2023_NetWhPmt_Final_Matrix_A,-3.1699692204512075e-07,Attachment D - 59080 Final Matrix B.xlsx,Guadalupe Valley Electric Coop,56601,22023527.0,0.287087,76713773.1767722,matrix_Attachment_C_-_2023_NetWhPmt_Final_Matrix_A
+ercot_4cp_2019,0.0004819392661547517,Attachment D - 59080 Final Matrix B.xlsx,Houston County Electric Coop,53652,1642777.0,0.022662,72490380.37242961,
+ercot_4cp_2018,-3.1520629762988445e-09,Attachment D - 59080 Final Matrix B.xlsx,Kerrville Public Utility Board,56097,118149.0,0.0017032,69368835.13386567,ercot_4cp_2018
+ercot_4cp_2018,-2.9788719923835166e-07,Attachment D - 59080 Final Matrix B.xlsx,Lamar County Electric Coop,50036,286820.0,0.004135,69363966.1426844,ercot_4cp_2018
+ercot_4cp_2019,-0.0008273901914890303,Attachment D - 59080 Final Matrix B.xlsx,Lone Star Transmission,52480,96384686.0,1.358724,70937648.85289434,
+matrix_Final_Staff_Matrix_GH_DL,-2.5834854255890605e-09,Attachment D - 59080 Final Matrix B.xlsx,Lower Colorado River Authority,58535,780341181.0,9.628771,81042656.5342555,ercot_4cp_2024;matrix_Final_Staff_Matrix_GH_DL
+matrix_Attachment_D_-_2023_NetWhPmt_Final_Matrix_B,3.482651723674124e-07,Attachment D - 59080 Final Matrix B.xlsx,Lubbock Power & Light,54657,43611056.0,0.567495,76848352.84892379,matrix_Attachment_D_-_2023_NetWhPmt_Final_Matrix_B
+ercot_4cp_2018,-6.155959421556834e-08,Attachment D - 59080 Final Matrix B.xlsx,Lyntegar Electric Coop,49943,788374.0,0.011365,69368587.76946767,ercot_4cp_2018
+matrix_Attachment_D_-_2023_NetWhPmt_Final_Matrix_B,-1.4711189462029983e-06,Attachment D - 59080 Final Matrix B.xlsx,New Braunfels Utilities,56440,3512623.0,0.04571,76845832.42178954,
+ercot_4cp_2024,2.471135829296145e-08,Attachment D - 59080 Final Matrix B.xlsx,Oncor Electric Delivery,57610,1737120067.0,21.43463873,81042656.64943166,ercot_4cp_2024;matrix_Final_Staff_Matrix_GH_DL
+ercot_4cp_2024,3.9717699462649136e-07,Attachment D - 59080 Final Matrix B.xlsx,Pedernales Electric Coop,58893,46845200.0,0.578031,81042712.242077,ercot_4cp_2024;matrix_Final_Staff_Matrix_GH_DL
+matrix_Attachment_C_-_2023_NetWhPmt_Final_Matrix_A,3.192760833492514e-09,Attachment D - 59080 Final Matrix B.xlsx,Rayburn Country Electric Coop,55466,60803941.0,0.792607,76713858.19201699,matrix_Attachment_C_-_2023_NetWhPmt_Final_Matrix_A
+ercot_4cp_2018,-3.115409770090838e-07,Attachment D - 59080 Final Matrix B.xlsx,Rio Grande Electric Coop,50302,683887.0,0.009859,69366771.47783752,ercot_4cp_2018
+ercot_4cp_2019,0.0675334418384721,Attachment D - 59080 Final Matrix B.xlsx,San Antonio City Public Service,54035,230207965.0,3.175706,72490326.56045617,
+ercot_4cp_2018,4.307260549098191e-07,Attachment D - 59080 Final Matrix B.xlsx,San Miguel Electric Coop,49900,1422163.0,0.020501,69370420.95507537,ercot_4cp_2018
+ercot_4cp_2024,1.4677360482551194e-07,Attachment D - 59080 Final Matrix B.xlsx,Sharyland Utilities (TDSP),57994,51996332.0,0.641592,81042675.09569944,ercot_4cp_2024;matrix_Final_Staff_Matrix_GH_DL
+ercot_4cp_2024,1.9747541379899758e-08,Attachment D - 59080 Final Matrix B.xlsx,South Texas Electric Coop,58583,111130879.0,1.371264,81042657.72309344,ercot_4cp_2024;matrix_Final_Staff_Matrix_GH_DL
+ercot_4cp_2018,-1.280731383759533e-07,Attachment D - 59080 Final Matrix B.xlsx,Southwest Texas Electric Coop,50201,65961.0,0.000951,69359621.4511041,ercot_4cp_2018
+ercot_4cp_2019,4.796979568011395e-06,Attachment D - 59080 Final Matrix B.xlsx,Texas Municipal Power Agency,51439,30910381.0,0.43547,70981654.30454451,
+matrix_Final_Staff_Matrix_GH_DL,-2.559531417922756e-07,Attachment D - 59080 Final Matrix B.xlsx,Texas-New Mexico Power Company,58443,187335996.0,2.311573,81042647.58240384,ercot_4cp_2024;matrix_Final_Staff_Matrix_GH_DL
+ercot_4cp_2017,4.499325058082704e-07,Attachment D - 59080 Final Matrix B.xlsx,Trinity Valley Electric Coop,48828,720727.0,0.010713,67275926.44450668,ercot_4cp_2017
+ercot_4cp_2019,-2.2085805039917354e-07,Attachment D - 59080 Final Matrix B.xlsx,Wood County Electric Coop,51546,134777.0,0.001899,70972617.16692996,ercot_4cp_2019
+ercot_4cp_2025,-0.00831710588665091,Attachment D - 59080 Final Matrix B.xlsx,"Wind Energy Transmission Texas, LLC",57299,130396399.0,1.620941,80444876.7721959,
