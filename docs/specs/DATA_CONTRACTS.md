@@ -1,0 +1,92 @@
+# Data Contracts
+
+Companion to `RESEARCH_MANUAL.md` §7. Machine-readable schemas are in `specs/schemas/records.yaml`; this document defines the source registry, acquisition verification, storage layers, conventions and the meaning of each record type.
+
+## 1. Source registry
+
+`Use` indicates calibration (C), validation (V), both with disjoint partitions (C/V), or input only (I). `Access` records whether authentication, registration or fees apply. A source is admitted to the full configuration only after its acquisition script has run, its checksum has been recorded, and its fields match the expected layout; the registry status is updated by the acquisition step (`results/validation/source_status.json`).
+
+| ID | Product | Responsible organization | Location | Access | Granularity, coverage, time convention | Units and meaning | Use | Registry status at specification |
+|---|---|---|---|---|---|---|---|---|
+| DS-01 | Official 4CP intervals and ERCOT 4CP load (1996–2020 archive; annual 4CP reports thereafter) | ERCOT | `ercot.com/files/docs/2022/01/13/1996-2020_FourCoincidentPeakCalculations.zip`; annual reports filed at PUCT (e.g., Project No. 55999, Item 84 for 2024) | public, no registration | one 15-minute interval per summer month; interval-ending local time (to confirm in files) | MW, settlement basis | V | location verified |
+| DS-02 | DSP 4CP calculations | ERCOT | data product NP9-83-M | public | per DSP per summer month | MW | V (Component A), I (Component G) | location verified |
+| DS-03 | Wholesale transmission service charges (TCOS by TSP, source docket, access fee, DSP 4CP) | PUCT | final matrices and orders, Dockets 54507, 56050, 57491, 59080 (R-13) | public records | annual | USD/yr, kW, USD/(kW·yr) | V | acquired; Parameters sheets parsed |
+| DS-04 | Hourly Load Data Archives (native load by weather zone) | ERCOT | `ercot.com/gridinfo/load/load_hist` | public | hourly; hour-ending local time; previous month posted after settlement | MW (hourly average) | C/V (proxy calibration on alternating months) | location verified |
+| DS-05 | Fuel Mix Report (generation by fuel, including storage and DC-tie entries where present) | ERCOT | `ercot.com/gridinfo/generation` (annual workbooks) | public | 15-minute; local interval-ending (to confirm) | MW or MWh per interval (to confirm; converted to MW) | I (proxy construction) | to verify columns and coverage |
+| DS-06 | Wind and solar actual generation | ERCOT | Fuel Mix (DS-05) and hourly wind/solar archives | public | 15-minute or hourly | MW | I (net load) | to verify |
+| DS-07 | Historical RTM Load Zone and Hub Prices | ERCOT | data product NP6-785-ER (annual archives) | public | 15-minute settlement intervals; local interval-ending with DST flag | USD/MWh | I, V | to verify |
+| DS-08 | Real-time price adders (reserve and reliability) | ERCOT | NP6-793-ER (historical 15-minute adders; launched 2025) and earlier ORDC adder reports | public | 15-minute or SCED interval | USD/MWh | I (stress indicator) | to verify historical coverage |
+| DS-09 | Operating notices, EEA and Watch events, conservation appeals | ERCOT | market notices archive; operations reports | public | event start and end times | categorical | I (stress indicator) | to verify |
+| DS-10 | Monthly Operations Reports (15-minute monthly maximum demand and interval) | ERCOT (ROS) | `ercot.com/files/docs/…/Monthly-Operations-Report` (e.g., May 2026) | public | monthly | MW, interval ending | V | example verified |
+| DS-11 | GHCN-hourly station observations (successor to Global Hourly/ISD, whose output ends in August 2025) | NOAA NCEI | `ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/<year>/parquet/` | public | sub-hourly reports; UTC | °C, dew point, with quality codes | I | acquired for 10 first-order stations (KABI, KAUS, KBRO, KCRP, KDFW, KIAH, KMAF, KSAT, KSPS, KTYR), 2010–2026; identifiers `USW000<WBAN>` with WBAN from `isd-history.csv`, checked against the GHCN-hourly station list |
+| DS-12 | EIA-930 balancing authority data for ERCO: demand, day-ahead demand forecast, net generation, interchange | U.S. EIA | six-month CSV files from the Hourly Electric Grid Monitor download page | public, no key for files | hourly since 1 Jul 2015; UTC and local columns | MWh per hour | I (forecast information), V (hourly demand) | verified (documentation) |
+| DS-13 | Seven-Day Load Forecast archives | ERCOT | Public API NP3-560-CD | registration, subscription key, ID token | hourly forecasts issued hourly | MW | I (optional day-ahead variant) | access requirements verified |
+| DS-14 | Day-Ahead Market settlement point prices | ERCOT | data product NP4-180-ER (annual archives) | public | hourly; published before the operating day | USD/MWh | I | to verify |
+| DS-15 | Demand response reports and board analyses | ERCOT | e.g., *Strategic Discussion on Resource Adequacy and the Role of Demand Response* (April 2026) | public | annual or event | MW reductions | V (Level 12) | verified |
+| DS-16 | Peak-day reduction estimates in operational reviews | ERCOT | e.g., *Summer 2025 Operational and Market Review* | public | event | MW | I (add-back bounds), V | verified |
+| DS-17 | CPI-U, all items (CUUR0000SA0) | BLS | `bls.gov` | public | monthly | index | I | standard |
+| DS-18 | Data Center State and Community Impact Report | ERCOT | `ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf` | public | survey snapshot (October 2026) | GW, counts, prices | I (scenario bounds) | verified |
+| DS-19 | Large load interconnection status updates | ERCOT | Large Load Working Group materials | public | monthly | MW | I (scenario bounds) | to verify |
+| DS-20 | Google cluster-usage traces (2019) | Google | published with documentation; storage access path to verify | license to verify | 5-minute task usage | normalized CPU and memory | I (temporal patterns only) | to verify |
+| DS-21 | Alibaba GPU cluster traces (2020, 2023) | Alibaba | `github.com/alibaba/clusterdata` | license to verify | job and instance records | GPU requests and usage | I (temporal patterns only) | to verify |
+| DS-22 | Azure public datasets (VM traces; LLM inference traces) | Microsoft | `github.com/Azure/AzurePublicDataset` | license to verify | request and VM records | counts, tokens | I (temporal patterns only) | to verify |
+| DS-23 | MIT Supercloud dataset | MIT Lincoln Laboratory | published dataset; access path to verify | license to verify | time series including GPU telemetry | utilization, power (W) | I (power–utilization relation) | to verify |
+
+## 2. Acquisition verification
+
+Before any experiment uses a source, the acquisition step verifies and records: final URL after redirects; HTTP status and content type; file size and SHA-256; the earliest and latest timestamps in the file; the column set against the expected layout; time convention (interval-ending vs interval-start; local vs UTC; DST handling); and units. For sub-hourly system demand, the step enumerates the ERCOT products whose documentation describes 15-minute or finer system demand or load, checks their historical coverage, and selects in this order: (1) a settlement-based 15-minute system demand product covering the sample; (2) an operational 15-minute product covering the sample; (3) the generation-based proxy of `MATHEMATICAL_FRAMEWORK.md` §4.1. The selection and the reasons are written to `results/validation/demand_source_selection.json`.
+
+Historical forecasts: an archived forecast is admitted only if its issue time is recorded or derivable. EIA-930 day-ahead forecasts are treated as available at 08:30 Eastern on the operating day, EIA's documented publication time. Any vintage ambiguity is resolved conservatively (later availability).
+
+## 3. Conventions
+
+- **Timestamps.** `timestamp_utc` (interval start, ns precision, timezone-aware UTC) is the primary key for all interval data. `local_start` (America/Chicago) and flags `is_dst`, `repeated_hour` (the second 01:00–02:00 hour in November) and `day_intervals` (92, 96 or 100) are derived. Source conventions are preserved in `source_label` columns in `data/interim`.
+- **Billing periods.** `billing_year_12cp` = year of the September in which the 12-month period ends; `billing_year_4cp` = calendar year of the summer.
+- **Units.** Power MW (float64); energy MWh; prices USD/MWh; rates USD/(kW·yr) with internal MW conversion explicit; temperatures °C. A unit registry in `cpalloc.units` performs all conversions; raw numeric literals for conversion factors are prohibited outside it (lint rule).
+- **Money.** Nominal USD with `usd_year`. Real values computed only in reporting functions with an explicit base year.
+- **Identifiers.** `source_id` (DS-xx), `rule_id` (from `specs/rules/`), `scenario_id` (hash of the scenario tuple), `run_id` (UUID per execution), `data_vintage` (retrieval date of the newest raw file used).
+- **Provenance class.** One of `official_observation`, `official_revised`, `official_publication`, `published_estimate`, `literature_bound`, `scenario_input`, `simulated_outcome`, `derived_estimate`.
+
+## 4. Storage layers
+
+| Layer | Content | Mutability | Format |
+|---|---|---|---|
+| `data/raw/` | Downloaded files exactly as served | immutable; new vintage → new folder | original |
+| `data/interim/` | Parsed, typed tables with native labels and UTC keys | regenerated | Parquet (zstd), partitioned by source and year |
+| `data/processed/` | Harmonized system panel, proxy series, event catalog, stress series, forecast issues | regenerated | Parquet partitioned by year/month |
+| `data/model/` | Scenario panels, archetype paths, peak probabilities | regenerated | Parquet |
+| `results/` | Experiment outputs with JSON sidecars | append-only by `run_id` | Parquet + JSON |
+
+## 5. Missingness and eligibility
+
+- A month is **eligible for peak identification** if ≤ 0.5 % of intervals are missing and no missing interval lies within 2 % of the running maximum at the time of the gap; otherwise its peak is reported as unidentified.
+- A day is **eligible for forecast evaluation** if the forecast issue for that day exists at decision time and realized demand is complete over the target hours.
+- Missing values are never interpolated in candidate peak windows. Interpolation is permitted only for non-candidate intervals in plotting, and is flagged.
+
+## 6. Record types
+
+Each record type in `specs/schemas/records.yaml` defines fields, types, units, allowed values, validation constraints and schema version. Summary:
+
+| Record | Key | Principal fields | Constraints |
+|---|---|---|---|
+| `RuleSpec` | `rule_id` | status, citations, billing period, interval, peak selection, determinant, floors, rate, duration, applicability, interpretations | every field has `citation` or `interpretation` |
+| `SystemInterval` | `timestamp_utc` | demand (official or proxy), generation, DC-tie export, storage charging, wind, solar, net load | net load = demand − wind − solar (tolerance 1e-6 MW) |
+| `NativeLoadHour` | `timestamp_utc` (hour start) | weather-zone and ERCOT native load | ERCOT = Σ zones within 1 MW |
+| `PriceInterval` | `timestamp_utc`, `settlement_point` | real-time price, adders, day-ahead price | finite; adders ≥ 0 |
+| `WeatherHour` | `timestamp_utc`, `station_id` | temperature, dew point | physical range checks |
+| `ForecastIssue` | `issue_time_utc`, `target_time_utc`, `product` | point forecast, quantiles, `available_at` | `available_at` ≤ decision time when used |
+| `PeakProbability` | `issue_time_utc`, `rule_id`, `window_start_utc` | probability, model, scenarios, MC standard error | probabilities in a month sum to 1 ± 1e-9 |
+| `EventCatalogRecord` | `rule_id`, `billing_year`, `month` | selected interval/window, MW, identification probability, near-peak set, g₂…g₁₀, δ, stress flags, official match | probability ∈ [0, 1] |
+| `StressFlag` | `timestamp_utc`, `indicator` | flag, value, threshold | indicator in enumerated set |
+| `ArchetypeParams` | `archetype_id` | CPD, load factor, φ, δ, ramp, h_max, T_d, κ, restart energy, v, covered status, baseline mode | sourced or `scenario_input` |
+| `DecisionResult` | `scenario_id`, `site_id`, `billing_year` | schedule reference, determinant and binding term, charges, ledger totals, curtailed and deferred MWh, H, v*, regret, solver diagnostics | ledger balances; solver status optimal or reported |
+| `LedgerEntry` | `scenario_id`, `site_id`, `flow_id` | category (transmission, energy, compute, program, penalty), amount USD, usd_year | each flow appears once |
+| `AggregateResult` | `scenario_id`, `month` | D, mix, baseline mode, recomputed peak, γ, γ*, fixed-point status, rebound peak | γ ≤ γ* |
+| `Determinant` | `rule_id`, `customer_id`, `billing_year` | d⁴, d¹², NCP (by ρ), LLMBD, binding term | LLMBD ≥ each term |
+| `Allocation` | `rule_id`, `scenario_id`, `billing_year` | TCOS, Σ billing demand, rate, charges by entity, residual | residual ≤ $1 |
+| `IncidenceRecord` | `scenario_id`, `level`, `entity` | share, charge, change, identification status (exact, bounded, scenario), bounds | lower ≤ upper |
+| `RunRecord` | `run_id` | code version, configuration hash, input hashes, seeds, solver settings, start and end time, host resources | complete before results are accepted |
+
+### Acquisition record
+
+Every acquired file is recorded as one JSON line in `data/raw/MANIFEST.jsonl` with source identifier, requested and final URL, repository-relative path, byte count, SHA-256 digest, content type, HTTP status and UTC retrieval time. Files live under `data/raw/<source key>/` as listed in `packages/cpflex/src/cpflex/data/registry.py`. Re-acquisition is idempotent; a refreshed file whose digest changed is stored under a `__vintage_<timestamp>` name rather than overwritten.

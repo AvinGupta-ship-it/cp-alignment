@@ -1,0 +1,44 @@
+rule_id: ercot_llmbd_2026
+status: adopted
+jurisdiction: ERCOT
+title: "Large load minimum billing demand (LLMBD)"
+citations:
+  - {register_id: R-01, clause: "16 TAC 25.193(f)(1)-(3)", page: "195-197", status: verified-primary}
+  - {register_id: R-01, clause: "16 TAC 25.192(f)(2)(B)-(C)", page: "183", status: verified-primary}
+  - {register_id: R-01, clause: "16 TAC 25.252(a)", page: "199", status: verified-primary}
+  - {register_id: R-05, clause: "16 TAC 25.194(b)(1); definition of contracted peak demand", status: verified-primary-copy}
+applicability:
+  customer_class: "large load customer that must comply with 16 TAC 25.194"
+  threshold_mw: 75
+  not_energized_as_of: 2026-10-08
+  cases:
+    - new_interconnection_ge_75mw
+    - expansion_reaching_75mw_first_time
+    - expansion_ge_75mw_at_site_above_75mw
+floors:
+  new_interconnection:
+    combine: max
+    terms:
+      - {basis: contracted_peak_demand, coefficient: 0.85, citation: "25.193(f)(2)(A)(i)"}
+      - {basis: ncp, coefficient: 1.0, period: "12 months ending Sep 30 used for most recent 12CP", resolution: {default: 15, alternatives: [30r, 30c, 60], interpretation: I-03}, citation: "25.193(f)(2)(A)(ii)"}
+      - {basis: cp12, coefficient: 1.0, citation: "25.193(f)(2)(A)(iii)"}
+  expansion:
+    formula: "max(cp12_total, min(total_interconnection_capacity, cp12 + cpd_coefficient * contracted_peak_demand_basis))"
+    cpd_coefficient: 0.85
+    contracted_peak_demand_basis: {default: incremental, alternatives: [total], interpretation: I-04}
+    citation: "25.193(f)(2)(B)"
+duration:
+  min_years: 15
+  monthly_payments: 180
+  commencement: "energization of facilities or upgrades necessary to deliver capacity, as determined by ERCOT, irrespective of customer energization"
+  discontinuation: "15 years after commencement or on written notice that the SLLIA is terminated, whichever is earlier"
+  citation: "25.193(f)(3); 25.192(f)(2)(B)-(C)"
+financial_security:
+  amount: "DSP most recently approved monthly retail transmission rate x LLMBD x 60"
+  termination: "remaining balance of future payments due within 90 days of SLLIA termination"
+  citation: "R-01 commission response, p.164"
+billing:
+  retail: "DSP charges the REP serving the customer based upon the LLMBD"
+  wholesale: "ERCOT adds (highest LLMBD in period - 12CP demand) to the DSP 12CP demand value"
+  proxy_for_non_ioU_dsp: "proxy LLMBD under 25.193(f) used in wholesale adjustment"
+interpretations: [I-03, I-04, I-05]

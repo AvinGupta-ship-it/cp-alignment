@@ -1,0 +1,49 @@
+rule_id: ercot_12cp_2026
+status: adopted
+jurisdiction: ERCOT
+title: "Twelve coincident peak (12CP) wholesale transmission allocation"
+citations:
+  - {register_id: R-01, clause: "16 TAC 25.192(b)(3)-(6)", page: "174-176", status: verified-primary}
+  - {register_id: R-01, clause: "16 TAC 25.192(d)(1)-(2)", page: "177", status: verified-primary}
+  - {register_id: R-01, clause: "16 TAC 25.192(f)(1)-(4)", page: "181-185", status: verified-primary}
+vintage:
+  adopted: 2026-12-17
+  effective: {value: 2027-01-06, status: secondary, interpretation: I-08}
+  first_measurement_period: {start: 2026-10-01, end: 2027-09-30, citation: "R-01 p.191"}
+  first_report_due: {value: 2027-12-01, citation: "R-01 p.191"}
+  first_billing: {value: "docket approving DSP billing demands using the 2027 report", interpretation: I-07}
+  retail_transition: {value: 2027-06-01, citation: "R-01 16 TAC 25.193(j), p.197-198"}
+billing_period:
+  start_month_day: "10-01"
+  end_month_day: "09-30"
+  local_timezone: America/Chicago
+interval:
+  length_min: 30
+  rolling_step_min: 15
+  alignment: "starts at the beginning of each hour and at each 15-minute increment thereafter"
+  citation: "R-01 16 TAC 25.192(b)(6)"
+peak_selection:
+  months: [10, 11, 12, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  peaks_per_month: 1
+  quantity: "ERCOT system demand"
+  exclusions: [export_out_of_ercot, wholesale_storage_load]
+  measurement_basis: {value: settlement, interpretation: I-06}
+  tie_rule: {value: earliest, interpretation: I-02}
+  straddle_rule: {value: month_of_window_start, interpretation: I-01}
+determinant:
+  level: dsp
+  aggregation: mean
+  includes: [transmission_voltage_load, block_load_transfers]
+  citation: "R-01 16 TAC 25.192(b)(3)"
+adjustments:
+  llmbd_to_dsp:
+    rule_ref: ercot_llmbd_2026
+    formula: "DSP billing demand = DSP 12CP demand value + sum over covered customers of (max LLMBD in period - customer 12CP demand)"
+    citation: "R-01 16 TAC 25.192(b)(4), (f)(2)(A)"
+rate:
+  numerator: tcos
+  denominator: sum_dsp_billing_demand
+  conversion: "annual rate converted to monthly; monthly charge = TSP monthly rate x DSP previous-year billing demand"
+  lag_years: 1
+  citation: "R-01 16 TAC 25.192(d)(1)-(2)"
+interpretations: [I-01, I-02, I-06, I-07, I-08]

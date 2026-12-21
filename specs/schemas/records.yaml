@@ -1,0 +1,240 @@
+schema_version: "1.0.0"
+conventions:
+  timestamp: "timezone-aware UTC, interval start, nanosecond precision"
+  local_timezone: "America/Chicago"
+  power_unit: "MW"
+  energy_unit: "MWh"
+  price_unit: "USD/MWh"
+  rate_unit: "USD/(kW*yr)"
+  money: {unit: "USD", requires: "usd_year"}
+  provenance_classes: [official_observation, official_revised, official_publication, published_estimate,
+                       literature_bound, scenario_input, simulated_outcome, derived_estimate]
+
+common_fields: &common
+  source_id: {type: string, pattern: "^DS-[0-9]{2}$|^derived$|^model$"}
+  provenance_class: {type: enum, ref: conventions.provenance_classes}
+  data_vintage: {type: date}
+  schema_version: {type: string}
+
+records:
+  Citation:
+    fields:
+      register_id: {type: string, pattern: "^R-[0-9]{2}$"}
+      clause: {type: string}
+      page: {type: string, nullable: true}
+      status: {type: enum, values: [verified-primary, verified-primary-copy, verified-extract, secondary, located, lead]}
+
+  SystemInterval:
+    key: [timestamp_utc]
+    fields:
+      timestamp_utc: {type: timestamp}
+      local_start: {type: timestamp_local}
+      is_dst: {type: bool}
+      repeated_hour: {type: bool}
+      day_intervals: {type: int, allowed: [92, 96, 100]}
+      demand_mw: {type: float64, unit: MW, min: 0}
+      demand_basis: {type: enum, values: [settlement, operational, proxy]}
+      generation_mw: {type: float64, unit: MW, nullable: true}
+      dc_export_mw: {type: float64, unit: MW, nullable: true}
+      storage_charge_mw: {type: float64, unit: MW, min: 0, nullable: true}
+      wind_mw: {type: float64, unit: MW, min: 0, nullable: true}
+      solar_mw: {type: float64, unit: MW, min: 0, nullable: true}
+      net_load_mw: {type: float64, unit: MW}
+      <<: *common
+    constraints:
+      - "abs(net_load_mw - (demand_mw - wind_mw - solar_mw)) <= 1e-6"
+      - "count per local day equals day_intervals"
+
+  NativeLoadHour:
+    key: [timestamp_utc]
+    fields:
+      timestamp_utc: {type: timestamp}
+      zone_mw: {type: map[string, float64], unit: MW}
+      ercot_mw: {type: float64, unit: MW}
+      <<: *common
+    constraints: ["abs(ercot_mw - sum(zone_mw)) <= 1.0"]
+
+  PriceInterval:
+    key: [timestamp_utc, settlement_point]
+    fields:
+      timestamp_utc: {type: timestamp}
+      settlement_point: {type: string}
+      rt_price: {type: float64, unit: USD/MWh}
+      rt_adder: {type: float64, unit: USD/MWh, min: 0, nullable: true}
+      da_price: {type: float64, unit: USD/MWh, nullable: true}
+      <<: *common
+
+  WeatherHour:
+    key: [timestamp_utc, station_id]
+    fields:
+      timestamp_utc: {type: timestamp}
+      station_id: {type: string}
+      temperature_c: {type: float64, min: -40, max: 55}
+      dewpoint_c: {type: float64, min: -60, max: 40, nullable: true}
+      <<: *common
+
+  ForecastIssue:
+    key: [issue_time_utc, target_time_utc, product]
+    fields:
+      issue_time_utc: {type: timestamp}
+      available_at_utc: {type: timestamp}
+      target_time_utc: {type: timestamp}
+      product: {type: string}
+      point_mw: {type: float64, unit: MW}
+      quantiles_mw: {type: map[float, float64], nullable: true}
+      <<: *common
+    constraints: ["available_at_utc >= issue_time_utc", "quantiles non-decreasing in level"]
+
+  PeakProbability:
+    key: [issue_time_utc, rule_id, window_start_utc]
+    fields:
+      issue_time_utc: {type: timestamp}
+      rule_id: {type: string}
+      window_start_utc: {type: timestamp}
+      probability: {type: float64, min: 0, max: 1}
+      mc_se: {type: float64, min: 0}
+      model_id: {type: string}
+      n_scenarios: {type: int, min: 1}
+    constraints: ["sum of probability over candidate windows of a month = 1 +/- 1e-9"]
+
+  EventCatalogRecord:
+    key: [rule_id, billing_year, month]
+    fields:
+      rule_id: {type: string}
+      billing_year: {type: int}
+      month: {type: int, min: 1, max: 12}
+      selected_start_utc: {type: timestamp}
+      selected_mw: {type: float64, unit: MW}
+      identification_probability: {type: float64, min: 0, max: 1}
+      near_peak_windows: {type: list[timestamp]}
+      separation_mw: {type: map[int, float64], unit: MW, description: "g_k for k in {2,3,5,10}"}
+      stability_delta_mw: {type: float64, unit: MW, min: 0}
+      stress_flags: {type: map[string, bool]}
+      official_match: {type: enum, values: [exact, within_one, mismatch, not_applicable]}
+      eligible: {type: bool}
+      <<: *common
+
+  StressFlag:
+    key: [timestamp_utc, indicator]
+    fields:
+      timestamp_utc: {type: timestamp}
+      indicator: {type: enum, values: [gross_top1, net_top1, adder_positive, price_ge_1000, emergency, temp_extreme]}
+      flag: {type: bool}
+      value: {type: float64, nullable: true}
+      threshold: {type: float64, nullable: true}
+      <<: *common
+
+  ArchetypeParams:
+    key: [archetype_id]
+    fields:
+      archetype_id: {type: string}
+      cpd_mw: {type: float64, min: 0}
+      load_factor: {type: float64, min: 0, max: 1}
+      flexible_share: {type: float64, min: 0, max: 1}
+      max_depth: {type: float64, min: 0, max: 1}
+      ramp_mw_per_interval: {type: float64, min: 0}
+      max_episode_h: {type: float64, min: 0}
+      deadline_h: {type: float64, min: 0, nullable: true}
+      rebound_factor: {type: float64, min: 0}
+      restart_energy_mwh: {type: float64, min: 0}
+      compute_value_usd_mwh: {type: float64, min: 0}
+      pue0: {type: float64, min: 1}
+      pue_beta_per_c: {type: float64, min: 0}
+      idle_fraction: {type: float64, min: 0, max: 1}
+      covered: {type: enum, values: [not_covered, new_interconnection, expansion]}
+      baseline_mode: {type: enum, values: [existing_in_history, new_addition]}
+      parameter_sources: {type: map[string, string]}
+      <<: *common
+
+  DecisionResult:
+    key: [scenario_id, site_id, billing_year]
+    fields:
+      scenario_id: {type: string}
+      site_id: {type: string}
+      billing_year: {type: int}
+      policy: {type: enum, values: [E-NR, E-TH, E-MY, E-RH, E-PF, E-NCP]}
+      determinant_kw: {type: float64}
+      binding_term: {type: enum, values: [cp4, cp12, ncp, contracted, expansion_sum, expansion_cap]}
+      transmission_usd: {type: float64}
+      energy_usd: {type: float64}
+      compute_cost_usd: {type: float64}
+      program_usd: {type: float64}
+      curtailed_mwh: {type: float64, min: 0}
+      deferred_mwh: {type: float64, min: 0}
+      rebound_mwh: {type: float64, min: 0}
+      hours_per_determinant_mw: {type: float64, min: 0, nullable: true}
+      breakeven_value_usd_mwh: {type: float64, nullable: true}
+      regret_usd: {type: float64, nullable: true}
+      solver_status: {type: string}
+      mip_gap: {type: float64, nullable: true}
+      usd_year: {type: int}
+      <<: *common
+
+  LedgerEntry:
+    key: [scenario_id, site_id, flow_id]
+    fields:
+      category: {type: enum, values: [transmission, energy, compute, program, penalty, restart]}
+      amount_usd: {type: float64}
+      usd_year: {type: int}
+    constraints: ["each flow_id appears once", "sum by category equals DecisionResult totals within 1e-6 USD"]
+
+  AggregateResult:
+    key: [scenario_id, billing_year, month]
+    fields:
+      flexible_capacity_mw: {type: float64, min: 0}
+      mix: {type: map[string, float64]}
+      baseline_mode: {type: enum, values: [B0, B1, B2]}
+      original_peak_mw: {type: float64}
+      recomputed_peak_mw: {type: float64}
+      gamma: {type: float64}
+      gamma_bound: {type: float64}
+      fixed_point_status: {type: enum, values: [not_applicable, converged, multiple, cycle, max_iter]}
+      rebound_peak_start_utc: {type: timestamp, nullable: true}
+      <<: *common
+    constraints: ["gamma <= gamma_bound + 1e-9"]
+
+  Determinant:
+    key: [rule_id, customer_id, billing_year]
+    fields:
+      d4_mw: {type: float64, nullable: true}
+      d12_mw: {type: float64, nullable: true}
+      ncp_mw: {type: map[string, float64], description: "by resolution: 15, 30r, 30c, 60"}
+      llmbd_mw: {type: float64, nullable: true}
+      binding_term: {type: string}
+    constraints: ["llmbd_mw >= max(0.85*cpd, ncp[rho], d12) - 1e-9 when covered new interconnection"]
+
+  Allocation:
+    key: [rule_id, scenario_id, billing_year]
+    fields:
+      tcos_usd: {type: float64, min: 0}
+      sum_billing_demand_kw: {type: float64, min: 0}
+      rate_usd_per_kw_yr: {type: float64, min: 0}
+      charges_usd: {type: map[string, float64]}
+      residual_usd: {type: float64}
+      usd_year: {type: int}
+    constraints: ["abs(residual_usd) <= 1.0"]
+
+  IncidenceRecord:
+    key: [scenario_id, level, entity]
+    fields:
+      level: {type: enum, values: [ercot, dsp, rate_class, customer]}
+      share: {type: float64, nullable: true}
+      share_lower: {type: float64, nullable: true}
+      share_upper: {type: float64, nullable: true}
+      charge_usd: {type: float64, nullable: true}
+      identification: {type: enum, values: [exact, bounded, scenario]}
+      usd_year: {type: int}
+
+  RunRecord:
+    key: [run_id]
+    fields:
+      run_id: {type: uuid}
+      experiment_id: {type: string, pattern: "^E[0-9]{2}$"}
+      code_version: {type: string}
+      config_hash: {type: string}
+      input_hashes: {type: map[string, string]}
+      seeds: {type: list[int]}
+      solver: {type: map[string, string]}
+      started_utc: {type: timestamp}
+      finished_utc: {type: timestamp}
+      host: {type: map[string, string]}

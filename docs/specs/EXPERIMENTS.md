@@ -1,0 +1,128 @@
+# Prespecified Computational Experiments
+
+Companion to `RESEARCH_MANUAL.md` §4 and §10.
+
+## 1. Rules for all experiments
+
+- **Versioning.** This file is version 1.0.0. Any change after an experiment's first full-configuration run increments the version, records the change and its reason in `CHANGELOG.md` under "Methods", and marks affected analyses `exploratory` in result metadata. Decision criteria are never changed after results are seen.
+- **Common design.** Replay years 2019–2026 for 12CP (billing years ending 30 September) and summers 2018–2026 for 4CP, extended back to 2011 where data pass the eligibility rules (`DATA_CONTRACTS.md` §5). Forecast evaluation uses rolling origins with test years 2018–2026. Paired comparisons share system paths, prices, weather, forecasts and random streams (common random numbers seeded by (year, month, replicate)).
+- **Default scenario values.** R = $66.76/kW-yr as a labeled scenario until the authoritative series (DS-03) is reproduced, then R(y) by year. CPD 100 MW. Contract: full real-time exposure, with hedge and partial exposure in E09. Information: M2 at 09:00 CPT. NCP resolution 15 minutes. Expansion basis incremental. Baseline B0 with B1 and B2 in E13–E17.
+- **Uncertainty.** Block bootstrap over billing months resampled by year (2,000 replicates); proxy-error Monte Carlo (2,000 draws); scenario envelopes over archetype parameters (Sobol sequence of 1,024 points per archetype). Intervals are 90 % unless stated.
+- **Outputs.** Each experiment writes `results/Exx/` with Parquet tables, a JSON run record and the figure or table sources named below.
+
+## 2. Experiments
+
+### E01 — Official 4CP reproduction and proxy characterization
+- **Question.** Does the public demand data reproduce official 4CP intervals and loads, and how large is proxy error?
+- **Inputs.** DS-01, DS-02, DS-04, DS-05, DS-10.
+- **Procedure.** Build the demand source per `DATA_CONTRACTS.md` §2; calibrate the proxy on odd months and evaluate on even months, then swap; identify 4CP intervals; compare with official.
+- **Dependent variables.** Exact and ±1-interval match rates; MW error at official intervals; hourly RMSE on holdout months; monthly-maximum timing agreement with DS-10.
+- **Decision.** Component B acceptance criteria. Failure triggers the restriction rule (manual §5, Component B).
+- **Outputs.** Table S1 (match table), discrepancy report, Table 2.
+
+### E02 — Counterfactual 12CP event catalog
+- **Question.** When would 12CP windows have occurred, how separated and stable are they, and how often do they coincide with 4CP intervals?
+- **Independent variables.** Rule (4CP, 12CP), interpretations I-01, I-02.
+- **Dependent variables.** Window timing (hour, day type), MW, identification probability, g₂, g₃, g₅, g₁₀, near-peak day counts at 1/2/3 %, δ, overlap with 4CP, count outside June–September, months affected by I-01.
+- **Controls.** Identical demand series; eligibility rule.
+- **Outputs.** Event catalog; Fig. 2; Table S2.
+- **Interpretation.** Descriptive; feeds H1b, H3, H5.
+
+### E03 — Stress coincidence of billing peaks
+- **Question.** How often do 4CP intervals and 12CP windows coincide with each stress indicator?
+- **Dependent variables.** For each indicator s: share of peak windows flagged; median rank of the peak window in the month's s-distribution; hours between the gross-load peak and the month's net-load peak.
+- **Comparisons.** 4CP vs 12CP summer months; 12CP non-summer months by season.
+- **Outputs.** Table S3; Fig. 2 panel.
+
+### E04 — Overview arithmetic and revenue-neutral rate ratios
+- **Question.** Verify the overview's illustrative arithmetic and estimate ρ_R(y).
+- **Procedure.** (a) 100 MW constant load: charges at R = $66.76 under 4CP and 12CP (fixed rate); per-interval values R/4 and R/12; (b) ρ_R(y) = ERCOT 4CP(y) / ERCOT 12CP(y), no response, no LLMBD; with proxy-error intervals; with response add-back bounds; (c) the same with illustrative LLMBD adjustments A ∈ {0, 1, 5, 10} GW.
+- **Decision.** H1a exact; H1b per manual §4.
+- **Outputs.** Table 1; Fig. 1 panel.
+
+### E05 — LLMBD regime analysis
+- **Question.** Verify P2 and P2′ on archetype profiles and quantify the remaining incentive for covered loads.
+- **Independent variables.** Archetype, load factor (0.5–0.98), κ = NCP/CPD (0.6–1.0), NCP resolution ρ (15, 30r, 30c, 60), expansion basis (incremental, total), TIC.
+- **Dependent variables.** Binding term frequency; ω (12CP term excess under coarse ρ); v*_NCP(x) curves; W₂₅₀ (MW of NCP reduction with v*_NCP − p̄ ≥ $250/MWh); savings from NCP capping and required curtailed energy; ∂b/∂d¹² for expansions; timing of NCP-capping curtailment.
+- **Decision.** H2a: zero violations for ρ ∈ {15, 30r}. H2b and H2c per manual §4.
+- **Outputs.** Fig. 4 panel (regime map), Table S5.
+
+### E06 — Forecast skill, calibration and alert trade-offs
+- **Question.** How skillful and calibrated are public-information peak probabilities by month, and what is the capture–burden trade-off?
+- **Independent variables.** Model (M0–M3), rule, decision time (09:00 day-of; 15:00 day-ahead), month class (summer, winter, shoulder).
+- **Dependent variables.** Daily-peak MAPE; pinball and CRPS; Brier and log scores for peak window and peak day; reliability slopes; recall at alert budgets (5, 10, 20, 40 alerts per month); false alarms per capture.
+- **Partitions.** Rolling origin, test years 2018–2026; extreme months included in tests and also reported separately.
+- **Decision.** Component C acceptance criteria; model selection by economic value in E07 among models not significantly worse on Brier score.
+- **Outputs.** Fig. 3 panel, Tables S6–S7, reliability diagrams.
+
+### E07 — Information attainability α
+- **Question.** What share of perfect-foresight value can be attained with public information, by rule and month?
+- **Independent variables.** Rule (4CP, 12CP), archetype constraints (A2, A3, A4, A5), v ∈ {100, 1,000, 5,000} USD/MWh treated as a free parameter for every archetype, information set.
+- **Dependent variables.** α overall and by month; value per curtailment hour; H.
+- **Comparisons.** Paired Δα = α₁₂ − α₄.
+- **Decision.** H3 criteria (manual §4).
+- **Outputs.** Fig. 3; Table S8.
+- **Interpretation.** A finding of α₁₂ ≈ α₄ would imply that dilution, not information, dominates the change in private value; that would be reported as a contradiction of H3.
+
+### E08 — Archetype comparison
+- **Question.** How do archetypes differ in value and outcomes under the same tariff and information?
+- **Dependent variables.** Net value, curtailed MWh, deferred work, rebound MWh, peaks captured, transmission charges, v*.
+- **Outputs.** Fig. 5; Table S9.
+
+### E09 — Interactions
+- **Question.** How do forecast quality, deferral capability, floors, load factor, price exposure and v interact?
+- **Design.** Sobol sequence over (forecast-skill multiplier on error scale 0.5–1.5, T_d, κ, load factor, φ_p, v on log scale), 1,024 points per archetype, each evaluated with E-RH (or the verified myopic surrogate) over all replay years.
+- **Dependent variables.** Net value; summer-peak reduction; alignment index.
+- **Analysis.** Morris screening; Shapley effects for correlated groups (weather–price–load drawn jointly; v and φ treated as a group).
+- **Outputs.** Response surfaces (SI), Table S10.
+
+### E10 — Curtailment without recovery versus deferral with rebound
+- **Question.** How do outcomes change when curtailed work is deferred rather than lost?
+- **Design.** Paired runs of A2 and A3 with deferral enabled and disabled; rebound priced and peak-tested.
+- **Dependent variables.** Net value; rebound timing; incidence of rebound creating new own-NCP (covered loads) or new system peaks.
+- **Outputs.** Fig. 5 panel.
+
+### E11 — Break-even compute values
+- **Question.** Which compute values make curtailment worthwhile under each rule?
+- **Dependent variables.** v* as a function of H for 4CP, 12CP, covered (NCP), expansions; under perfect foresight and each information set.
+- **Outputs.** Fig. 4.
+
+### E12 — Demand-management-service scenario
+- **Question.** How would a 24-hour-notice availability product interact with 12CP incentives?
+- **Design.** Labeled hypothetical payments (availability USD/MW-month on a grid) and deployment frequencies; mutual exclusivity with price-responsive curtailment; for large D, partial-equilibrium price sensitivity using an empirically fitted relation between real-time price and net load (sensitivity only).
+- **Outputs.** Table S12, labeled hypothetical.
+
+### E13 — Aggregate displacement and fixed points
+- **Question.** How much does aggregate curtailment reduce recomputed peaks?
+- **Independent variables.** D ∈ {1, 2, 5, 10, 20} GW; mix; baseline B0/B1/B2; aggregation mode (open loop, fixed point, centralized); rule.
+- **Dependent variables.** γ_m(D), γ*_m, rebound peaks, timing shifts, fixed-point status, ψ (H4).
+- **Decision.** H4 and H5 criteria; zero γ > γ* violations.
+- **Outputs.** Fig. 6; Table S13.
+
+### E14 — Alignment with stress
+- **Question.** Do induced reductions coincide with stress?
+- **Dependent variables.** A_r(s) for each indicator and for E-NCP curtailment by covered loads; paired differences between rules and between indicators.
+- **Decision.** H6a criteria; H6b reported two-sided.
+- **Outputs.** Fig. 7; Table S14.
+
+### E15 — Robustness and ablations
+- **Ablations (one at a time, then pairwise for the three largest effects).** Information (perfect vs public vs climatology); peak weighting (N, interval length); floors (none, adopted, 100 % CPD); price exposure; workload recovery; endogeneity (open loop vs fixed point); pass-through (wholesale vs TCRF class structure); participation share; baseline (B0/B1/B2); demand source (official-calibrated proxy vs alternative calibration); NCP resolution; solver tolerance; risk aversion (CVaR 95 %).
+- **Robustness criterion.** A headline conclusion is "robust" if its sign is unchanged across all ablations and baselines and its magnitude changes by less than a factor of two; otherwise reported as conditional with the conditions listed.
+- **Outputs.** Table S15.
+
+### E16 — Revenue-equivalent design comparison
+- **Designs.** 4CP; 12CP; 12CP + LLMBD (adopted); 12CP using net-load peaks; stress-weighted allocation (weights proportional to a stress indicator over the top 1 % intervals); LLMBD with a curtailable-capacity carve-out; LLMBD at 100 % CPD; 1CP annual peak. All hypothetical except the adopted design.
+- **Outcomes.** Attainable private value per MW of flexible capacity; stress-aligned recomputed-peak reduction; flat-load charge; residual-class charge.
+- **Decision.** H8 dominance criterion (≥ 80 % of uncertainty draws).
+- **Outputs.** Fig. 9; Table S16.
+
+### E17 — Incidence
+- **Question.** Who pays under each rule and scenario?
+- **Levels.** ERCOT, DSP (exact for 4CP; bounded for 12CP), rate class (scenario), archetype (exact in model).
+- **Decision.** H7 criteria.
+- **Outputs.** Fig. 8; Table S17.
+
+### E18 — Analytical limits and negative controls
+- **Tests.** P1–P9 identities; E-NR equals baseline; zero flexibility; v → ∞; constant price; known peaks equal E-PF; flat load; floor binding and nonbinding; deferral versus loss; single customer pays TCOS; myopic closed form equals LP; enumeration equals MILP; γ ≤ γ*.
+- **Decision.** All pass; any failure blocks downstream experiments.
+- **Outputs.** Test report in `results/validation/`.
