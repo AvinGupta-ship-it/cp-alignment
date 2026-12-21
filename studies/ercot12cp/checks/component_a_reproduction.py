@@ -10,8 +10,6 @@ from __future__ import annotations
 import argparse
 import json
 import math
-import re
-import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -19,42 +17,10 @@ import pandas as pd
 
 import cpalloc
 from cpalloc.timeclock import local_ending_to_utc_start
-from cpflex.data.parse import ParseError, parse_4cp_calculation, parse_rate_matrix
+from cpflex.data.official import official_calculations
+from cpflex.data.parse import parse_rate_matrix
 
 TZ = "America/Chicago"
-EXCLUDE = re.compile(r"PRELIMINARY|Comparison|-0\dCP|\d{4}-0\dCP", re.IGNORECASE)
-PREFER = [re.compile(p, re.IGNORECASE) for p in (r"revised|amendment", r"filing|filed", r".")]
-
-
-def unpack(root: Path) -> Path:
-    archive = root / "data/raw/ercot/4cp_archive/1996-2020_FourCoincidentPeakCalculations.zip"
-    out = root / "data/interim/ercot/4cp_archive"
-    if not out.exists():
-        out.mkdir(parents=True)
-        with zipfile.ZipFile(archive) as zf:
-            zf.extractall(out)
-    return out
-
-
-def candidate_files(root: Path) -> list[Path]:
-    arch = unpack(root)
-    files = [p for p in arch.rglob("*") if p.suffix.lower() in (".xls", ".xlsx")]
-    files += sorted((root / "data/raw/ercot/4cp_np9_83_m").glob("*.zip"))
-    return [f for f in files if not EXCLUDE.search(f.name)]
-
-
-def choose(calcs: list) -> dict[int, object]:
-    by_year: dict[int, list] = {}
-    for c in calcs:
-        by_year.setdefault(c.year, []).append(c)
-    chosen = {}
-    for year, group in by_year.items():
-        for pat in PREFER:
-            hits = [c for c in group if pat.search(Path(c.path).name)]
-            if hits:
-                chosen[year] = sorted(hits, key=lambda c: c.path)[-1]
-                break
-    return chosen
 
 
 def reproduce_calculation(calc, rule) -> dict:
@@ -161,13 +127,7 @@ def main(argv: list[str] | None = None) -> int:
     root = args.root.resolve()
     rule = cpalloc.load_cp(root / "specs/rules/ercot_4cp.yaml")
 
-    parsed, failures = [], []
-    for f in candidate_files(root):
-        try:
-            parsed.append(parse_4cp_calculation(f))
-        except (ParseError, ValueError, KeyError) as exc:
-            failures.append({"file": f.name, "reason": str(exc)[:200]})
-    chosen = choose(parsed)
+    chosen, failures = official_calculations(root)
     repro = [reproduce_calculation(chosen[y], rule) for y in sorted(chosen)]
 
     official = {f"ercot_4cp_{r['year']}": r["ercot_average_published_mw"] * 1000.0 for r in repro}
