@@ -1,0 +1,115 @@
+{
+  "experiment": "E01",
+  "proxy_version": "gen+wsl-interchange/1",
+  "confirmatory_sample": {
+    "n": 33,
+    "exact_rate": 0.8484848484848485,
+    "within_1_rate": 0.9090909090909091,
+    "same_day_rate": 0.9696969696969697,
+    "median_abs_pct_error_at_official": 0.015580020056060724,
+    "mean_pct_error_at_official": -0.048726805678988884,
+    "sd_mw_error_at_official": 88.88333313669632,
+    "years": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2023,
+      2024,
+      2025,
+      2026
+    ]
+  },
+  "pre_interchange_sample": {
+    "n": 39,
+    "exact_rate": 0.8461538461538461,
+    "within_1_rate": 0.8717948717948718,
+    "same_day_rate": 0.8974358974358975,
+    "median_abs_pct_error_at_official": 0.9569695702170891,
+    "mean_pct_error_at_official": -0.8795430735781903,
+    "sd_mw_error_at_official": 316.5423893298842,
+    "years": [
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018
+    ]
+  },
+  "acceptance": {
+    "within_1_at_least_0.90": true,
+    "exact_at_least_0.75": true,
+    "median_abs_pct_error_at_most_0.5": true
+  },
+  "proxy_error_sd_pct_at_official": 0.1307040710803766,
+  "misses_confirmatory": [
+    {
+      "year": 2016,
+      "month": 7,
+      "official_label": "7/14/2016 16:30",
+      "proxy_selected_local_end": "2016-07-14 16:00",
+      "offset_intervals": -2,
+      "gap_max_minus_official_interval_pct": 0.1896895183275196,
+      "candidate_explanation": "within twice the proxy error SD at official intervals"
+    },
+    {
+      "year": 2016,
+      "month": 9,
+      "official_label": "9/19/2016 16:15",
+      "proxy_selected_local_end": "2016-09-19 16:45",
+      "offset_intervals": 2,
+      "gap_max_minus_official_interval_pct": 0.7391536652104687,
+      "candidate_explanation": "unexplained by proxy error"
+    },
+    {
+      "year": 2018,
+      "month": 9,
+      "official_label": "9/19/2018 16:30",
+      "proxy_selected_local_end": "2018-09-18 16:30",
+      "offset_intervals": -96,
+      "gap_max_minus_official_interval_pct": 0.12611969086395344,
+      "candidate_explanation": "within twice the proxy error SD at official intervals"
+    },
+    {
+      "year": 2020,
+      "month": 7,
+      "official_label": "7/13/2020 16:45",
+      "proxy_selected_local_end": "2020-07-13 17:00",
+      "offset_intervals": 1,
+      "gap_max_minus_official_interval_pct": 0.133800583487307,
+      "candidate_explanation": "within twice the proxy error SD at official intervals"
+    },
+    {
+      "year": 2026,
+      "month": 6,
+      "official_label": "6/18/2026 17:00",
+      "proxy_selected_local_end": "2026-06-18 16:45",
+      "offset_intervals": -1,
+      "gap_max_minus_official_interval_pct": 0.013282565137591587,
+      "candidate_explanation": "within twice the proxy error SD at official intervals"
+    }
+  ],
+  "native_load_cross_check_2016_on": {
+    "mean_diff_pct_by_half": {
+      "even_months": 0.028802478022030644,
+      "odd_months": 0.03430375181965407
+    },
+    "rmse_mw_median_by_half": {
+      "even_months": 25.989918644613606,
+      "odd_months": 24.79332509211495
+    }
+  },
+  "not_yet_available": [
+    "DS-10 monthly operations reports (monthly-maximum timing)",
+    "official 4CP calculations for 2021 and 2022"
+  ]
+}

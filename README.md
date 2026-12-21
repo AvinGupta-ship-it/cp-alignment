@@ -33,15 +33,23 @@ python -m cpflex.data.acquire R-01 R-03 R-04 R-06 R-15 DS-01 DS-02 DS-03 DS-04 D
     DS-07 DS-11 DS-12 DS-14 --root .
 ```
 
+Harmonized tables (UTC interval starts, average MW) are then built under `data/interim/`:
+
+```bash
+python -m cpflex.data.build --root .
+```
+
 ## Checks
 
 ```bash
 pytest packages/cpalloc/tests                       # 200 examples per property
 HYPOTHESIS_PROFILE=full pytest packages/cpalloc/tests   # 10,000 examples per property
+pytest packages/cpflex/tests
 python studies/ercot12cp/checks/component_a_reproduction.py --root .
+python studies/ercot12cp/experiments/e01_official_4cp_reproduction.py --root .
 ```
 
-The reproduction check writes `results/validation/component_a.json` and two CSV tables.
+Outputs are written to `results/validation/`.
 
 ## License
 

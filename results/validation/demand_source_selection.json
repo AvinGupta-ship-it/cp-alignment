@@ -1,0 +1,28 @@
+{
+  "decision": "generation-based balance computed from public data (DATA_CONTRACTS section 2, option 3)",
+  "series": "demand_mw = fuel-mix generation + wholesale storage load (negative) - EIA-930 net interchange",
+  "proxy_version": "gen+wsl-interchange/1",
+  "coverage": {
+    "fuel_mix_15min": "2007-01-01 to 2026-11-30 (local)",
+    "wholesale_storage_load_row": "2023 onward",
+    "eia930_interchange_hourly": "2015-07-01 onward; summer gaps of 12-48 hours in 2015-2018"
+  },
+  "options_considered": [
+    {
+      "option": 1,
+      "description": "settlement-based 15-minute ERCOT system demand product covering the sample",
+      "result": "not located in the ERCOT public archives reviewed (load and generation history pages, MIS report listings used for DS-02, DS-07, DS-14)"
+    },
+    {
+      "option": 2,
+      "description": "operational 15-minute system demand product covering the sample",
+      "result": "not located with historical coverage of the sample"
+    },
+    {
+      "option": 3,
+      "description": "generation-based proxy (MATHEMATICAL_FRAMEWORK section 4.1)",
+      "result": "selected; follows the Protocols 9.17.1 balance term by term. Whether settlement-only generators and block load transfers are included in the fuel-mix totals is not stated in the report; the combined effect of such differences is bounded by the E01 errors at official intervals"
+    }
+  ],
+  "benchmark": "results/validation/e01_summary.json"
+}
