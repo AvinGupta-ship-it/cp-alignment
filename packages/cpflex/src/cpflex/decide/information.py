@@ -28,7 +28,7 @@ from cpflex.forecast.daily import (
     windows_table,
 )
 from cpflex.forecast.models import Climatology, ThresholdRule
-from cpflex.forecast.rolling import budget_threshold, hour_score_matrix, rolling_fits
+from cpflex.forecast.rolling import YearFit, budget_threshold, hour_score_matrix, rolling_fits
 
 TZ = "America/Chicago"
 DAY_OF_HOUR = 9
@@ -64,11 +64,14 @@ def stage(
     train_start: pd.Timestamp,
     targets_day: bool,
     budgets: Iterable[int],
+    fits_out: dict[int, YearFit] | None = None,
 ) -> dict[int, StagedYear]:
     """Per test year: hour-probability frames for each model and alert masks for the
-    threshold policies (day-of decision only)."""
+    threshold policies (day-of decision only). ``fits_out`` collects the rolling fits."""
     out = {}
     for fit in rolling_fits(table, decision, test_years, train_start, targets_day):
+        if fits_out is not None:
+            fits_out[fit.year] = fit
         test = fit.test.reset_index(drop=True)
         days = pd.DatetimeIndex(test["day"])
         p_iso = test["p_m2_iso"].where(test["p_m2_iso"].notna(), test["p_m2"]).to_numpy()
@@ -102,9 +105,11 @@ def build_information(
     train_start: pd.Timestamp,
     budgets: Iterable[int],
     ercot_forecast: pd.DataFrame | None = None,
+    fits_out: dict[tuple[str, str], dict[int, YearFit]] | None = None,
 ) -> tuple[dict[str, pd.DataFrame], dict[tuple[str, str], dict[int, StagedYear]]]:
     """Windows tables per rule and staged fits per (rule, decision name). With
-    ``ercot_forecast`` the ERCOT postings replace the EIA-930 forecast."""
+    ``ercot_forecast`` the ERCOT postings replace the EIA-930 forecast. ``fits_out`` collects
+    the rolling fits per (rule, decision name)."""
     budgets = tuple(budgets)
     windows, staged = {}, {}
     for rname, (rule, k) in rules.items():
@@ -115,8 +120,11 @@ def build_information(
             assert_no_leakage(table)
             table["y"] = table["outcome"].astype(float)
             targets_day = issued is not None or decision.offset_days == 0
+            collected: dict[int, YearFit] | None = None
+            if fits_out is not None:
+                collected = fits_out.setdefault((rname, decision.name), {})
             staged[(rname, decision.name)] = stage(
-                table, decision, test_years, train_start, targets_day, budgets
+                table, decision, test_years, train_start, targets_day, budgets, collected
             )
     return windows, staged
 
