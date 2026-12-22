@@ -614,6 +614,7 @@ def main(argv: list[str] | None = None) -> int:
             "test_years": list(TEST_YEARS),
             "model": MODEL,
             "alert_rule": "M1 day-of score, budgets as in the archetype table",
+            "status": {"A5-b20": "exploratory", "A5-b40": "exploratory", "other": "primary"},
             "rate_2026": RATE_2026,
             "seed": SEED,
         },

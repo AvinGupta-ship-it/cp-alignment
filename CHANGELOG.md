@@ -2,6 +2,10 @@
 
 ## Methods
 
+### EXPERIMENTS.md 1.2.0
+
+**E08.** After the first full-configuration run, the mixed site (A5) was added with alert budgets of 20 and 40 hours per month, because at the prespecified 10 hours the overview's alert rule caught few peaks. The variants are exploratory; all other E08 results are unchanged.
+
 ### EXPERIMENTS.md 1.1.0
 
 **E06.** After the first full-configuration run:
