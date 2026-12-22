@@ -45,12 +45,17 @@ class FourCPCalculation:
         return pd.Timestamp(yy, mo, dd) + pd.Timedelta(hours=hh, minutes=mi)
 
 
+def _engine(path: Path) -> str:
+    """Explicit workbook reader. NP9-83-M files are xlsx workbooks served with a .zip name."""
+    return "xlrd" if path.suffix.lower() == ".xls" else "openpyxl"
+
+
 def _cell(v: object) -> str:
     return "" if v is None or (isinstance(v, float) and np.isnan(v)) else str(v).strip()
 
 
 def _read_first_sheet(path: Path) -> pd.DataFrame:
-    xl = pd.ExcelFile(path)
+    xl = pd.ExcelFile(path, engine=_engine(path))
     sheet = next(
         (s for s in xl.sheet_names if re.search(r"CP CALC|FOUR CP", s, re.IGNORECASE)),
         xl.sheet_names[0],
@@ -158,7 +163,7 @@ def _first_number(values: list[object]) -> float:
 def parse_rate_matrix(path: str | Path) -> RateMatrix:
     """Parse the Parameters sheet: TCOS, source docket, access fee and DSP 4CP by entity."""
     p = Path(path)
-    df = pd.read_excel(p, sheet_name="Parameters", header=None)
+    df = pd.read_excel(p, sheet_name="Parameters", header=None, engine=_engine(p))
     hdr = next(i for i in range(len(df)) if any(_cell(v) == "TCOS" for v in df.iloc[i].tolist()))
     header = [_cell(v) for v in df.iloc[hdr].tolist()]
     above = [_cell(v) for v in df.iloc[hdr - 1].tolist()]

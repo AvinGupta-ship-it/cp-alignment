@@ -27,12 +27,18 @@ TZ = "America/Chicago"
 _MONTH_SHEET = re.compile(r"^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)", re.IGNORECASE)
 _DATE_FUEL = re.compile(r"^\s*(\d{1,2}/\d{1,2}/\d{2,4})\s*[-_]\s*(.+?)\s*$")
 _DST_NUMBERED = re.compile(r"^DST([1-4])$", re.IGNORECASE)
+FUEL_CANONICAL = {"Gas_CC": "Gas-CC", "Sun": "Solar"}
 FUEL_ALIASES = {
     "Oth": "Other",
     "Wnd": "Wind",
     "Gas_CC": "Gas-CC",
     "Gas_GT": "Gas",
 }
+
+
+def excel_engine(name: str) -> str:
+    """Explicit reader for a workbook name, so results do not depend on library defaults."""
+    return "xlrd" if name.lower().endswith(".xls") else "openpyxl"
 
 
 class HarmonizeError(ValueError):
@@ -180,7 +186,7 @@ def _to_utc_start(long: pd.DataFrame) -> pd.DataFrame:
 
 def read_fuel_mix(path: str | Path) -> pd.DataFrame:
     """Read one fuel-mix workbook into long form: utc_start, fuel, settlement_type, mwh."""
-    xl = pd.ExcelFile(path)
+    xl = pd.ExcelFile(path, engine=excel_engine(str(path)))
     parts = []
     for sheet in xl.sheet_names:
         if not _MONTH_SHEET.match(sheet.strip()):
@@ -203,6 +209,13 @@ def fuel_mix_wide(long: pd.DataFrame) -> pd.DataFrame:
     wide = long.pivot(index="utc_start", columns="fuel", values="mwh")  # noqa: PD010
     wide = wide.sort_index() * 4.0
     wide.columns.name = None
+    # Some vintages use alternative fuel names, occasionally alongside a zero-filled row under
+    # the canonical name; the two are combined so that each fuel appears once.
+    for alias, canonical in FUEL_CANONICAL.items():
+        if alias in wide.columns:
+            pair = [c for c in (canonical, alias) if c in wide.columns]
+            wide[canonical] = wide[pair].sum(axis=1, min_count=1)
+            wide = wide.drop(columns=alias)
     gen_cols = [c for c in wide.columns if c != "WSL"]
     out = wide.copy()
     out["generation_mw"] = wide[gen_cols].sum(axis=1, min_count=1)
@@ -214,7 +227,7 @@ def fuel_mix_wide(long: pd.DataFrame) -> pd.DataFrame:
 
 def fuel_mix_dst_continuity(path: str | Path) -> pd.DataFrame:
     """Profile roughness of the two orderings of the repeated hour on transition days."""
-    xl = pd.ExcelFile(path)
+    xl = pd.ExcelFile(path, engine=excel_engine(str(path)))
     rows = []
     for sheet in xl.sheet_names:
         if not sheet.strip().lower().startswith("nov"):
@@ -269,7 +282,7 @@ def read_native_load(path: str | Path, year: int) -> pd.DataFrame:
     """
     p = Path(path)
     data, name = _excel_bytes(p)
-    df = pd.read_excel(io.BytesIO(data))
+    df = pd.read_excel(io.BytesIO(data), engine=excel_engine(name))
     label_col = df.columns[0]
     df = df.rename(columns=NATIVE_ZONES).dropna(subset=["ERCOT"]).reset_index(drop=True)
     labels = df[label_col]
@@ -353,3 +366,165 @@ def read_eia930_ercot(path: str | Path) -> pd.DataFrame:
         index=pd.DatetimeIndex(end - pd.Timedelta(hours=1), name="utc_start"),
     )
     return out.sort_index()
+
+
+def ercot_interval_starts(
+    delivery_date: pd.Series,
+    delivery_hour: pd.Series,
+    delivery_interval: pd.Series,
+    repeated_hour_flag: pd.Series,
+) -> pd.DatetimeIndex:
+    """UTC starts of ERCOT settlement intervals given by date, hour ending (1-24), interval
+    (1-4) and repeated-hour flag (``Y`` marks the second occurrence of the autumn hour)."""
+    date = pd.to_datetime(delivery_date, format="mixed").dt.normalize()
+    hour = pd.to_numeric(delivery_hour).astype(int)
+    interval = pd.to_numeric(delivery_interval).astype(int)
+    naive = (
+        date
+        + pd.to_timedelta(hour - 1, unit="h")
+        + pd.to_timedelta((interval - 1) * 15, unit="min")
+    )
+    second = repeated_hour_flag.astype(str).str.strip().str.upper().eq("Y").to_numpy()
+    local = pd.DatetimeIndex(naive).tz_localize(TZ, ambiguous=~second, nonexistent="raise")
+    return local.tz_convert("UTC")
+
+
+def _workbook_from_zip(path: Path) -> pd.ExcelFile:
+    with zipfile.ZipFile(path) as zf:
+        names = [n for n in zf.namelist() if n.lower().endswith((".xls", ".xlsx"))]
+        if len(names) != 1:
+            raise HarmonizeError(f"{path.name}: expected one workbook, found {names}")
+        data = zf.read(names[0])
+    return pd.ExcelFile(io.BytesIO(data), engine="calamine")
+
+
+def read_rt_spp(path: str | Path, points: tuple[str, ...] = ("HB_HUBAVG",)) -> pd.DataFrame:
+    """Real-time settlement point prices (USD/MWh) by 15-minute interval for chosen points."""
+    xl = _workbook_from_zip(Path(path))
+    parts = []
+    for sheet in xl.sheet_names:
+        if not _MONTH_SHEET.match(sheet.strip()):
+            continue
+        df = pd.read_excel(xl, sheet_name=sheet)
+        df.columns = [str(c).strip() for c in df.columns]
+        df = df[df["Settlement Point Name"].astype(str).str.strip().isin(points)]
+        if df.empty:
+            continue
+        idx = ercot_interval_starts(
+            df["Delivery Date"],
+            df["Delivery Hour"],
+            df["Delivery Interval"],
+            df["Repeated Hour Flag"],
+        )
+        parts.append(
+            pd.DataFrame(
+                {
+                    "point": df["Settlement Point Name"].astype(str).str.strip().to_numpy(),
+                    "price": pd.to_numeric(df["Settlement Point Price"]).to_numpy(dtype=float),
+                },
+                index=idx,
+            )
+        )
+    long = pd.concat(parts)
+    long.index.name = "utc_start"
+    wide = long.reset_index().pivot_table(
+        index="utc_start", columns="point", values="price", aggfunc="first"
+    )
+    wide.columns.name = None
+    return wide.sort_index()
+
+
+ADDER_COLUMNS = ("RTRSVPOR", "RTRSVPOFF", "RTRDP", "RTRDPA")
+
+
+def read_rt_adders(path: str | Path) -> pd.DataFrame:
+    """Real-time reserve and reliability price adders (USD/MWh) by 15-minute interval."""
+    xl = _workbook_from_zip(Path(path))
+    parts = []
+    for sheet in xl.sheet_names:
+        if sheet.strip().lower() == "report info":
+            continue
+        head = pd.read_excel(xl, sheet_name=sheet, header=None, nrows=20)
+        rows = [
+            i
+            for i in range(len(head))
+            if str(head.iloc[i, 0]).replace(" ", "").lower() == "deliverydate"
+        ]
+        if not rows:
+            continue
+        df = pd.read_excel(xl, sheet_name=sheet, header=rows[0])
+        df.columns = [str(c).strip() for c in df.columns]
+        df = df.dropna(subset=["DeliveryDate", "DeliveryHour", "DeliveryInterval"])
+        idx = ercot_interval_starts(
+            df["DeliveryDate"],
+            df["DeliveryHour"],
+            df["DeliveryInterval"],
+            df["RepeatedHourFlag"],
+        )
+        cols = {
+            c.lower(): pd.to_numeric(df[c], errors="coerce").to_numpy(dtype=float)
+            for c in ADDER_COLUMNS
+            if c in df.columns
+        }
+        parts.append(pd.DataFrame(cols, index=idx))
+    out = pd.concat(parts).sort_index()
+    out.index.name = "utc_start"
+    return out[~out.index.duplicated(keep="last")]
+
+
+# ERCOT weather zone of each first-order station.
+STATION_ZONE = {
+    "KIAH": "COAST",
+    "KTYR": "EAST",
+    "KMAF": "FWEST",
+    "KSPS": "NORTH",
+    "KDFW": "NCENT",
+    "KCRP": "SOUTH",
+    "KBRO": "SOUTH",
+    "KAUS": "SCENT",
+    "KSAT": "SCENT",
+    "KABI": "WEST",
+}
+_BAD_QC = {"2", "3", "6", "7"}
+SPIKE_C = 8.0
+
+
+def read_ghcnh_temperature(path: str | Path) -> pd.Series:
+    """Hourly air temperature (deg C) at one station, indexed by UTC hour start.
+
+    Observations flagged suspect or erroneous (legacy codes 2, 3, 6, 7) or outside
+    [-35, 50] deg C are dropped; the rest are averaged within the nearest hour, and hours more
+    than 8 deg C from the median of the surrounding seven hours are removed as spikes.
+    """
+    df = pd.read_parquet(path, columns=["DATE", "temperature", "temperature_Quality_Code"])
+    qc = df["temperature_Quality_Code"].astype(str).str.strip()
+    temp = pd.to_numeric(df["temperature"], errors="coerce")
+    ok = ~qc.isin(_BAD_QC) & temp.between(-35.0, 50.0)
+    ts = pd.to_datetime(df.loc[ok, "DATE"], format="mixed").dt.tz_localize("UTC").dt.round("h")
+    hourly = temp[ok].groupby(ts.to_numpy()).mean().rename_axis("utc_start").sort_index()
+    # Spike check: drop hours more than SPIKE_C from the median of the surrounding 7 hours.
+    grid = pd.date_range(hourly.index.min(), hourly.index.max(), freq="h")
+    full = hourly.reindex(grid)
+    med = full.rolling(7, center=True, min_periods=4).median()
+    spike = (full - med).abs() > SPIKE_C
+    return full[~spike].dropna().rename_axis("utc_start")
+
+
+def zone_temperature(station_series: dict[str, pd.Series], max_gap_hours: int = 3) -> pd.DataFrame:
+    """Hourly temperature by weather zone: mean of the zone's stations after filling gaps of
+    at most ``max_gap_hours`` by time interpolation."""
+    frames = {}
+    for icao, s in station_series.items():
+        s = s.sort_index()
+        grid = pd.date_range(s.index.min(), s.index.max(), freq="h")
+        frames[icao] = s.reindex(grid).interpolate(
+            method="time", limit=max_gap_hours, limit_area="inside"
+        )
+    stations = pd.DataFrame(frames)
+    zones = {}
+    for zone in sorted(set(STATION_ZONE.values())):
+        cols = [c for c, z in STATION_ZONE.items() if z == zone and c in stations.columns]
+        zones[zone] = stations[cols].mean(axis=1, skipna=False)
+    out = pd.DataFrame(zones)
+    out.index.name = "utc_start"
+    return out

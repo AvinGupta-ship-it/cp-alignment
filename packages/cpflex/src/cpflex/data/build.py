@@ -16,10 +16,15 @@ from pathlib import Path
 import pandas as pd
 
 from cpflex.data.harmonize import (
+    STATION_ZONE,
     fuel_mix_wide,
     read_eia930_ercot,
     read_fuel_mix,
+    read_ghcnh_temperature,
     read_native_load,
+    read_rt_adders,
+    read_rt_spp,
+    zone_temperature,
 )
 
 
@@ -58,16 +63,50 @@ def build_eia930(root: Path) -> pd.DataFrame:
     return out[~out.index.duplicated(keep="last")]
 
 
+def build_rt_prices(root: Path) -> pd.DataFrame:
+    files = sorted((root / "data/raw/ercot/rtm_spp_historical").glob("*.zip"))
+    parts = [read_rt_spp(f, points=("HB_HUBAVG", "HB_NORTH", "HB_HOUSTON")) for f in files]
+    out = pd.concat(parts).sort_index()
+    return out[~out.index.duplicated(keep="last")]
+
+
+def build_rt_adders(root: Path) -> pd.DataFrame:
+    files = sorted((root / "data/raw/ercot/rt_price_adders_15min").glob("*.zip"))
+    out = pd.concat([read_rt_adders(f) for f in files]).sort_index()
+    return out[~out.index.duplicated(keep="last")]
+
+
+def build_weather(root: Path) -> pd.DataFrame:
+    raw = root / "data/raw/noaa/ghcnh"
+    stations: dict[str, list[pd.Series]] = {}
+    for f in sorted(raw.glob("*.parquet")):
+        icao = f.name.split("_")[0]
+        if icao in STATION_ZONE:
+            stations.setdefault(icao, []).append(read_ghcnh_temperature(f))
+    series = {}
+    for icao, parts in stations.items():
+        s = pd.concat(parts).sort_index()
+        series[icao] = s[~s.index.duplicated(keep="first")]
+    return zone_temperature(series)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root", type=Path, default=Path.cwd())
-    ap.add_argument("tables", nargs="*", default=["fuel_mix", "native_load", "eia930"])
+    ap.add_argument(
+        "tables",
+        nargs="*",
+        default=["fuel_mix", "native_load", "eia930", "rt_prices", "rt_adders", "weather"],
+    )
     args = ap.parse_args(argv)
     root = args.root.resolve()
     targets = {
         "fuel_mix": (build_fuel_mix, "data/interim/ercot/fuel_mix_15min.parquet"),
         "native_load": (build_native_load, "data/interim/ercot/native_load_hourly.parquet"),
         "eia930": (build_eia930, "data/interim/eia/eia930_ercot_hourly.parquet"),
+        "rt_prices": (build_rt_prices, "data/interim/ercot/rt_hub_prices_15min.parquet"),
+        "rt_adders": (build_rt_adders, "data/interim/ercot/rt_price_adders_15min.parquet"),
+        "weather": (build_weather, "data/interim/noaa/zone_temperature_hourly.parquet"),
     }
     for name in args.tables:
         fn, rel = targets[name]

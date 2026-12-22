@@ -169,6 +169,14 @@ SOURCES: tuple[Source, ...] = (
         {"report_type_id": 13061},
     ),
     Source(
+        "DS-08",
+        "ercot/rt_price_adders_15min",
+        "ERCOT NP6-793-ER, historical real-time reserve and reliability price adders by "
+        "15-minute settlement interval",
+        "ercot_mis",
+        {"report_type_id": 13240},
+    ),
+    Source(
         "DS-14",
         "ercot/dam_spp_historical",
         "ERCOT NP4-180-ER, historical day-ahead settlement point prices for load zones and hubs",
