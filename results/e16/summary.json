@@ -1,0 +1,249 @@
+{
+  "experiment": "E16",
+  "created_utc": "2026-12-22T23:27:15+00:00",
+  "code": {
+    "commit": "85904d564d05edef61f4c44c88d1919017e307ba",
+    "dirty": false
+  },
+  "config": {
+    "designs": [
+      "4CP",
+      "12CP",
+      "12CP+LLMBD",
+      "12CP-net",
+      "stress-weighted",
+      "LLMBD-carve-out",
+      "LLMBD-100",
+      "1CP"
+    ],
+    "periods": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "new_gw": 10.0,
+    "profiles": [
+      "A1",
+      "A2",
+      "A3-24h",
+      "A4",
+      "A5"
+    ],
+    "block_mw": 10000.0,
+    "flat_mw": 100.0,
+    "floor": 0.85,
+    "depth_step": 0.0025,
+    "top_share": 0.01,
+    "n_draws": 2000,
+    "seed": 58016,
+    "dominance_share": 0.8,
+    "outcome_directions": {
+      "o1_private_value": 1,
+      "o2_stress_reduction_mw": 1,
+      "o3_flat_charge": -1,
+      "o4_residual_charge": -1
+    },
+    "model": "M2iso",
+    "tcos_2026": 6055595814.67,
+    "facility_seed": 58008
+  },
+  "inputs": {
+    "data/interim/ercot/fuel_mix_15min.parquet": "1f2318da9a0cb231fa87616ce008fceaf932fa0dce2f874ca72eb77c75cbd913",
+    "data/interim/eia/eia930_ercot_hourly.parquet": "9af56836ed9568df0ede6f4ddad243b2b79f69663d5397d1b5e281070b89dc57",
+    "data/interim/ercot/rt_hub_prices_15min.parquet": "763c6a45cae572c1e30f1940fd3c30b3a2dd12015a87652d529458a8b4306a8e",
+    "data/interim/ercot/dam_hub_prices_hourly.parquet": "bd088a255a24d2ab79849d561f158f5484737a1e81f57f7afecf5a733c99a9cc",
+    "data/interim/noaa/zone_temperature_hourly.parquet": "5eaad43235f18e6de8cbb6591ddf26eb400b52e6a53d27239bd90d044b2174e2"
+  },
+  "outputs": {
+    "results/e16/table_s16.csv": "8d93ac2cbdc8e32b7fa73f5ea4975e30bbcc5e0fb2ce205c4aa072c6efdf2747",
+    "results/e16/dominance.csv": "09373d972bab01d456bbb61231c11b45afe72494a323c45fcad1403a36e40965",
+    "results/e16/dominance_pf.csv": "23f91246af174a911709cdedc9e42dba11a8da6583b73571ebd14838015f270d"
+  },
+  "results": {
+    "status": {
+      "all": "primary (designs other than 12CP+LLMBD are hypothetical)"
+    },
+    "mean_over_periods": {
+      "4CP": {
+        "o1_private_value": 15433.6197,
+        "o2_stress_reduction_mw": 378.0284,
+        "o3_flat_charge": 7055152.89,
+        "o4_residual_charge": 4734915622.6555,
+        "o1_private_value_pf": 60634.52,
+        "new_loads_share": 0.1004,
+        "curtailed_gwh": 383.0533,
+        "rate_no_response": 70248.7818
+      },
+      "12CP": {
+        "o1_private_value": 12269.6424,
+        "o2_stress_reduction_mw": 207.8987,
+        "o3_flat_charge": 8089552.6722,
+        "o4_residual_charge": 4599387955.2252,
+        "o1_private_value_pf": 61726.1687,
+        "new_loads_share": 0.1055,
+        "curtailed_gwh": 281.5702,
+        "rate_no_response": 80542.3985
+      },
+      "12CP+LLMBD": {
+        "o1_private_value": 2991.412,
+        "o2_stress_reduction_mw": 38.4882,
+        "o3_flat_charge": 7974912.9513,
+        "o4_residual_charge": 4557449232.6671,
+        "o1_private_value_pf": 2991.412,
+        "new_loads_share": 0.1144,
+        "curtailed_gwh": 23.5531,
+        "rate_no_response": 79455.1395
+      },
+      "12CP-net": {
+        "o1_private_value": -1522.46,
+        "o2_stress_reduction_mw": 267.9652,
+        "o3_flat_charge": 8554091.5093,
+        "o4_residual_charge": 4531235366.1541,
+        "o1_private_value_pf": 64209.9671,
+        "new_loads_share": 0.1091,
+        "curtailed_gwh": 293.1164,
+        "rate_no_response": 85330.8789
+      },
+      "stress-weighted": {
+        "o1_private_value": 3687.6478,
+        "o2_stress_reduction_mw": 707.7735,
+        "o3_flat_charge": 7333510.4934,
+        "o4_residual_charge": 4760956108.5838,
+        "o1_private_value_pf": 31857.9636,
+        "new_loads_share": 0.0915,
+        "curtailed_gwh": 437.1036,
+        "rate_no_response": 72330.8679
+      },
+      "LLMBD-carve-out": {
+        "o1_private_value": 3040.9135,
+        "o2_stress_reduction_mw": 42.7991,
+        "o3_flat_charge": 7976292.315,
+        "o4_residual_charge": 4558202858.7089,
+        "o1_private_value_pf": 3040.9135,
+        "new_loads_share": 0.1142,
+        "curtailed_gwh": 24.9056,
+        "rate_no_response": 79455.1395
+      },
+      "LLMBD-100": {
+        "o1_private_value": 0.0,
+        "o2_stress_reduction_mw": 0.0,
+        "o3_flat_charge": 7838513.1386,
+        "o4_residual_charge": 4480054673.8206,
+        "o1_private_value_pf": 0.0,
+        "new_loads_share": 0.1294,
+        "curtailed_gwh": 0.0,
+        "rate_no_response": 78385.1314
+      },
+      "1CP": {
+        "o1_private_value": 22854.7562,
+        "o2_stress_reduction_mw": 432.8954,
+        "o3_flat_charge": 6806706.2235,
+        "o4_residual_charge": 4768653102.8927,
+        "o1_private_value_pf": 59892.0929,
+        "new_loads_share": 0.099,
+        "curtailed_gwh": 415.8196,
+        "rate_no_response": 67610.6782
+      }
+    },
+    "robust_dominance_public": [],
+    "robust_dominance_perfect_foresight": [],
+    "not_robustly_dominated_public": [
+      "4CP",
+      "12CP",
+      "12CP+LLMBD",
+      "12CP-net",
+      "stress-weighted",
+      "LLMBD-carve-out",
+      "LLMBD-100",
+      "1CP"
+    ],
+    "rankings_under_stated_weights_public": {
+      "equal": {
+        "weights_o1_o2_o3_o4": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "share_of_draws_ranked_first": {
+          "4CP": 0.001,
+          "12CP": 0.003,
+          "stress-weighted": 0.0105,
+          "1CP": 0.9855
+        }
+      },
+      "flexibility_first": {
+        "weights_o1_o2_o3_o4": [
+          0.5,
+          0.1667,
+          0.1667,
+          0.1667
+        ],
+        "share_of_draws_ranked_first": {
+          "4CP": 0.0025,
+          "12CP": 0.035,
+          "stress-weighted": 0.001,
+          "1CP": 0.9615
+        }
+      },
+      "stress_relief_first": {
+        "weights_o1_o2_o3_o4": [
+          0.1667,
+          0.5,
+          0.1667,
+          0.1667
+        ],
+        "share_of_draws_ranked_first": {
+          "stress-weighted": 0.655,
+          "1CP": 0.345
+        }
+      },
+      "steady_load_first": {
+        "weights_o1_o2_o3_o4": [
+          0.1667,
+          0.1667,
+          0.5,
+          0.1667
+        ],
+        "share_of_draws_ranked_first": {
+          "stress-weighted": 0.0015,
+          "1CP": 0.9985
+        }
+      },
+      "summer_peaking_load_first": {
+        "weights_o1_o2_o3_o4": [
+          0.1667,
+          0.1667,
+          0.1667,
+          0.5
+        ],
+        "share_of_draws_ranked_first": {
+          "12CP": 0.01,
+          "LLMBD-100": 0.99
+        }
+      }
+    },
+    "not_robustly_dominated_perfect_foresight": [
+      "4CP",
+      "12CP",
+      "12CP+LLMBD",
+      "12CP-net",
+      "stress-weighted",
+      "LLMBD-carve-out",
+      "LLMBD-100",
+      "1CP"
+    ],
+    "notes": [
+      "Only the new large loads respond; existing load is held fixed.",
+      "Curtailment is without recovery at each profile's E08 value of lost computing; deferrable profiles could capture more.",
+      "Public information is weakest for the stress-weighted design (climatology) and approximate for 1CP (4CP model times a monthly climatology).",
+      "Responses are open loop: determinants are reselected once after the response.",
+      "Outcome directions encode stated normative positions (more private value and stress relief, lower charges for steady and for summer-peaking load); they conflict by construction, so no single design is declared optimal."
+    ]
+  }
+}
