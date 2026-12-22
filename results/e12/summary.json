@@ -1,0 +1,515 @@
+{
+  "experiment": "E12",
+  "created_utc": "2026-12-22T11:16:55+00:00",
+  "code": {
+    "commit": "9f23e11f365ab3672956b06e48926ae6cd577dc1",
+    "dirty": false
+  },
+  "config": {
+    "status": {
+      "table_s12": "primary except A5 rows (exploratory)",
+      "break_even_by_year": "exploratory",
+      "price_sensitivity": "exploratory",
+      "break_even_vs_fixed_price_alternative": "exploratory"
+    },
+    "obligation_months": [
+      6,
+      7,
+      8,
+      9,
+      12,
+      1,
+      2
+    ],
+    "events": [
+      2,
+      6,
+      12
+    ],
+    "event_hours": 4,
+    "periods": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "payments": [
+      0.0,
+      1000.0,
+      2500.0,
+      5000.0,
+      10000.0
+    ],
+    "d_gw": [
+      1.0,
+      5.0,
+      10.0
+    ],
+    "archetypes": [
+      "A1",
+      "A2",
+      "A3-24h",
+      "A4",
+      "A5"
+    ],
+    "model": "M2iso",
+    "rate_2026": 75527.27,
+    "facility_seed": 58008
+  },
+  "inputs": {
+    "data/interim/ercot/fuel_mix_15min.parquet": "1f2318da9a0cb231fa87616ce008fceaf932fa0dce2f874ca72eb77c75cbd913",
+    "data/interim/eia/eia930_ercot_hourly.parquet": "9af56836ed9568df0ede6f4ddad243b2b79f69663d5397d1b5e281070b89dc57",
+    "data/interim/ercot/rt_hub_prices_15min.parquet": "763c6a45cae572c1e30f1940fd3c30b3a2dd12015a87652d529458a8b4306a8e",
+    "data/interim/ercot/dam_hub_prices_hourly.parquet": "bd088a255a24d2ab79849d561f158f5484737a1e81f57f7afecf5a733c99a9cc",
+    "data/interim/noaa/zone_temperature_hourly.parquet": "5eaad43235f18e6de8cbb6591ddf26eb400b52e6a53d27239bd90d044b2174e2"
+  },
+  "outputs": {
+    "results/e12/table_s12.csv": "8727676041818589e9ae00ced14b9336beae937c0b86cfe4df68c9821ecf25b8",
+    "results/e12/runs.csv": "8d72af4b640e3cf6547110bea71476f6cc3afad6fb079291fe06c6e35a619db0",
+    "results/e12/price_sensitivity.csv": "1f2a6ea4b5ea8d5d6a5d4bce7a2e4ae2a848e530c0a36b356296aa5f2f3260eb"
+  },
+  "results": {
+    "label": "hypothetical: proposed 16 TAC \u00a725.521 not adopted; all product parameters are scenario values",
+    "break_even": [
+      {
+        "archetype": "A1",
+        "status": "covered",
+        "events_per_year": 2,
+        "exclusivity_reading": "excluded",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 9000.671754839766,
+        "windows_covered_share": 0.03225806451612903
+      },
+      {
+        "archetype": "A1",
+        "status": "covered",
+        "events_per_year": 6,
+        "exclusivity_reading": "excluded",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 19185.495608402667,
+        "windows_covered_share": 0.08064516129032258
+      },
+      {
+        "archetype": "A1",
+        "status": "covered",
+        "events_per_year": 12,
+        "exclusivity_reading": "excluded",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 34557.55667204744,
+        "windows_covered_share": 0.1774193548387097
+      },
+      {
+        "archetype": "A1",
+        "status": "existing",
+        "events_per_year": 2,
+        "exclusivity_reading": "allowed",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 9022.251363768539,
+        "windows_covered_share": 0.03225806451612903
+      },
+      {
+        "archetype": "A1",
+        "status": "existing",
+        "events_per_year": 2,
+        "exclusivity_reading": "excluded",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 9022.251363768539,
+        "windows_covered_share": 0.03225806451612903
+      },
+      {
+        "archetype": "A1",
+        "status": "existing",
+        "events_per_year": 6,
+        "exclusivity_reading": "allowed",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 19045.932381520404,
+        "windows_covered_share": 0.08064516129032258
+      },
+      {
+        "archetype": "A1",
+        "status": "existing",
+        "events_per_year": 6,
+        "exclusivity_reading": "excluded",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 19045.932381520404,
+        "windows_covered_share": 0.08064516129032258
+      },
+      {
+        "archetype": "A1",
+        "status": "existing",
+        "events_per_year": 12,
+        "exclusivity_reading": "allowed",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 33741.44337630542,
+        "windows_covered_share": 0.1774193548387097
+      },
+      {
+        "archetype": "A1",
+        "status": "existing",
+        "events_per_year": 12,
+        "exclusivity_reading": "excluded",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 33741.44337630542,
+        "windows_covered_share": 0.1774193548387097
+      },
+      {
+        "archetype": "A2",
+        "status": "covered",
+        "events_per_year": 2,
+        "exclusivity_reading": "excluded",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 18702.158998511146,
+        "windows_covered_share": 0.03225806451612903
+      },
+      {
+        "archetype": "A2",
+        "status": "covered",
+        "events_per_year": 6,
+        "exclusivity_reading": "excluded",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 18922.023093837783,
+        "windows_covered_share": 0.08064516129032258
+      },
+      {
+        "archetype": "A2",
+        "status": "covered",
+        "events_per_year": 12,
+        "exclusivity_reading": "excluded",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 19367.14292613827,
+        "windows_covered_share": 0.1774193548387097
+      },
+      {
+        "archetype": "A2",
+        "status": "existing",
+        "events_per_year": 2,
+        "exclusivity_reading": "allowed",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 22543.085141141786,
+        "windows_covered_share": 0.03225806451612903
+      },
+      {
+        "archetype": "A2",
+        "status": "existing",
+        "events_per_year": 2,
+        "exclusivity_reading": "excluded",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 28525.65541303738,
+        "windows_covered_share": 0.03225806451612903
+      },
+      {
+        "archetype": "A2",
+        "status": "existing",
+        "events_per_year": 6,
+        "exclusivity_reading": "allowed",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 22512.525233232496,
+        "windows_covered_share": 0.08064516129032258
+      },
+      {
+        "archetype": "A2",
+        "status": "existing",
+        "events_per_year": 6,
+        "exclusivity_reading": "excluded",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 28382.970508016246,
+        "windows_covered_share": 0.08064516129032258
+      },
+      {
+        "archetype": "A2",
+        "status": "existing",
+        "events_per_year": 12,
+        "exclusivity_reading": "allowed",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 22552.92501667229,
+        "windows_covered_share": 0.1774193548387097
+      },
+      {
+        "archetype": "A2",
+        "status": "existing",
+        "events_per_year": 12,
+        "exclusivity_reading": "excluded",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 27803.847178892447,
+        "windows_covered_share": 0.1774193548387097
+      },
+      {
+        "archetype": "A3-24h",
+        "status": "covered",
+        "events_per_year": 2,
+        "exclusivity_reading": "excluded",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 23527.464974353425,
+        "windows_covered_share": 0.03225806451612903
+      },
+      {
+        "archetype": "A3-24h",
+        "status": "covered",
+        "events_per_year": 6,
+        "exclusivity_reading": "excluded",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 23537.28782904678,
+        "windows_covered_share": 0.08064516129032258
+      },
+      {
+        "archetype": "A3-24h",
+        "status": "covered",
+        "events_per_year": 12,
+        "exclusivity_reading": "excluded",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 23551.89143785243,
+        "windows_covered_share": 0.1774193548387097
+      },
+      {
+        "archetype": "A3-24h",
+        "status": "existing",
+        "events_per_year": 2,
+        "exclusivity_reading": "allowed",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 25468.96447191633,
+        "windows_covered_share": 0.03225806451612903
+      },
+      {
+        "archetype": "A3-24h",
+        "status": "existing",
+        "events_per_year": 2,
+        "exclusivity_reading": "excluded",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 32362.700469740783,
+        "windows_covered_share": 0.03225806451612903
+      },
+      {
+        "archetype": "A3-24h",
+        "status": "existing",
+        "events_per_year": 6,
+        "exclusivity_reading": "allowed",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 25383.640797821583,
+        "windows_covered_share": 0.08064516129032258
+      },
+      {
+        "archetype": "A3-24h",
+        "status": "existing",
+        "events_per_year": 6,
+        "exclusivity_reading": "excluded",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 32163.380979342124,
+        "windows_covered_share": 0.08064516129032258
+      },
+      {
+        "archetype": "A3-24h",
+        "status": "existing",
+        "events_per_year": 12,
+        "exclusivity_reading": "allowed",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 25389.76977964327,
+        "windows_covered_share": 0.1774193548387097
+      },
+      {
+        "archetype": "A3-24h",
+        "status": "existing",
+        "events_per_year": 12,
+        "exclusivity_reading": "excluded",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 31652.647101064398,
+        "windows_covered_share": 0.1774193548387097
+      },
+      {
+        "archetype": "A4",
+        "status": "covered",
+        "events_per_year": 2,
+        "exclusivity_reading": "excluded",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 22400.461192827188,
+        "windows_covered_share": 0.03225806451612903
+      },
+      {
+        "archetype": "A4",
+        "status": "covered",
+        "events_per_year": 6,
+        "exclusivity_reading": "excluded",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 22616.754056759564,
+        "windows_covered_share": 0.08064516129032258
+      },
+      {
+        "archetype": "A4",
+        "status": "covered",
+        "events_per_year": 12,
+        "exclusivity_reading": "excluded",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 22940.25854799525,
+        "windows_covered_share": 0.1774193548387097
+      },
+      {
+        "archetype": "A4",
+        "status": "existing",
+        "events_per_year": 2,
+        "exclusivity_reading": "allowed",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 24976.615525857353,
+        "windows_covered_share": 0.03225806451612903
+      },
+      {
+        "archetype": "A4",
+        "status": "existing",
+        "events_per_year": 2,
+        "exclusivity_reading": "excluded",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 29290.83546461249,
+        "windows_covered_share": 0.03225806451612903
+      },
+      {
+        "archetype": "A4",
+        "status": "existing",
+        "events_per_year": 6,
+        "exclusivity_reading": "allowed",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 25056.995685461807,
+        "windows_covered_share": 0.08064516129032258
+      },
+      {
+        "archetype": "A4",
+        "status": "existing",
+        "events_per_year": 6,
+        "exclusivity_reading": "excluded",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 29182.149278022276,
+        "windows_covered_share": 0.08064516129032258
+      },
+      {
+        "archetype": "A4",
+        "status": "existing",
+        "events_per_year": 12,
+        "exclusivity_reading": "allowed",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 25241.617067343897,
+        "windows_covered_share": 0.1774193548387097
+      },
+      {
+        "archetype": "A4",
+        "status": "existing",
+        "events_per_year": 12,
+        "exclusivity_reading": "excluded",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 28820.410135912305,
+        "windows_covered_share": 0.1774193548387097
+      },
+      {
+        "archetype": "A5",
+        "status": "covered",
+        "events_per_year": 2,
+        "exclusivity_reading": "excluded",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 12371.913732057848,
+        "windows_covered_share": 0.03225806451612903
+      },
+      {
+        "archetype": "A5",
+        "status": "covered",
+        "events_per_year": 6,
+        "exclusivity_reading": "excluded",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 14371.833774231927,
+        "windows_covered_share": 0.08064516129032258
+      },
+      {
+        "archetype": "A5",
+        "status": "covered",
+        "events_per_year": 12,
+        "exclusivity_reading": "excluded",
+        "alternative": "exposed response",
+        "break_even_availability_usd_per_mw_month": 17397.505383309588,
+        "windows_covered_share": 0.1774193548387097
+      },
+      {
+        "archetype": "A5",
+        "status": "existing",
+        "events_per_year": 2,
+        "exclusivity_reading": "allowed",
+        "alternative": "no response",
+        "break_even_availability_usd_per_mw_month": 928.4015848256353,
+        "windows_covered_share": 0.03225806451612903
+      },
+      {
+        "archetype": "A5",
+        "status": "existing",
+        "events_per_year": 2,
+        "exclusivity_reading": "excluded",
+        "alternative": "no response",
+        "break_even_availability_usd_per_mw_month": 928.4015848256353,
+        "windows_covered_share": 0.03225806451612903
+      },
+      {
+        "archetype": "A5",
+        "status": "existing",
+        "events_per_year": 6,
+        "exclusivity_reading": "allowed",
+        "alternative": "no response",
+        "break_even_availability_usd_per_mw_month": 2641.407439165639,
+        "windows_covered_share": 0.08064516129032258
+      },
+      {
+        "archetype": "A5",
+        "status": "existing",
+        "events_per_year": 6,
+        "exclusivity_reading": "excluded",
+        "alternative": "no response",
+        "break_even_availability_usd_per_mw_month": 2641.407439165639,
+        "windows_covered_share": 0.08064516129032258
+      },
+      {
+        "archetype": "A5",
+        "status": "existing",
+        "events_per_year": 12,
+        "exclusivity_reading": "allowed",
+        "alternative": "no response",
+        "break_even_availability_usd_per_mw_month": 4998.240754418173,
+        "windows_covered_share": 0.1774193548387097
+      },
+      {
+        "archetype": "A5",
+        "status": "existing",
+        "events_per_year": 12,
+        "exclusivity_reading": "excluded",
+        "alternative": "no response",
+        "break_even_availability_usd_per_mw_month": 4998.240754418173,
+        "windows_covered_share": 0.1774193548387097
+      }
+    ],
+    "price_sensitivity": [
+      {
+        "d_gw": 1.0,
+        "observed_mean_price": 874.1907638888888,
+        "fitted_mean_price": 746.1445909317306,
+        "fitted_mean_price_with_reduction": 592.2210320228128,
+        "fitted_reduction": 153.92355890891795
+      },
+      {
+        "d_gw": 5.0,
+        "observed_mean_price": 874.1907638888888,
+        "fitted_mean_price": 746.1445909317306,
+        "fitted_mean_price_with_reduction": 240.84900589386888,
+        "fitted_reduction": 505.2955850378617
+      },
+      {
+        "d_gw": 10.0,
+        "observed_mean_price": 874.1907638888888,
+        "fitted_mean_price": 746.1445909317306,
+        "fitted_mean_price_with_reduction": 131.34774466338916,
+        "fitted_reduction": 614.7968462683415
+      }
+    ],
+    "notes": [
+      "Deployments target the realized highest net-load days, treating ERCOT's day-ahead ranking as accurate.",
+      "Committed capacity is the flexible share of the facility's peak; payments are per MW-month of committed capacity over obligation months.",
+      "Covered loads are billed under the minimum bill; existing loads under 12CP.",
+      "The price relation is the mean real-time price by net-load bin (finer in the top percentile), made non-decreasing; it is a sensitivity, not a market model.",
+      "Average break-even payments are dominated by extreme years (February 2021); the median-year values are reported alongside."
+    ]
+  }
+}
