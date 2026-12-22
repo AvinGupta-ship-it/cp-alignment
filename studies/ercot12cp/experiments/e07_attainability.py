@@ -58,17 +58,16 @@ from cpflex.decide import (
     myopic,
     perfect_foresight,
 )
-from cpflex.events.proxy import composite_demand, system_demand
-from cpflex.forecast.daily import (
-    DAY_AHEAD,
-    DAY_OF,
-    MONTH_CLASS,
-    assert_no_leakage,
-    daily_table,
-    windows_table,
+from cpflex.decide.information import (
+    DAY_OF_HOUR,
+    alert_intervals,
+    build_information,
+    combine,
+    month_peak_masks,
+    slot_weights,
 )
-from cpflex.forecast.models import ThresholdRule
-from cpflex.forecast.rolling import budget_threshold, hour_score_matrix, rolling_fits
+from cpflex.events.proxy import composite_demand, system_demand
+from cpflex.forecast.daily import DAY_AHEAD, DAY_OF, MONTH_CLASS
 from cpflex.provenance import write_sidecar
 
 TZ = "America/Chicago"
@@ -76,7 +75,6 @@ YEARS = range(2015, 2027)
 RATE_2026 = 75_527.27  # USD per MW-year, 2026 postage stamp (component A)
 V_GRID = (100.0, 1_000.0, 5_000.0)
 BUDGETS = (5, 10, 20, 40)
-DAY_OF_HOUR = 9
 N_BOOT = 2000
 SEED = 58007
 CONFIGS = {
@@ -103,99 +101,9 @@ def status(config: str, rates: str, slots: str, contract: str) -> str:
     return "sensitivity"
 
 
-ERCOT_CUT = {"day_of_0900": "08:45", "day_ahead_1500": "14:45"}
 RULES = {"4CP": ("ercot_4cp.yaml", 1, 4), "12CP": ("ercot_12cp_2026.yaml", 2, 12)}
 FIRST_YEAR_POLICY = "MY-M2iso"
 MY_MODELS = ("M0", "M2", "M2iso")
-
-
-def ercot_issued(forecast: pd.DataFrame, decision) -> pd.DataFrame:
-    f = forecast[forecast["cut_local"].str[11:] == ERCOT_CUT[decision.name]]
-    return pd.DataFrame(
-        {
-            "issue_day": pd.to_datetime(f["cut_local"].str[:10]),
-            "target_utc_start": f["target_utc_start"],
-            "forecast_mw": f["forecast_mw"],
-            "available_at": f["post_utc"],
-        }
-    )
-
-
-def stage(table: pd.DataFrame, decision, test_years, train_start, targets_day) -> dict:
-    """Per test year: hour-score frames (day x 24) for each model and alert masks for the
-    threshold policies (day-of decision only)."""
-    out = {}
-    for fit in rolling_fits(table, decision, test_years, train_start, targets_day):
-        test = fit.test.reset_index(drop=True)
-        days = pd.DatetimeIndex(test["day"])
-        p_iso = test["p_m2_iso"].where(test["p_m2_iso"].notna(), test["p_m2"]).to_numpy()
-        mats = {
-            "M0": hour_score_matrix(fit.m0, test),
-            "M2": hour_score_matrix(fit.m2, test),
-            "M2iso": hour_score_matrix(fit.m2, test, p_iso),
-        }
-        frames = {m: pd.DataFrame(a, index=days, columns=range(24)) for m, a in mats.items()}
-        alerts = {}
-        if decision.offset_days == 0:
-            tr = fit.train_f[fit.train_f["f_ref"].notna()]
-            n_months = tr.groupby(["year", "month"]).ngroups
-            for name, model in (("M1", ThresholdRule()), ("M2", fit.m2)):
-                tr_scores = hour_score_matrix(model, tr)
-                te_scores = hour_score_matrix(model, test)
-                for b in BUDGETS:
-                    tau = budget_threshold(tr_scores, n_months, b)
-                    mask = (te_scores > tau) & (te_scores > 0)
-                    alerts[f"TH-{name}-{b}"] = pd.DataFrame(mask, index=days, columns=range(24))
-        out[fit.year] = {"frames": frames, "alerts": alerts}
-    return out
-
-
-def combine(day_ahead: pd.DataFrame, day_of: pd.DataFrame) -> pd.DataFrame:
-    """Hours before 09:00 from the day-ahead decision, the rest from the day-of decision."""
-    idx = day_ahead.index.union(day_of.index)
-    q = pd.DataFrame(0.0, index=idx, columns=range(24))
-    early = list(range(DAY_OF_HOUR))
-    late = list(range(DAY_OF_HOUR, 24))
-    q.loc[day_ahead.index, early] = day_ahead[early].to_numpy()
-    q.loc[day_of.index, late] = day_of[late].to_numpy()
-    return q
-
-
-def slot_weights(windows: pd.DataFrame, cutoff_year: int) -> dict[str, np.ndarray]:
-    """Within-hour distribution of month-peak start minutes (0, 15, 30, 45) by month class,
-    from peaks of years before ``cutoff_year``; classes without peaks get even weights."""
-    p = windows[windows["is_month_peak"] & (windows["year"] < cutoff_year)]
-    minute = pd.DatetimeIndex(p["start_utc"]).minute.to_numpy() // 15
-    cls = p["month"].map(MONTH_CLASS).to_numpy()
-    out = {}
-    for c in ("summer", "winter", "shoulder"):
-        counts = np.bincount(minute[cls == c], minlength=4).astype(float) + 0.5
-        out[c] = counts / counts.sum()
-    return out
-
-
-def month_peak_masks(windows: pd.DataFrame, k: int) -> dict[tuple[int, int], tuple]:
-    """Interval starts and peak mask for each complete month of the windows table."""
-    out = {}
-    for (y, m), g in windows.groupby(["year", "month"]):
-        starts = month_intervals(int(y), int(m))
-        if g["start_utc"].max() < starts[-1] - pd.Timedelta(hours=24):
-            continue  # month cut short by the end of the data
-        peak = g.loc[g["is_month_peak"], "start_utc"].iloc[0]
-        pos = starts.get_loc(peak)
-        mask = np.zeros(len(starts), dtype=bool)
-        mask[pos : pos + k] = True
-        if mask.sum() != k:
-            continue
-        out[(int(y), int(m))] = (starts, mask)
-    return out
-
-
-def alert_intervals(starts: pd.DatetimeIndex, alerts: pd.DataFrame) -> np.ndarray:
-    local = starts.tz_convert(TZ)
-    day = pd.DatetimeIndex(local.tz_localize(None).normalize())
-    a = alerts.reindex(day).fillna(False).to_numpy(dtype=bool)
-    return a[np.arange(len(starts)), local.hour.to_numpy()]
 
 
 def simulate(
@@ -223,11 +131,11 @@ def simulate(
             weight = None
         probs = {
             f"MY-{mdl}": interval_peak_probability(
-                starts, combine(ah["frames"][mdl], of["frames"][mdl]), k, weight
+                starts, combine(ah.frames[mdl], of.frames[mdl]), k, weight
             )
             for mdl in MY_MODELS
         }
-        th = {name: alert_intervals(starts, a) for name, a in of["alerts"].items()}
+        th = {name: alert_intervals(starts, a) for name, a in of.alerts.items()}
         p_rt = rt.reindex(starts).to_numpy()
         p_da = dam.reindex(starts.floor("h")).to_numpy()
         priced = bool(np.isfinite(p_rt).all() and np.isfinite(p_da).all())
@@ -424,20 +332,20 @@ def main(argv: list[str] | None = None) -> int:
     rng = np.random.default_rng(SEED)
     all_months, summary_rows, candidates, selections = [], [], [], []
     for cname, (source, train_start, test_years) in CONFIGS.items():
-        staged = {}
-        windows = {}
-        for rname, (spec, k, _) in RULES.items():
-            rule = cpalloc.load_cp(root / "specs/rules" / spec)
-            windows[rname] = windows_table(demand, rule, YEARS)
-            for decision in (DAY_AHEAD, DAY_OF):
-                issued = ercot_issued(ercot_fc, decision) if source == "ercot" else None
-                table = daily_table(windows[rname], eia, k, decision, issued=issued)
-                assert_no_leakage(table)
-                table["y"] = table["outcome"].astype(float)
-                targets_day = issued is not None or decision.offset_days == 0
-                staged[(rname, decision.name)] = stage(
-                    table, decision, test_years, train_start, targets_day
-                )
+        rules = {
+            rname: (cpalloc.load_cp(root / "specs/rules" / spec), k)
+            for rname, (spec, k, _) in RULES.items()
+        }
+        windows, staged = build_information(
+            demand,
+            eia,
+            rules,
+            YEARS,
+            test_years,
+            train_start,
+            BUDGETS,
+            ercot_forecast=ercot_fc if source == "ercot" else None,
+        )
         masks = {r: month_peak_masks(windows[r], RULES[r][1]) for r in RULES}
         months = sorted(masks["12CP"])
         for rset, slot_mode in VARIANTS[cname]:
