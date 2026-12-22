@@ -346,6 +346,7 @@ def read_eia930_ercot(path: str | Path) -> pd.DataFrame:
     use = [
         "Balancing Authority",
         "UTC Time at End of Hour",
+        "Demand Forecast (MW)",
         "Demand (MW)",
         "Net Generation (MW)",
         "Total Interchange (MW)",
@@ -359,6 +360,7 @@ def read_eia930_ercot(path: str | Path) -> pd.DataFrame:
 
     out = pd.DataFrame(
         {
+            "demand_forecast_mw": num("Demand Forecast (MW)"),
             "demand_mw": num("Demand (MW)"),
             "net_generation_mw": num("Net Generation (MW)"),
             "interchange_mw": num("Total Interchange (MW)"),
