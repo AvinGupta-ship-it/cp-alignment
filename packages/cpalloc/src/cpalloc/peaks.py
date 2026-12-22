@@ -89,22 +89,22 @@ def period_local_dates(rule: CoincidentPeakRule, period_end_year: int) -> tuple[
     return date(start_year, sm, sd), date(period_end_year, em, ed)
 
 
-def select_peaks(
+def candidate_windows(
     system: pd.Series,
     rule: CoincidentPeakRule,
     period_end_year: int,
     *,
     allow_missing: bool = False,
-    tie_atol: float = 0.0,
-) -> PeakSet:
-    """Select the rule's peak windows from a system demand series.
+) -> pd.DataFrame:
+    """All complete candidate windows of a billing period with their local month and value.
 
     ``system`` holds the rule's peak quantity (for ERCOT, system demand net of exports and
     wholesale storage load) as average demand per 15-minute interval, indexed by UTC interval
     start. A window's value is the mean of its intervals. Windows are assigned to the local
     month in which they start; under ``straddle_rule: exclude`` a window whose last interval
-    lies in another month is discarded. The earliest maximizer is selected and every window
-    whose value lies within ``tie_atol`` of the maximum is recorded as tied.
+    lies in another month is discarded. Windows with a missing interval are dropped and counted
+    in ``attrs["dropped_incomplete_windows"]``; without ``allow_missing`` any missing interval
+    in the period raises.
     """
     utc = validate_index(system.index)
     tz = rule.billing_period.local_timezone
@@ -132,18 +132,58 @@ def select_peaks(
         last_month = (starts + (k - 1) * STEP).tz_convert(tz).month.to_numpy()
         candidate &= last_month == month
     complete = ~np.isnan(means)
-    dropped = int((candidate & ~complete).sum())
-    candidate &= complete
+    out = pd.DataFrame(
+        {
+            "start_utc": starts[candidate & complete],
+            "month": month[candidate & complete],
+            "value": means[candidate & complete],
+        }
+    )
+    out.attrs["dropped_incomplete_windows"] = int((candidate & ~complete).sum())
+    return out
+
+
+def select_peaks(
+    system: pd.Series,
+    rule: CoincidentPeakRule,
+    period_end_year: int,
+    *,
+    allow_missing: bool = False,
+    tie_atol: float = 0.0,
+    require_all_months: bool = True,
+) -> PeakSet:
+    """Select the rule's peak windows from a system demand series.
+
+    Candidate windows are those of :func:`candidate_windows`. In each month the earliest
+    maximizer is selected and every window whose value lies within ``tie_atol`` of the maximum
+    is recorded as tied. With ``require_all_months=False`` months without complete windows
+    (for example the remainder of a billing period still in progress) are skipped.
+    """
+    cands = candidate_windows(system, rule, period_end_year, allow_missing=allow_missing)
+    k = rule.interval.intervals_per_window
+    starts = pd.DatetimeIndex(cands["start_utc"])
+    means = cands["value"].to_numpy()
+    month = cands["month"].to_numpy()
+    pos = (
+        np.asarray((starts - starts[0]) // STEP, dtype=np.int64)
+        if len(starts)
+        else np.zeros(0, dtype=np.int64)
+    )
 
     windows: list[PeakWindow] = []
     for m in rule.peak_selection.months:
-        idx = np.flatnonzero(candidate & (month == m))
+        idx = np.flatnonzero(month == m)
         if idx.size == 0:
-            raise DataCompletenessError(f"no complete windows in month {m} of {period_end_year}")
+            if require_all_months:
+                raise DataCompletenessError(
+                    f"no complete windows in month {m} of {period_end_year}"
+                )
+            continue
         chosen: list[int] = []
         for _ in range(rule.peak_selection.peaks_per_month):
             avail = np.array(
-                [i for i in idx if all(abs(int(i) - c) >= k for c in chosen)], dtype=int
+                [i for i in idx if all(abs(int(pos[i]) - int(pos[c])) >= k for c in chosen)],
+                dtype=int,
             )
             if avail.size == 0:
                 raise DataCompletenessError(f"too few non-overlapping windows in month {m}")
@@ -163,10 +203,10 @@ def select_peaks(
     return PeakSet(
         rule_id=rule.rule_id,
         period_end_year=period_end_year,
-        local_timezone=tz,
+        local_timezone=rule.billing_period.local_timezone,
         intervals_per_window=k,
         windows=tuple(windows),
-        dropped_incomplete_windows=dropped,
+        dropped_incomplete_windows=int(cands.attrs["dropped_incomplete_windows"]),
     )
 
 

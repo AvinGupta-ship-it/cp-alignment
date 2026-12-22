@@ -15,7 +15,13 @@ from cpalloc.incentive import (
     llmbd_ncp_density,
     perfect_foresight_density,
 )
-from cpalloc.peaks import PeakSet, PeakWindow, peakset_from_starts, select_peaks
+from cpalloc.peaks import (
+    PeakSet,
+    PeakWindow,
+    candidate_windows,
+    peakset_from_starts,
+    select_peaks,
+)
 from cpalloc.rules import (
     CoincidentPeakRule,
     MinimumBillingDemandRule,
@@ -40,6 +46,7 @@ __all__ = [
     "RuleSpec",
     "RuleSpecError",
     "allocate",
+    "candidate_windows",
     "coincident_demand",
     "coincident_demand_range",
     "cp_charge",

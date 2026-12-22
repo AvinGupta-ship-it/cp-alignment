@@ -86,3 +86,22 @@ def test_dst_month_window_count(rule_12cp):
     nov_vals = s[(local.month == 11)]
     assert len(nov_vals) == 30 * 96 + 4
     assert nov.start_utc.tz_convert(TZ).month == 11
+
+
+def test_two_peaks_per_month_do_not_overlap():
+    rule = one_month_rule(month=7)
+    doc = rule.model_dump()
+    doc["peak_selection"]["peaks_per_month"] = 2
+    from cpalloc import rules
+
+    rule2 = rules.parse(doc)
+    idx = utc_grid("2024-07-01", "2024-08-01 00:15")
+    s = pd.Series(1.0, index=idx)
+    s.iloc[1000:1003] = [9.0, 10.0, 9.0]  # windows starting 1000 and 1001 overlap
+    s.iloc[2000:2002] = [6.0, 6.0]  # beats the shoulder window starting at 1002 (mean 5)
+    w = select_peaks(s, rule2, 2024).windows
+    assert [x.start_utc for x in w] == [idx[1000], idx[2000]] or [x.start_utc for x in w] == [
+        idx[1001],
+        idx[2000],
+    ]
+    assert abs(int((w[0].start_utc - w[1].start_utc) / pd.Timedelta(minutes=15))) >= 2
