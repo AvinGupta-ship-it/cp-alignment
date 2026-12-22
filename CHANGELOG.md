@@ -2,6 +2,10 @@
 
 ## Methods
 
+### EXPERIMENTS.md 1.6.0
+
+**E17.** The first full-configuration run compared each covered archetype's LLMBD charge with its charge as an ordinary 12CP load at the rate of the scenario without new covered loads, which mixes two rates. The comparison now bills the profile as an ordinary 12CP load in the same 10 GW scenario, at that scenario's rate. The covered-archetype comparison is exploratory; all other E17 results are unchanged.
+
 ### EXPERIMENTS.md 1.5.0
 
 **E05, E11, E14.** The E18 check of P8 found that the capturable depth of a covered load's NCP cap stopped at the larger of 0.85 CPD and the load's 12CP demand. A cap applies to every interval, so it lowers the 12CP demand with the NCP and the LLMBD keeps falling until 0.85 CPD (framework §10). The depth is now NCP − 0.85 CPD. Rerun: E05 (W250 metrics of H2b; the H2b verdict cannot change because its worst case already sat at the 0.15 CPD maximum), E11 (covered-load results) and E14 (H6c). Those analyses are exploratory; all other results are unchanged.

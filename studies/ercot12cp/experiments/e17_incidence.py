@@ -482,7 +482,7 @@ def main(argv: list[str] | None = None) -> int:
         ["name", "share_4cp", "change_lo", "change_hi"]
     ]
     results = {
-        "status": {"all": "primary"},
+        "status": {"covered_archetype_charges_10gw": "exploratory", "other": "primary"},
         "h7a": {
             "allocations": len(residuals),
             "max_residual_usd": float(max(residuals)),
