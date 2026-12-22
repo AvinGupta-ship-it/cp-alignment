@@ -24,6 +24,7 @@ from cpflex.data.harmonize import (
     read_native_load,
     read_rt_adders,
     read_rt_spp,
+    read_seven_day_forecast,
     zone_temperature,
 )
 
@@ -90,13 +91,25 @@ def build_weather(root: Path) -> pd.DataFrame:
     return zone_temperature(series)
 
 
+def build_seven_day_forecast(root: Path) -> pd.DataFrame:
+    return read_seven_day_forecast(root / "data/raw/ercot/seven_day_load_forecast_np3_565")
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root", type=Path, default=Path.cwd())
     ap.add_argument(
         "tables",
         nargs="*",
-        default=["fuel_mix", "native_load", "eia930", "rt_prices", "rt_adders", "weather"],
+        default=[
+            "fuel_mix",
+            "native_load",
+            "eia930",
+            "rt_prices",
+            "rt_adders",
+            "weather",
+            "seven_day_forecast",
+        ],
     )
     args = ap.parse_args(argv)
     root = args.root.resolve()
@@ -107,6 +120,10 @@ def main(argv: list[str] | None = None) -> int:
         "rt_prices": (build_rt_prices, "data/interim/ercot/rt_hub_prices_15min.parquet"),
         "rt_adders": (build_rt_adders, "data/interim/ercot/rt_price_adders_15min.parquet"),
         "weather": (build_weather, "data/interim/noaa/zone_temperature_hourly.parquet"),
+        "seven_day_forecast": (
+            build_seven_day_forecast,
+            "data/interim/ercot/seven_day_forecast_in_use.parquet",
+        ),
     }
     for name in args.tables:
         fn, rel = targets[name]

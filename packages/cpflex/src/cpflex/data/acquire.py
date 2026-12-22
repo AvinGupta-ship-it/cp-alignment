@@ -54,6 +54,7 @@ class ManifestRecord:
     content_type: str
     http_status: int
     retrieved_utc: str
+    via: str = ""
 
 
 def _session() -> requests.Session:

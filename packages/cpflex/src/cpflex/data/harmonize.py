@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import datetime as dt
 import io
+import json
 import re
 import zipfile
 from pathlib import Path
@@ -530,3 +531,42 @@ def zone_temperature(station_series: dict[str, pd.Series], max_gap_hours: int = 
     out = pd.DataFrame(zones)
     out.index.name = "utc_start"
     return out
+
+
+def read_seven_day_forecast(directory: str | Path) -> pd.DataFrame:
+    """In-use ERCOT system-total forecast from archived NP3-565-CD postings.
+
+    Each posting holds hourly forecasts for eight operating days from several models, with
+    ``InUseFlag`` marking the model ERCOT used for each hour. Returns one row per posting and
+    forecast hour: posting time and decision cut (from the download manifest), UTC start of
+    the forecast hour and the in-use system total (MW).
+    """
+    d = Path(directory)
+    manifest = [json.loads(x) for x in (d / "manifest.jsonl").read_text().splitlines() if x]
+    parts = []
+    for rec in manifest:
+        with zipfile.ZipFile(d / rec["file"]) as zf:
+            name = next(n for n in zf.namelist() if n.lower().endswith(".csv"))
+            df = pd.read_csv(zf.open(name))
+        df = df[df["InUseFlag"].astype(str).str.strip().str.upper() == "Y"]
+        hour = df["HourEnding"].astype(str).str.split(":").str[0].astype(int)
+        starts = ercot_interval_starts(
+            df["DeliveryDate"], hour, pd.Series(1, index=df.index), df["DSTFlag"]
+        )
+        post = pd.Timestamp(rec["postDatetime"]).tz_convert("UTC")
+        for cut in rec.get("cuts", []):
+            parts.append(
+                pd.DataFrame(
+                    {
+                        "post_utc": post,
+                        "cut_local": cut,
+                        "target_utc_start": starts,
+                        "forecast_mw": pd.to_numeric(df["SystemTotal"]).to_numpy(dtype=float),
+                    }
+                )
+            )
+    out = pd.concat(parts, ignore_index=True)
+    dup = out.duplicated(["cut_local", "target_utc_start"], keep=False)
+    if dup.any():
+        raise HarmonizeError(f"{int(dup.sum())} duplicated forecast hours within a cut")
+    return out.sort_values(["cut_local", "target_utc_start"]).reset_index(drop=True)
