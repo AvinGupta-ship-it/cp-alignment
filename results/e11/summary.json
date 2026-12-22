@@ -1,0 +1,307 @@
+{
+  "experiment": "E11",
+  "created_utc": "2026-12-22T10:18:45+00:00",
+  "code": {
+    "commit": "2ccf69fd9d7905959a53521d97a8a5b9a5b6bbb0",
+    "dirty": false
+  },
+  "config": {
+    "status": {
+      "fig4_curves": "primary",
+      "covered": "primary",
+      "break_even": "exploratory"
+    },
+    "v_grid": [
+      1.0,
+      300000.0,
+      400
+    ],
+    "models": [
+      "M0",
+      "M2",
+      "M2iso"
+    ],
+    "periods": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "depth_step": 0.0025,
+    "n_boot": 2000,
+    "seed": 58011,
+    "rate_2026": 75527.27,
+    "profiles": [
+      "A1",
+      "A2",
+      "A3-24h",
+      "A4",
+      "A5"
+    ],
+    "facility_seed": 58008
+  },
+  "inputs": {
+    "data/interim/ercot/fuel_mix_15min.parquet": "1f2318da9a0cb231fa87616ce008fceaf932fa0dce2f874ca72eb77c75cbd913",
+    "data/interim/eia/eia930_ercot_hourly.parquet": "9af56836ed9568df0ede6f4ddad243b2b79f69663d5397d1b5e281070b89dc57",
+    "data/interim/ercot/rt_hub_prices_15min.parquet": "763c6a45cae572c1e30f1940fd3c30b3a2dd12015a87652d529458a8b4306a8e",
+    "data/interim/ercot/dam_hub_prices_hourly.parquet": "bd088a255a24d2ab79849d561f158f5484737a1e81f57f7afecf5a733c99a9cc",
+    "data/interim/noaa/zone_temperature_hourly.parquet": "5eaad43235f18e6de8cbb6591ddf26eb400b52e6a53d27239bd90d044b2174e2",
+    "results/e05/summary.json": "458e4cb437c41998013899cf12b1aebb707e9efa3c8b5873ccbd7400c473dda0"
+  },
+  "outputs": {
+    "results/e11/table_break_even.csv": "6286808485006526ba18baaa910845be49554e4d481a5a8c044d9289a9aa7e17",
+    "results/e11/fig4_curves.csv": "18ffb0252145a310ae0c9bfd01a5c441eaabc457afdc63ef5a96597e3ff3371d",
+    "results/e11/covered_capping.csv": "3c8bbad934b789ba2b5f9c6370712b156cb2bed0de7ee60683ad2881228f90fb",
+    "results/e11/covered_capping_summary.csv": "383078aaeb6d0e5c59c7a99e8c69684601c15093724ed434ae98e47befca5fa0",
+    "results/e11/covered_break_even.csv": "ece91023ab82a16852e78f80bc19409f964580fb18c7a2c06680258efec355a3",
+    "results/e11/expansions.csv": "f667b30159877daf54a9afc0bdae18f7b43c7e1498fb338478a4a809d51749d1"
+  },
+  "results": {
+    "break_even": [
+      {
+        "rule": "4CP",
+        "information": "public_M0",
+        "break_even_v": 539.13,
+        "break_even_lo90": 432.12,
+        "break_even_hi90": 539.13,
+        "H_at_break_even": 84.0,
+        "determinant_captured": 0.027777777777777776,
+        "p_bar_at_break_even": 31.402976190476206,
+        "net_per_year_v100": 50543.491944444446,
+        "net_per_year_v1000": 0.0,
+        "pf_v_star": 75527.27,
+        "pf_H": 1.0
+      },
+      {
+        "rule": "4CP",
+        "information": "PF",
+        "break_even_v": 74666.87,
+        "break_even_lo90": 74666.87,
+        "break_even_hi90": 74666.87,
+        "H_at_break_even": 1.0,
+        "determinant_captured": 1.0,
+        "p_bar_at_break_even": 353.2158333333333,
+        "net_per_year_v100": 75426.31,
+        "net_per_year_v1000": 74512.8,
+        "pf_v_star": 75527.27,
+        "pf_H": 1.0
+      },
+      {
+        "rule": "4CP",
+        "information": "public_M2",
+        "break_even_v": 2307.52,
+        "break_even_lo90": 1530.0,
+        "break_even_hi90": 9568.97,
+        "H_at_break_even": 30.0,
+        "determinant_captured": 0.1111111111111111,
+        "p_bar_at_break_even": 60.19258333333334,
+        "net_per_year_v100": 50588.873611111114,
+        "net_per_year_v1000": 14041.947222222221,
+        "pf_v_star": 75527.27,
+        "pf_H": 1.0
+      },
+      {
+        "rule": "4CP",
+        "information": "public_M2iso",
+        "break_even_v": 2307.52,
+        "break_even_lo90": 1436.28,
+        "break_even_hi90": 4773.85,
+        "H_at_break_even": 32.0,
+        "determinant_captured": 0.16666666666666666,
+        "p_bar_at_break_even": 81.05536458333336,
+        "net_per_year_v100": 42007.01833333334,
+        "net_per_year_v1000": 16866.961388888893,
+        "pf_v_star": 75527.27,
+        "pf_H": 1.0
+      },
+      {
+        "rule": "12CP",
+        "information": "public_M0",
+        "break_even_v": 162.21,
+        "break_even_lo90": 147.53,
+        "break_even_hi90": 178.34,
+        "H_at_break_even": 398.25,
+        "determinant_captured": 0.037383177570093455,
+        "p_bar_at_break_even": 122.81653483992467,
+        "net_per_year_v100": 19337.66916666667,
+        "net_per_year_v1000": 0.0,
+        "pf_v_star": 12587.878333333334,
+        "pf_H": 6.0
+      },
+      {
+        "rule": "12CP",
+        "information": "PF",
+        "break_even_v": 12322.02,
+        "break_even_lo90": 12322.02,
+        "break_even_hi90": 12322.02,
+        "H_at_break_even": 6.0,
+        "determinant_captured": 1.0,
+        "p_bar_at_break_even": 245.20481308411226,
+        "net_per_year_v100": 74227.79231481481,
+        "net_per_year_v1000": 68797.48287037037,
+        "pf_v_star": 12587.878333333334,
+        "pf_H": 6.0
+      },
+      {
+        "rule": "12CP",
+        "information": "public_M2",
+        "break_even_v": 1080.67,
+        "break_even_lo90": 763.3,
+        "break_even_hi90": 3165.31,
+        "H_at_break_even": 69.0,
+        "determinant_captured": 0.028037383177570097,
+        "p_bar_at_break_even": 42.49652173913043,
+        "net_per_year_v100": 31656.830185185187,
+        "net_per_year_v1000": 40.86000000000018,
+        "pf_v_star": 12587.878333333334,
+        "pf_H": 6.0
+      },
+      {
+        "rule": "12CP",
+        "information": "public_M2iso",
+        "break_even_v": 1265.7,
+        "break_even_lo90": 866.17,
+        "break_even_hi90": 2307.52,
+        "H_at_break_even": 54.00000000000001,
+        "determinant_captured": 0.06074766355140187,
+        "p_bar_at_break_even": 54.25111111111112,
+        "net_per_year_v100": 32873.705,
+        "net_per_year_v1000": 871.9258796296303,
+        "pf_v_star": 12587.878333333334,
+        "pf_H": 6.0
+      }
+    ],
+    "covered": [
+      {
+        "profile": "A1",
+        "capturable_depth_median": 0.049044335409818895,
+        "ncp_median": 0.8990443354098189,
+        "d12_median": 0.7883267639151604,
+        "first_depth": 0.0025,
+        "H_first": 0.7999731694629197,
+        "v_star_first": 94431.95580541111,
+        "deepest_depth": 0.05,
+        "H_deepest": 119.03251435188054,
+        "v_star_deepest": 634.5095742221191,
+        "depth_with_v_star_ge_250": 0.05,
+        "depth_with_v_star_ge_1000": 0.0475
+      },
+      {
+        "profile": "A2",
+        "capturable_depth_median": 0.04621848739495804,
+        "ncp_median": 0.896218487394958,
+        "d12_median": 0.7510960188803502,
+        "first_depth": 0.0025,
+        "H_first": 1.7447478991595933,
+        "v_star_first": 45011.62225678643,
+        "deepest_depth": 0.05,
+        "H_deepest": 178.22268907560442,
+        "v_star_deepest": 448.3235572899822,
+        "depth_with_v_star_ge_250": 0.05,
+        "depth_with_v_star_ge_1000": 0.04
+      },
+      {
+        "profile": "A3",
+        "capturable_depth_median": 0.04801354885553333,
+        "ncp_median": 0.8980135488555333,
+        "d12_median": 0.7516942411895341,
+        "first_depth": 0.0025,
+        "H_first": 0.8014010178902797,
+        "v_star_first": 94245.09115489517,
+        "deepest_depth": 0.05,
+        "H_deepest": 90.60307462918956,
+        "v_star_deepest": 833.6060372024882,
+        "depth_with_v_star_ge_250": 0.05,
+        "depth_with_v_star_ge_1000": 0.0475
+      },
+      {
+        "profile": "A4",
+        "capturable_depth_median": 0.056024394016946255,
+        "ncp_median": 0.9397351420853127,
+        "d12_median": 0.8860354047726829,
+        "first_depth": 0.0025,
+        "H_first": 1.2250929332986438,
+        "v_star_first": 61667.38166865651,
+        "deepest_depth": 0.0625,
+        "H_deepest": 397.8485242417082,
+        "v_star_deepest": 189.83926142230527,
+        "depth_with_v_star_ge_250": 0.0475,
+        "depth_with_v_star_ge_1000": 0.0275
+      },
+      {
+        "profile": "A5",
+        "capturable_depth_median": 0.04652631578947364,
+        "ncp_median": 0.8965263157894736,
+        "d12_median": 0.7772577510391189,
+        "first_depth": 0.0025,
+        "H_first": 0.9478787686001855,
+        "v_star_first": 81363.91115576966,
+        "deepest_depth": 0.05,
+        "H_deepest": 88.19761595417333,
+        "v_star_deepest": 856.3414008746369,
+        "depth_with_v_star_ge_250": 0.05,
+        "depth_with_v_star_ge_1000": 0.0475
+      }
+    ],
+    "expansions": [
+      {
+        "scenario": "s0.25_inc_tic1.0",
+        "share_retaining_12cp_incentive": 0.6227453102453102
+      },
+      {
+        "scenario": "s0.25_inc_tic1.2",
+        "share_retaining_12cp_incentive": 0.9969561688311688
+      },
+      {
+        "scenario": "s0.25_tot_tic1.0",
+        "share_retaining_12cp_incentive": 0.00027056277056277056
+      },
+      {
+        "scenario": "s0.25_tot_tic1.2",
+        "share_retaining_12cp_incentive": 0.0
+      },
+      {
+        "scenario": "s0.5_inc_tic1.0",
+        "share_retaining_12cp_incentive": 0.1551902958152958
+      },
+      {
+        "scenario": "s0.5_inc_tic1.2",
+        "share_retaining_12cp_incentive": 0.5806953463203464
+      },
+      {
+        "scenario": "s0.5_tot_tic1.0",
+        "share_retaining_12cp_incentive": 0.00027056277056277056
+      },
+      {
+        "scenario": "s0.5_tot_tic1.2",
+        "share_retaining_12cp_incentive": 0.0
+      },
+      {
+        "scenario": "s1.0_inc_tic1.0",
+        "share_retaining_12cp_incentive": 0.00027056277056277056
+      },
+      {
+        "scenario": "s1.0_inc_tic1.2",
+        "share_retaining_12cp_incentive": 0.0
+      },
+      {
+        "scenario": "s1.0_tot_tic1.0",
+        "share_retaining_12cp_incentive": 0.00027056277056277056
+      },
+      {
+        "scenario": "s1.0_tot_tic1.2",
+        "share_retaining_12cp_incentive": 0.0
+      }
+    ],
+    "notes": [
+      "Flat interruptible load at full depth; v* is the transmission part, add p-bar for a load exposed to real-time prices.",
+      "Public information is two decisions a day with hour probabilities spread evenly over the hour, as in E07's confirmatory analysis.",
+      "Covered capping assumes the load knows its own uncurtailed profile for the billing year (perfect foresight of its own demand).",
+      "Facility profiles are E08's scenario constructions."
+    ]
+  }
+}
