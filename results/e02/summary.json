@@ -1,0 +1,187 @@
+{
+  "experiment": "E02",
+  "created_utc": "2026-12-22T03:56:26+00:00",
+  "code": {
+    "commit": "dbcd2e3270bb0e2daaeef1c9429b6644a309e36b",
+    "dirty": false
+  },
+  "config": {
+    "rule": "ercot_12cp_2026",
+    "i01_variant": "exclude",
+    "n_draws": 2000,
+    "base_seed": 58000,
+    "identified_threshold": 0.9,
+    "missing_limit": 0.005,
+    "periods": [
+      2008,
+      2027
+    ]
+  },
+  "inputs": {
+    "data/interim/ercot/fuel_mix_15min.parquet": "695ce46bf1ebfbbed2a3da7a8882cb51113fe6fe25808a8fb933c0e68e9c9b2f",
+    "data/interim/eia/eia930_ercot_hourly.parquet": "54daf2bf9871707a6681478f28edc8a41aac6e61e9c05f46401355047c3e07d8",
+    "data/interim/ercot/native_load_hourly.parquet": "bc9b8cb210078540813d782155e200d8ce96ade99b22dffa58dad15313cbc08a",
+    "results/validation/e01_match_table.csv": "fc838ca93a8e9c4e3f690a079082a34faef372907249f619ffdbc4b5bf789d64"
+  },
+  "outputs": {
+    "results/e02/event_catalog_12cp.csv": "932583e5d659be4658e98583d52c33abc32d4309c76a024e1867e04e21ace8d8",
+    "data/processed/event_catalog_12cp.parquet": "b9543b304a022d82e8c3b49763dc61ff62ce1366005015891dbbcfa9a3b9121a"
+  },
+  "results": {
+    "confirmatory_sample": "12CP periods ending 2016-2026, interchange-adjusted, eligible months",
+    "n_months": 123,
+    "share_identified_p_ge_0.9": 0.6422764227642277,
+    "median_p_identified": 0.966,
+    "share_identified_summer": 0.358974358974359,
+    "share_identified_non_summer": 0.7738095238095238,
+    "share_same_day_p_ge_0.9": 0.8699186991869918,
+    "median_g2_pct": {
+      "summer": 0.3727397643670341,
+      "non_summer": 2.1994156357752845
+    },
+    "median_near_2pct_days": {
+      "summer": 5.0,
+      "non_summer": 0.0
+    },
+    "window_start_hour_counts": {
+      "summer": {
+        "14": 1,
+        "15": 1,
+        "16": 33,
+        "17": 4
+      },
+      "winter": {
+        "7": 23,
+        "9": 2,
+        "17": 1,
+        "18": 5
+      },
+      "all": {
+        "6": 2,
+        "7": 24,
+        "9": 2,
+        "14": 3,
+        "15": 7,
+        "16": 65,
+        "17": 14,
+        "18": 6
+      }
+    },
+    "share_weekend": 0.06504065040650407,
+    "summer_official_4cp_in_12cp_window": 0.8709677419354839,
+    "n_summer_with_official_4cp": 31,
+    "summer_proxy_4cp_in_12cp_window": 0.9743589743589743,
+    "non_summer_windows_above_lowest_summer_peak": [
+      {
+        "period_end_year": 2020,
+        "non_summer_windows_above_lowest_summer_peak": 2
+      },
+      {
+        "period_end_year": 2021,
+        "non_summer_windows_above_lowest_summer_peak": 0
+      },
+      {
+        "period_end_year": 2022,
+        "non_summer_windows_above_lowest_summer_peak": 1
+      },
+      {
+        "period_end_year": 2023,
+        "non_summer_windows_above_lowest_summer_peak": 0
+      },
+      {
+        "period_end_year": 2024,
+        "non_summer_windows_above_lowest_summer_peak": 1
+      },
+      {
+        "period_end_year": 2025,
+        "non_summer_windows_above_lowest_summer_peak": 3
+      }
+    ],
+    "i01_months_changed_by_exclude": 0,
+    "i02_months_with_exact_ties": 0,
+    "first_12cp_period_months_observed": [
+      {
+        "month": 10,
+        "local_start": "2026-10-13 16:30",
+        "value_mw": 81521.543286,
+        "p_identified": 0.819,
+        "g2_pct": 2.6163755640851676,
+        "series": "demand_mw"
+      },
+      {
+        "month": 11,
+        "local_start": "2026-11-02 14:15",
+        "value_mw": 66212.260672,
+        "p_identified": 0.9965,
+        "g2_pct": 4.895163821782398,
+        "series": "demand_mw"
+      }
+    ],
+    "median_p_4cp_identified_summer": 0.8145,
+    "e01_misses_with_proxy_probability": [
+      {
+        "year": 2016,
+        "month": 7,
+        "official_label": "7/14/2016 16:30",
+        "proxy_selected_local_end": "2016-07-14 16:00",
+        "offset_intervals": -2,
+        "gap_max_minus_official_interval_pct": 0.1896895183275196,
+        "candidate_explanation": "within twice the proxy error SD at official intervals",
+        "p_4cp_identified_proxy": 0.91
+      },
+      {
+        "year": 2016,
+        "month": 9,
+        "official_label": "9/19/2016 16:15",
+        "proxy_selected_local_end": "2016-09-19 16:45",
+        "offset_intervals": 2,
+        "gap_max_minus_official_interval_pct": 0.7391536652104687,
+        "candidate_explanation": "unexplained by proxy error",
+        "p_4cp_identified_proxy": 0.9395
+      },
+      {
+        "year": 2018,
+        "month": 9,
+        "official_label": "9/19/2018 16:30",
+        "proxy_selected_local_end": "2018-09-18 16:30",
+        "offset_intervals": -96,
+        "gap_max_minus_official_interval_pct": 0.12611969086395344,
+        "candidate_explanation": "within twice the proxy error SD at official intervals",
+        "p_4cp_identified_proxy": 0.74
+      },
+      {
+        "year": 2020,
+        "month": 7,
+        "official_label": "7/13/2020 16:45",
+        "proxy_selected_local_end": "2020-07-13 17:00",
+        "offset_intervals": 1,
+        "gap_max_minus_official_interval_pct": 0.133800583487307,
+        "candidate_explanation": "within twice the proxy error SD at official intervals",
+        "p_4cp_identified_proxy": 0.9245
+      },
+      {
+        "year": 2026,
+        "month": 6,
+        "official_label": "6/18/2026 17:00",
+        "proxy_selected_local_end": "2026-06-18 16:45",
+        "offset_intervals": -1,
+        "gap_max_minus_official_interval_pct": 0.013282565137591587,
+        "candidate_explanation": "within twice the proxy error SD at official intervals",
+        "p_4cp_identified_proxy": 0.528
+      }
+    ],
+    "deviations": [
+      "Preregistered 'count of 12CP windows outside June-September' equals eight per period by construction; reported instead as the number of non-summer windows above the lowest summer 12CP window of the same period."
+    ],
+    "not_yet_available": [
+      "DS-10 monthly operations reports"
+    ],
+    "proxy_error_model": {
+      "rel_sd": 0.00130704058330202,
+      "phi": 0.9606427231917789,
+      "nu": 3.0,
+      "hourly_lag1": 0.8965889721651823,
+      "n_official": 33
+    }
+  }
+}
