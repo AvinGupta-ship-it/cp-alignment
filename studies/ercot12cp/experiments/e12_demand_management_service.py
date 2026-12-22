@@ -25,9 +25,9 @@ the load also curtails for prices) for existing loads; doing nothing or price re
 for covered new interconnections, billed under the minimum bill (P2). Value per MW of
 contracted demand, test years 2018-2026, 2026 postage-stamp rate.
 
-Price sensitivity (large D, sensitivity only). The binned median relation of real-time hub
-price to net load is fitted on 2018-2026 and used to estimate how much D GW of deployed
-reduction would lower prices during deployment hours.
+Price sensitivity (large D, sensitivity only). The mean real-time hub price by net-load bin
+(finer in the top percentile, made non-decreasing) is fitted on 2018-2026 and used to estimate
+how much D GW of deployed reduction would lower prices during deployment hours.
 """
 
 from __future__ import annotations
@@ -117,23 +117,20 @@ def baseline_peak_cap(l0: np.ndarray, ax: pd.DatetimeIndex) -> np.ndarray:
 
 
 def value(arch, info: RuleInfo, l0, x, y, z, exposed: bool, covered: bool) -> dict:
-    """Value per MW of contracted demand summed over the evaluation window: billing years
-    October-September 2019-2026 for both statuses."""
+    """Value per MW of contracted demand by billing year October-September 2019-2026 (both
+    statuses) and in total."""
     rt = np.nan_to_num(info.rt)
-    tot = {
-        "transmission": 0.0,
-        "energy": 0.0,
-        "deferral_cost": 0.0,
-        "lost_value": 0.0,
-        "deferred_mwh": 0.0,
-        "lost_mwh": 0.0,
-    }
-    for _p, (i0, i1) in _CTX["periods"].items():
-        tot["energy"] += float(((x - y)[i0:i1] * rt[i0:i1]).sum() * 0.25) if exposed else 0.0
-        tot["deferral_cost"] += arch.defer_cost * float(x[i0:i1].sum() * 0.25)
-        tot["lost_value"] += arch.v * float(z[i0:i1].sum() * 0.25)
-        tot["deferred_mwh"] += float(x[i0:i1].sum() * 0.25)
-        tot["lost_mwh"] += float(z[i0:i1].sum() * 0.25)
+    per = []
+    for p, (i0, i1) in _CTX["periods"].items():
+        rec = {
+            "period": p,
+            "energy": float(((x - y)[i0:i1] * rt[i0:i1]).sum() * 0.25) if exposed else 0.0,
+            "deferral_cost": arch.defer_cost * float(x[i0:i1].sum() * 0.25),
+            "lost_value": arch.v * float(z[i0:i1].sum() * 0.25),
+            "deferred_mwh": float(x[i0:i1].sum() * 0.25),
+            "lost_mwh": float(z[i0:i1].sum() * 0.25),
+            "transmission": 0.0,
+        }
         if covered:
             m = info.peak[i0:i1]
             n_win = m.sum() / 2
@@ -142,7 +139,7 @@ def value(arch, info: RuleInfo, l0, x, y, z, exposed: bool, covered: bool) -> di
             d12 = load[m].sum() / 2 / n_win
             det0 = max(FLOOR, float(l0[i0:i1].max()), d12_0)
             det = max(FLOOR, float(load.max()), d12)
-            tot["transmission"] += RATE_2026 * (det0 - det)
+            rec["transmission"] = RATE_2026 * (det0 - det)
         else:
             for j0, j1 in info.month_slices.values():
                 if j0 >= i0 and j1 <= i1:
@@ -157,8 +154,11 @@ def value(arch, info: RuleInfo, l0, x, y, z, exposed: bool, covered: bool) -> di
                         arch.v,
                         arch.defer_cost,
                     )
-                    tot["transmission"] += led.transmission_savings
-    tot["net"] = tot["transmission"] + tot["energy"] - tot["deferral_cost"] - tot["lost_value"]
+                    rec["transmission"] += led.transmission_savings
+        rec["net"] = rec["transmission"] + rec["energy"] - rec["deferral_cost"] - rec["lost_value"]
+        per.append(rec)
+    tot = {k: float(sum(r[k] for r in per)) for k in per[0] if k != "period"}
+    tot["per_period_net"] = {r["period"]: r["net"] for r in per}
     return tot
 
 
@@ -214,10 +214,11 @@ def price_sensitivity(net: pd.Series, rt: pd.Series, deploy: np.ndarray, ax) -> 
     both = pd.DataFrame(
         {"net": net.reindex(ax).to_numpy(), "p": rt.reindex(ax).to_numpy()}, index=ax
     ).dropna()
-    edges = np.quantile(both["net"], np.linspace(0, 1, 101))
-    bins = np.clip(np.searchsorted(edges, both["net"], side="right") - 1, 0, 99)
-    med = both.groupby(bins).agg(net=("net", "median"), p=("p", "median"))
-    med["p"] = np.maximum.accumulate(med["p"].to_numpy())  # monotone in net load
+    qs = np.unique(np.r_[np.linspace(0, 0.99, 100), np.linspace(0.99, 1.0, 21)])
+    edges = np.quantile(both["net"], qs)
+    bins = np.clip(np.searchsorted(edges, both["net"], side="right") - 1, 0, len(edges) - 2)
+    med = both.groupby(bins).agg(net=("net", "median"), p=("p", "mean"))
+    med["p"] = np.maximum.accumulate(med["p"].to_numpy())  # non-decreasing in net load
     centers, prices = med["net"].to_numpy(), med["p"].to_numpy()
     ev = pd.Series(deploy, index=ax).reindex(both.index).fillna(False).to_numpy(dtype=bool)
     base = np.interp(both["net"][ev], centers, prices)
@@ -287,20 +288,27 @@ def main(argv: list[str] | None = None) -> int:
         [{**r["key"], **{k_: v for k_, v in r.items() if k_ != "key"}} for r in res]
     )
     rows = rows.sort_values(["archetype", "status", "role", "events", "reading", "contract"])
+    per_period = rows.pop("per_period_net")
+    rows["per_period_net"] = per_period
     n_years = len(_CTX["periods"])
     obligation_months = n_years * len(OBLIGATION_MONTHS)
     alt = rows[rows["role"] == "alternative"]
     table = []
     for _, p in rows[rows["role"] == "participant"].iterrows():
         a_rows = alt[(alt["archetype"] == p["archetype"]) & (alt["status"] == p["status"])]
-        best_alt = a_rows.loc[a_rows["net"].idxmax()]
-        alternatives = [(best_alt["net"], f"{best_alt['contract']} response")]
-        if p["status"] == "covered":
-            alternatives.append((0.0, "no response"))
-        v_alt, alt_label = max(alternatives, key=lambda t: t[0])
+        alternatives = [
+            (r["net"], f"{r['contract']} response", r["per_period_net"])
+            for _, r in a_rows.iterrows()
+        ]
+        alternatives.append((0.0, "no response", dict.fromkeys(p["per_period_net"], 0.0)))
+        v_alt, alt_label, alt_per = max(alternatives, key=lambda t: t[0])
         arch = base[p["archetype"]]
         q = arch.flex_share * float(l0[p["archetype"]].max())  # committed MW per MW CPD
         a_star = (v_alt - p["net"]) / (q * obligation_months)
+        a_year = [
+            (alt_per[yr] - p["per_period_net"][yr]) / (q * len(OBLIGATION_MONTHS))
+            for yr in p["per_period_net"]
+        ]
         rec = {
             "archetype": p["archetype"],
             "status": p["status"],
@@ -314,6 +322,9 @@ def main(argv: list[str] | None = None) -> int:
             "participant_lost_or_deferral_cost_per_year": (p["lost_value"] + p["deferral_cost"])
             / n_years,
             "break_even_availability_usd_per_mw_month": a_star,
+            "break_even_median_year": float(np.median(a_year)),
+            "break_even_min_year": float(np.min(a_year)),
+            "break_even_max_year": float(np.max(a_year)),
             "windows_covered_share": p["windows_covered_by_deployments"]
             / p["windows_in_obligation_months"],
         }
@@ -331,7 +342,7 @@ def main(argv: list[str] | None = None) -> int:
         "sensitivity": out / "price_sensitivity.csv",
     }
     s12.to_csv(files["s12"], index=False, float_format="%.3f")
-    rows.to_csv(files["runs"], index=False, float_format="%.3f")
+    rows.drop(columns=["per_period_net"]).to_csv(files["runs"], index=False, float_format="%.3f")
     sens.to_csv(files["sensitivity"], index=False, float_format="%.3f")
     results = {
         "label": "hypothetical: proposed 16 TAC §25.521 not adopted; all product parameters "
@@ -354,8 +365,10 @@ def main(argv: list[str] | None = None) -> int:
             "Committed capacity is the flexible share of the facility's peak; payments are per "
             "MW-month of committed capacity over obligation months.",
             "Covered loads are billed under the minimum bill; existing loads under 12CP.",
-            "The price relation is a binned median fitted on all hours and is a sensitivity, "
-            "not a market model.",
+            "The price relation is the mean real-time price by net-load bin (finer in the top "
+            "percentile), made non-decreasing; it is a sensitivity, not a market model.",
+            "Average break-even payments are dominated by extreme years (February 2021); the "
+            "median-year values are reported alongside.",
         ],
     }
     write_sidecar(
@@ -363,6 +376,11 @@ def main(argv: list[str] | None = None) -> int:
         out,
         experiment="E12",
         config={
+            "status": {
+                "table_s12": "primary except A5 rows (exploratory)",
+                "break_even_by_year": "exploratory",
+                "price_sensitivity": "exploratory",
+            },
             "obligation_months": list(OBLIGATION_MONTHS),
             "events": list(EVENTS),
             "event_hours": EVENT_H,
@@ -388,6 +406,7 @@ def main(argv: list[str] | None = None) -> int:
         "participant_value_before_payment_per_year",
         "break_even_availability_usd_per_mw_month",
         "windows_covered_share",
+        "break_even_median_year",
     ]
     print(s12[cols].round(2).to_string(index=False))
     print(sens.round(2).to_string(index=False))
