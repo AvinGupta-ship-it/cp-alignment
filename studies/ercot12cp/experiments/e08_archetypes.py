@@ -35,32 +35,26 @@ from __future__ import annotations
 
 import argparse
 import multiprocessing as mp
-from dataclasses import asdict, dataclass, replace
+from dataclasses import asdict, replace
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 import cpalloc
-from cpflex.decide import incentive_density, interval_peak_probability
-from cpflex.decide.information import (
-    DAY_OF_HOUR,
-    alert_intervals,
-    build_information,
-    climatology_frame,
-    month_peak_masks,
+from cpflex.decide.information import build_information
+from cpflex.decide.simulate import (
+    Archetype,
+    RuleInfo,
+    analysis_axis,
+    facility_demand,
+    month_ledgers,
+    run_deferral,
+    run_lost,
 )
-from cpflex.decide.workload import deferral_ledger, solve_deferral
 from cpflex.events.proxy import composite_demand, system_demand
-from cpflex.flex.facility import (
-    FacilityParams,
-    facility_profile,
-    temperature_15min,
-    utilization,
-)
 from cpflex.provenance import write_sidecar
 
-TZ = "America/Chicago"
 YEARS = range(2015, 2027)
 TEST_YEARS = range(2018, 2027)
 TRAIN_START = pd.Timestamp("2015-01-01")
@@ -69,26 +63,6 @@ RULES = {"4CP": ("ercot_4cp.yaml", 1, 4), "12CP": ("ercot_12cp_2026.yaml", 2, 12
 MODEL = "M2iso"
 BUDGETS = (5, 10, 20, 40)
 SEED = 58008
-STEPS_PER_H = 4
-
-
-@dataclass(frozen=True)
-class Archetype:
-    name: str
-    utilization: str
-    zone: str
-    pue0: float
-    beta: float
-    idle_share: float
-    ncp_over_cpd: float
-    flex_share: float
-    deadline_h: float
-    kappa: float
-    defer_cost: float
-    v: float
-    v_range: tuple[float, float]
-    policy: str  # none, my, rh, th
-    alert_budget: int = 10
 
 
 ARCHETYPES = [
@@ -214,205 +188,7 @@ ARCHETYPES += [
 
 
 def axis() -> pd.DatetimeIndex:
-    lo = pd.Timestamp(f"{TEST_YEARS.start}-01-01").tz_localize(TZ).tz_convert("UTC")
-    hi = pd.Timestamp("2026-12-01").tz_localize(TZ).tz_convert("UTC")
-    return pd.date_range(lo, hi, freq="15min", inclusive="left")
-
-
-def facility_demand(arch: Archetype, ax: pd.DatetimeIndex, weather: pd.DataFrame) -> np.ndarray:
-    temp = temperature_15min(weather[arch.zone].dropna(), ax)
-    rng = np.random.default_rng(np.random.SeedSequence([SEED, sum(map(ord, arch.utilization))]))
-    util = utilization(ax, arch.utilization, rng)
-    prm = FacilityParams(arch.pue0, arch.beta, arch.idle_share, arch.utilization)
-    return np.asarray(arch.ncp_over_cpd * facility_profile(temp, util, prm))
-
-
-class RuleInfo:
-    """Interval-level arrays on the analysis axis for one rule."""
-
-    def __init__(self, rname, k, n_peaks, ax, windows, staged, dam, rt):
-        self.name, self.k, self.n = rname, k, n_peaks
-        self.ax = ax
-        local = ax.tz_convert(TZ)
-        self.local_day = pd.DatetimeIndex(local.tz_localize(None).normalize())
-        self.hour = local.hour.to_numpy()
-        self.year = local.year.to_numpy()
-        ah, of = staged[(rname, "day_ahead_1500")], staged[(rname, "day_of_0900")]
-        fa = pd.concat([ah[y].frames[MODEL] for y in sorted(ah)])
-        fo = pd.concat([of[y].frames[MODEL] for y in sorted(of)])
-        dens = lambda p: incentive_density(p, RATE_2026, n_peaks, k)  # noqa: E731
-        self.pi_ah = dens(interval_peak_probability(ax, fa, k))
-        self.pi_of = dens(interval_peak_probability(ax, fo, k))
-        self.pi_my = np.where(self.hour < DAY_OF_HOUR, self.pi_ah, self.pi_of)
-        # climatology of each test year's day-ahead M0, over the year and a spill of 4 days
-        self.pi_clim = {}
-        for y in sorted(ah):
-            lo = pd.Timestamp(f"{y}-01-01").tz_localize(TZ).tz_convert("UTC")
-            hi = pd.Timestamp(f"{y + 1}-01-05").tz_localize(TZ).tz_convert("UTC")
-            sel = (ax >= lo) & (ax < hi)
-            days = pd.DatetimeIndex(np.unique(self.local_day[sel]))
-            frame = climatology_frame(ah[y].m0, days)
-            arr = np.zeros(len(ax))
-            arr[sel] = dens(interval_peak_probability(ax[sel], frame, k))
-            self.pi_clim[y] = arr
-        self.alert = {
-            b: alert_intervals(ax, pd.concat([of[y].alerts[f"TH-M1-{b}"] for y in sorted(of)]))
-            for b in BUDGETS
-        }
-        self.peak = np.zeros(len(ax), dtype=bool)
-        self.month_slices = {}
-        for (y, _m), (starts, mask) in month_peak_masks(windows, k).items():
-            if y not in TEST_YEARS:
-                continue
-            i0 = ax.get_indexer([starts[0]])[0]
-            if i0 < 0 or i0 + len(starts) > len(ax):
-                continue
-            self.peak[i0 : i0 + len(starts)] = mask
-        for y in TEST_YEARS:
-            for m in range(1, 13):
-                lo = pd.Timestamp(year=y, month=m, day=1).tz_localize(TZ).tz_convert("UTC")
-                hi = pd.Timestamp(year=y, month=m, day=1) + pd.offsets.MonthBegin(1)
-                hi = hi.tz_localize(TZ).tz_convert("UTC")
-                i0, i1 = ax.searchsorted(lo), ax.searchsorted(hi)
-                if i1 > i0 and (i1 - i0) >= 0.9 * (hi - lo) / pd.Timedelta("15min"):
-                    self.month_slices[(y, m)] = (int(i0), int(i1))
-        self.pi_real = dens(self.peak.astype(float))
-        self.rt = rt.reindex(ax).to_numpy()
-        self.dam = dam.reindex(ax.floor("h")).to_numpy()
-        # day-ahead price by local hour of each day, for persistence beyond the operating day
-        dam_local = pd.DataFrame({"day": self.local_day, "hour": self.hour, "p": self.dam})
-        self.dam_by_hour = (
-            dam_local.pivot_table(index="day", columns="hour", values="p", aggfunc="mean")
-            .reindex(columns=range(24))
-            .ffill(axis=1)
-            .bfill(axis=1)
-        )
-        # block boundaries: [00:00, 09:00) decided at 15:00 on D-1, [09:00, 24:00) at 09:00
-        day_start = np.flatnonzero(np.r_[True, self.local_day[1:] != self.local_day[:-1]])
-        self.blocks = []
-        for j, s in enumerate(day_start):
-            e = day_start[j + 1] if j + 1 < len(day_start) else len(ax)
-            mid = s + int(np.searchsorted(self.hour[s:e] >= DAY_OF_HOUR, True))
-            if mid > s:
-                self.blocks.append((int(s), int(mid), int(e), "ah"))
-            if e > mid:
-                self.blocks.append((int(mid), int(e), int(e), "of"))
-
-
-def decision_benefit(
-    info: RuleInfo, s: int, e_day: int, h_end: int, stage_kind: str, exposed: bool
-) -> np.ndarray:
-    """Expected decision value b_t over the horizon [s, h_end) for a block starting at s in a
-    day ending at e_day: the stage's own probabilities within the operating day, climatology
-    after it; under exposure, day-ahead prices of the operating day, repeated by local hour
-    after it."""
-    y = int(info.year[s])
-    split = min(e_day, h_end)
-    own = info.pi_ah if stage_kind == "ah" else info.pi_of
-    clim = info.pi_clim.get(y, np.zeros(len(info.ax)))
-    b = np.concatenate([own[s:split], clim[split:h_end]])
-    if exposed:
-        day = info.local_day[s]
-        row = info.dam_by_hour.loc[day].to_numpy() if day in info.dam_by_hour.index else None
-        later = row[info.hour[split:h_end]] if row is not None else np.zeros(h_end - split)
-        b = b + np.concatenate([info.dam[s:split], later])
-    return np.nan_to_num(b)
-
-
-def run_deferral(
-    arch: Archetype, info: RuleInfo, l0: np.ndarray, exposed: bool, perfect: bool, v: float
-) -> tuple[np.ndarray, np.ndarray, np.ndarray, int]:
-    n_ax = len(info.ax)
-    d = int(arch.deadline_h * STEPS_PER_H)
-    cap_x = arch.flex_share * l0
-    cap_y = np.maximum(1.0 - l0, 0.0)
-    x, yv, z = np.zeros(n_ax), np.zeros(n_ax), np.zeros(n_ax)
-    cum_x = np.zeros(n_ax)  # cumulative deferred through each interval (filled as we go)
-    settled = 0.0
-    if perfect:
-        b_all = info.pi_real + (np.nan_to_num(info.rt) if exposed else 0.0)
-        blocks = [(i0, i1, i1, "pf") for (i0, i1) in sorted(info.month_slices.values())]
-    else:
-        blocks = info.blocks
-    solves = 0
-    for s, e, e_day, kind in blocks:
-        h_end = min(e + d, n_ax)
-        b = b_all[s:h_end] if perfect else decision_benefit(info, s, e_day, h_end, kind, exposed)
-        before = cum_x[s - 1] if s > 0 else 0.0
-        backlog = before - settled
-        gain = b[: e - s].max() - arch.defer_cost - arch.kappa * b.min()
-        if backlog <= 1e-12 and gain <= 0 and b[: e - s].max() - arch.defer_cost - v <= 0:
-            cum_x[s:e] = before
-            continue
-        due = np.zeros(d)
-        for t in range(min(d, h_end - s)):
-            j = s + t - d
-            due[t] = cum_x[j] if j >= 0 else 0.0
-        sol = solve_deferral(
-            b,
-            cap_x[s:h_end],
-            cap_y[s:h_end],
-            d,
-            arch.kappa,
-            v,
-            arch.defer_cost,
-            before,
-            settled,
-            due,
-        )
-        solves += 1
-        m = e - s
-        x[s:e], yv[s:e], z[s:e] = sol.x[:m], sol.y[:m], sol.z[:m]
-        cum_x[s:e] = before + np.cumsum(sol.x[:m])
-        settled += float((sol.y[:m] / arch.kappa + sol.z[:m]).sum())
-    return x, yv, z, solves
-
-
-def run_lost(
-    arch: Archetype, info: RuleInfo, l0: np.ndarray, exposed: bool, perfect: bool, v: float
-) -> tuple[np.ndarray, np.ndarray, np.ndarray, int]:
-    depth = arch.flex_share * l0
-    if arch.policy == "none":
-        mask = np.zeros(len(l0), dtype=bool)
-    elif perfect:
-        mask = info.pi_real + (np.nan_to_num(info.rt) if exposed else 0.0) > v
-    elif arch.policy == "th":
-        mask = info.alert[arch.alert_budget].copy()
-    else:
-        mask = info.pi_my + (np.nan_to_num(info.dam) if exposed else 0.0) > v
-    x = depth * mask
-    return x, np.zeros(len(l0)), x.copy(), 0
-
-
-def ledgers(arch, info, l0, x, y, z, exposed, v) -> list[dict]:
-    rows = []
-    for (yr, m), (i0, i1) in info.month_slices.items():
-        price = np.nan_to_num(info.rt[i0:i1]) if exposed else None
-        led = deferral_ledger(
-            x[i0:i1],
-            y[i0:i1],
-            z[i0:i1],
-            info.peak[i0:i1],
-            RATE_2026,
-            info.n,
-            info.k,
-            v,
-            arch.defer_cost,
-            price,
-        )
-        mask = info.peak[i0:i1]
-        base = RATE_2026 / info.n * float(l0[i0:i1][mask].mean()) if mask.any() else 0.0
-        rows.append(
-            {
-                "year": yr,
-                "month": m,
-                "has_peak": bool(mask.any()),
-                "charge_base": base,
-                **asdict(led),
-                "net": led.net,
-            }
-        )
-    return rows
+    return analysis_axis(TEST_YEARS.start, "2026-12-01")
 
 
 _CTX: dict = {}
@@ -437,7 +213,7 @@ def _task(t: tuple) -> list[dict]:
             "solves": solves,
             **rec,
         }
-        for rec in ledgers(arch, info, l0, x, y, z, exposed, v)
+        for rec in month_ledgers(arch, info, l0, x, y, z, exposed, v)
     ]
     print(
         arch.name,
@@ -475,11 +251,24 @@ def main(argv: list[str] | None = None) -> int:
     windows, staged = build_information(demand, eia, rules, YEARS, TEST_YEARS, TRAIN_START, BUDGETS)
     ax = axis()
     infos = {
-        rname: RuleInfo(rname, k, n, ax, windows[rname], staged, dam, rt)
+        rname: RuleInfo(
+            rname,
+            k,
+            n,
+            ax,
+            windows[rname],
+            staged,
+            dam,
+            rt,
+            RATE_2026,
+            MODEL,
+            BUDGETS,
+            TEST_YEARS,
+        )
         for rname, (_, k, n) in RULES.items()
     }
     _CTX["infos"] = infos
-    _CTX["l0"] = {a.name: facility_demand(a, ax, weather) for a in ARCHETYPES}
+    _CTX["l0"] = {a.name: facility_demand(a, ax, weather, SEED) for a in ARCHETYPES}
     tasks = []
     for ai, arch in enumerate(ARCHETYPES):
         for v_label, v in (
@@ -499,7 +288,10 @@ def main(argv: list[str] | None = None) -> int:
     tasks.sort(key=lambda t: (ARCHETYPES[t[0]].policy != "rh", t[5], t[4] != "exposed"))
     with mp.get_context("fork").Pool(2) as pool:
         runs = [row for rows in pool.imap_unordered(_task, tasks) for row in rows]
-    months = pd.DataFrame(runs)
+    months = pd.DataFrame(runs)  # rows arrive in completion order; sort for stable output
+    months = months.sort_values(
+        ["archetype", "v_case", "rule", "contract", "information", "year", "month"]
+    ).reset_index(drop=True)
     keys = ["archetype", "v_case", "v", "rule", "contract", "information"]
     annual = (
         months.groupby([*keys, "year"])

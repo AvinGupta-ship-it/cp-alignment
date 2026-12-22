@@ -108,3 +108,91 @@ def test_rebound_in_the_peak_window_raises_the_determinant():
     led = deferral_ledger(x, y, np.zeros(n), peak, 75_527.27, 12, 2, 300.0, 5.0)
     assert led.determinant_reduction_mw == pytest.approx(-0.2)
     assert led.net == pytest.approx(-75_527.27 / 12 * 0.2 - 5.0 * 0.4 * DELTA_H)
+
+
+def _check_pauses(sol, flex_cap, min_pause_h, restart_work, deadline, paused_before=False):
+    n = len(sol.x)
+    hours = sol.x.reshape(-1, 4)
+    caps = np.asarray(flex_cap).reshape(-1, 4)
+    paused = np.array([np.allclose(h, c) and c.max() > 0 for h, c in zip(hours, caps, strict=True)])
+    assert all(np.allclose(h, 0) or np.allclose(h, c) for h, c in zip(hours, caps, strict=True))
+    starts = [
+        i
+        for i in range(len(paused))
+        if paused[i] and (i > 0 and not paused[i - 1] or i == 0 and not paused_before)
+    ]
+    for i in starts:
+        assert paused[i : min(i + min_pause_h, len(paused))].all()
+    work = np.cumsum(sol.x) + restart_work * np.cumsum(
+        np.isin(np.arange(n), [4 * i for i in starts])
+    )
+    served = np.cumsum(sol.y + sol.z)
+    assert (served <= work + 1e-7).all()
+    assert served[-1] == pytest.approx(work[-1], abs=1e-7)
+    for t in range(deadline, n):
+        assert served[t] >= work[t - deadline] - 1e-7
+    return starts
+
+
+def test_pause_model_matches_lp_when_the_spike_fills_whole_hours():
+    from cpflex.decide.workload import solve_deferral_pauses
+
+    n, d = 48, 24
+    b = np.zeros(n)
+    b[8:12] = 4_000.0
+    cap = np.full(n, 0.6)
+    lp = solve_deferral(b, cap, np.full(n, 0.4), d, 1.0, 1e6, 10.0, 0.0, 0.0, np.zeros(d))
+    mip, _ = solve_deferral_pauses(
+        b, cap, np.full(n, 0.4), d, 1e6, 10.0, 0.0, 0.0, np.zeros(d), 0.0, 1, False
+    )
+    assert mip.objective == pytest.approx(lp.objective, rel=1e-9)
+    _check_pauses(mip, cap, 1, 0.0, d)
+
+
+def test_minimum_pause_and_restart_work_are_enforced():
+    from cpflex.decide.workload import solve_deferral_pauses
+
+    n, d = 64, 32
+    b = np.zeros(n)
+    b[8:12] = 4_000.0  # one valuable hour
+    cap = np.full(n, 0.6)
+    mip, _ = solve_deferral_pauses(
+        b, cap, np.full(n, 0.4), d, 1e6, 10.0, 0.0, 0.0, np.zeros(d), 0.3, 3, False
+    )
+    starts = _check_pauses(mip, cap, 3, 0.3, d)
+    assert len(starts) == 1 and starts[0] <= 2 <= starts[0] + 2  # one 3-hour pause over hour 2
+    expected = 4 * 0.6 * DELTA_H * 4_000.0 - 12 * 0.6 * DELTA_H * 10.0
+    assert mip.objective == pytest.approx(expected, rel=1e-9)
+
+
+@settings(max_examples=25, deadline=None)
+@given(st.integers(3, 10), st.integers(1, 3), st.floats(0.0, 0.5), st.integers(0, 10_000))
+def test_random_pause_horizons_are_feasible(n_hours, min_pause, restart, seed):
+    from cpflex.decide.workload import solve_deferral_pauses
+
+    rng = np.random.default_rng(seed)
+    n = 4 * n_hours
+    d = 8
+    b = rng.gamma(0.4, 600.0, n)
+    cap = rng.uniform(0.0, 0.7, n)
+    reb = rng.uniform(0.0, 0.4, n)
+    sol, _ = solve_deferral_pauses(
+        b, cap, reb, d, 500.0, 5.0, 0.0, 0.0, np.zeros(d), restart, min_pause, False
+    )
+    _check_pauses(sol, cap, min_pause, restart, d)
+    assert sol.objective >= -1e-7
+
+
+def test_pause_model_cannot_fake_restarts_to_absorb_negative_prices():
+    from cpflex.decide.workload import solve_deferral_pauses
+
+    n, d = 32, 16
+    b = np.full(n, -50.0)  # negative prices: restart work would be paid to consume energy
+    cap = np.full(n, 0.6)
+    # with a deferral cost above the value of the restart energy no pause is worth it, and no
+    # restart work may appear without a pause
+    sol, _ = solve_deferral_pauses(
+        b, cap, np.full(n, 0.4), d, 1e6, 20.0, 0.0, 0.0, np.zeros(d), 0.5, 1, False
+    )
+    assert sol.y.sum() == pytest.approx(0.0, abs=1e-9)
+    assert sol.objective == pytest.approx(0.0, abs=1e-7)

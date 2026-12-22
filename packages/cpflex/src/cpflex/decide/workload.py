@@ -202,3 +202,201 @@ def deferral_ledger(
         deferral_cost=defer_cost * float(x.sum() * DELTA_H),
         lost_value=v * float(z.sum() * DELTA_H),
     )
+
+
+def solve_deferral_pauses(
+    benefit: np.ndarray,
+    flex_cap: np.ndarray,
+    rebound_cap: np.ndarray,
+    deadline: int,
+    v: float,
+    defer_cost: float,
+    deferred_before: float,
+    settled_before: float,
+    due_history: np.ndarray,
+    restart_work: float,
+    min_pause_h: int,
+    paused_before: bool,
+    pause_cost: float = 0.0,
+    steps_per_hour: int = 4,
+    pausable_hours: int | None = None,
+) -> tuple[DeferralSolution, bool]:
+    """Pause schedule with hourly binary decisions (MILP).
+
+    In a paused hour the whole flexible share pauses (x_t = flex_cap_t); a pause lasts at least
+    ``min_pause_h`` hours (or to the horizon end) and each pause start adds ``restart_work``
+    (MW x intervals, the work redone after a restart) to the deferred work that must be served
+    by rebound within the deadline or abandoned at v. Only the first ``pausable_hours`` hours
+    may be paused (all by default); later hours of the horizon serve rebound only. Returns the
+    solution and whether the last pausable hour is paused. Rebound energy factor is one;
+    restart work carries the overhead.
+    """
+    b = np.asarray(benefit, dtype=float)
+    n = len(b)
+    if n % steps_per_hour:
+        raise ValueError("horizon must be a whole number of hours")
+    if len(flex_cap) != n or len(rebound_cap) != n:
+        raise ValueError("benefit and capacity arrays differ in length")
+    n_h = n // steps_per_hour
+    t = np.arange(n)
+    hour_of = t // steps_per_hour
+    # variables: x, y, z, X, Y (5n), p (n_h binary), s (n_h start indicators)
+    ix, iy, iz, icx, icy = 0, n, 2 * n, 3 * n, 4 * n
+    ip, is_ = 5 * n, 5 * n + n_h
+    n_col = 5 * n + 2 * n_h
+    rows: list[np.ndarray] = []
+    cols: list[np.ndarray] = []
+    vals: list[np.ndarray] = []
+    lower: list[np.ndarray] = []
+    upper: list[np.ndarray] = []
+    inf = highspy.kHighsInf
+    r = 0
+
+    def block(r_idx: np.ndarray, c_idx: np.ndarray, v_: float | np.ndarray) -> None:
+        rows.append(r_idx)
+        cols.append(c_idx)
+        vals.append(np.broadcast_to(np.asarray(v_, dtype=float), r_idx.shape).copy())
+
+    # R1: X_t - X_{t-1} - x_t - restart_work * s_h [first interval of hour h] = X0 / 0
+    block(r + t, icx + t, 1.0)
+    block(r + t[1:], icx + t[:-1], -1.0)
+    block(r + t, ix + t, -1.0)
+    first = t[t % steps_per_hour == 0]
+    block(r + first, is_ + hour_of[first], -restart_work)
+    lo = np.zeros(n)
+    lo[0] = deferred_before
+    lower.append(lo)
+    upper.append(lo.copy())
+    r += n
+    # R2: Y_t - Y_{t-1} - y_t - z_t = Y0 / 0
+    block(r + t, icy + t, 1.0)
+    block(r + t[1:], icy + t[:-1], -1.0)
+    block(r + t, iy + t, -1.0)
+    block(r + t, iz + t, -1.0)
+    lo = np.zeros(n)
+    lo[0] = settled_before
+    lower.append(lo)
+    upper.append(lo.copy())
+    r += n
+    # R3: Y_t - X_t <= 0, = 0 at the end
+    block(r + t, icy + t, 1.0)
+    block(r + t, icx + t, -1.0)
+    lo = np.full(n, -inf)
+    lo[-1] = 0.0
+    lower.append(lo)
+    upper.append(np.zeros(n))
+    r += n
+    # R4: Y_t - X_{t - deadline} >= 0
+    td = t[deadline:]
+    block(r + td - deadline, icy + td, 1.0)
+    block(r + td - deadline, icx + td - deadline, -1.0)
+    lower.append(np.zeros(len(td)))
+    upper.append(np.full(len(td), inf))
+    r += len(td)
+    # R5: x_t - flex_cap_t * p_h = 0
+    block(r + t, ix + t, 1.0)
+    block(r + t, ip + hour_of, -np.asarray(flex_cap, dtype=float))
+    lower.append(np.zeros(n))
+    upper.append(np.zeros(n))
+    r += n
+    # R6: s_h - p_h + p_{h-1} >= 0 ; s_0 - p_0 >= -paused_before
+    h = np.arange(n_h)
+    block(r + h, is_ + h, 1.0)
+    block(r + h, ip + h, -1.0)
+    block(r + h[1:], ip + h[:-1], 1.0)
+    lo = np.zeros(n_h)
+    lo[0] = -float(paused_before)
+    lower.append(lo)
+    upper.append(np.full(n_h, inf))
+    r += n_h
+    # R6b: s_h - p_h <= 0 and s_h + p_{h-1} <= 1 (s_0 <= 1 - paused_before), so s marks
+    # actual pause starts only and cannot create restart work to absorb cheap energy
+    block(r + h, is_ + h, 1.0)
+    block(r + h, ip + h, -1.0)
+    lower.append(np.full(n_h, -inf))
+    upper.append(np.zeros(n_h))
+    r += n_h
+    block(r + h, is_ + h, 1.0)
+    block(r + h[1:], ip + h[:-1], 1.0)
+    up = np.ones(n_h)
+    up[0] = 1.0 - float(paused_before)
+    lower.append(np.full(n_h, -inf))
+    upper.append(up)
+    r += n_h
+    # R7: p_tau - s_h >= 0 for tau in (h, h + min_pause_h)
+    pairs = [(hh, tau) for hh in range(n_h) for tau in range(hh + 1, min(hh + min_pause_h, n_h))]
+    if pairs:
+        pr = np.arange(len(pairs))
+        block(r + pr, ip + np.array([p[1] for p in pairs]), 1.0)
+        block(r + pr, is_ + np.array([p[0] for p in pairs]), -1.0)
+        lower.append(np.zeros(len(pairs)))
+        upper.append(np.full(len(pairs), inf))
+        r += len(pairs)
+    a = sparse.coo_matrix(
+        (np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(r, n_col)
+    ).tocsc()
+    a.sort_indices()
+    y_lower = np.zeros(n)
+    k = min(deadline, n)
+    y_lower[:k] = np.asarray(due_history[:k], dtype=float)
+    col_lower = np.concatenate([np.zeros(4 * n), y_lower, np.zeros(2 * n_h)])
+    n_pausable = n_h if pausable_hours is None else max(0, min(pausable_hours, n_h))
+    p_upper = np.zeros(n_h)
+    p_upper[:n_pausable] = 1.0
+    col_upper = np.concatenate(
+        [
+            np.maximum(np.asarray(flex_cap, dtype=float), 0.0),
+            np.maximum(np.asarray(rebound_cap, dtype=float), 0.0),
+            np.full(3 * n, inf),
+            p_upper,
+            np.ones(n_h),
+        ]
+    )
+    cost = np.concatenate(
+        [
+            (b - defer_cost) * DELTA_H,
+            -b * DELTA_H,
+            np.full(n, -v * DELTA_H),
+            np.zeros(2 * n),
+            np.zeros(n_h),
+            np.full(n_h, -pause_cost),
+        ]
+    )
+    lp = highspy.HighsLp()
+    lp.num_col_ = n_col
+    lp.num_row_ = r
+    lp.col_cost_ = cost
+    lp.col_lower_ = col_lower
+    lp.col_upper_ = col_upper
+    lp.row_lower_ = np.concatenate(lower)
+    lp.row_upper_ = np.concatenate(upper)
+    lp.sense_ = highspy.ObjSense.kMaximize
+    lp.a_matrix_.format_ = highspy.MatrixFormat.kColwise
+    lp.a_matrix_.start_ = a.indptr
+    lp.a_matrix_.index_ = a.indices
+    lp.a_matrix_.value_ = a.data
+    integrality = [highspy.HighsVarType.kContinuous] * n_col
+    for j in range(ip, ip + n_h):
+        integrality[j] = highspy.HighsVarType.kInteger
+    lp.integrality_ = integrality
+    hs = highspy.Highs()  # type: ignore[no-untyped-call]
+    hs.setOptionValue("output_flag", False)
+    hs.setOptionValue("primal_feasibility_tolerance", PRIMAL_DUAL_TOL)
+    hs.setOptionValue("dual_feasibility_tolerance", PRIMAL_DUAL_TOL)
+    hs.setOptionValue("mip_rel_gap", MIP_REL_GAP)
+    hs.passModel(lp)
+    hs.run()
+    status = hs.getModelStatus()
+    if status != highspy.HighsModelStatus.kOptimal:
+        raise SolveError(f"pause solve ended with status {hs.modelStatusToString(status)}")
+    sol = np.asarray(hs.getSolution().col_value, dtype=float)
+    clean = np.where(np.abs(sol) < 1e-9, 0.0, sol)
+    p = np.round(clean[ip : ip + n_h])
+    x = np.asarray(flex_cap, dtype=float) * p[hour_of]
+    out = DeferralSolution(
+        x=x,
+        y=clean[n : 2 * n],
+        z=clean[2 * n : 3 * n],
+        objective=float(hs.getInfo().objective_function_value),
+    )
+    return out, bool(n_pausable > 0 and p[n_pausable - 1] > 0.5)
