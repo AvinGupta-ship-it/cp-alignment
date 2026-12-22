@@ -236,6 +236,7 @@ def main(argv: list[str] | None = None) -> int:
         return out
 
     cover_depths: dict[tuple[float, str], dict[int, float]] = {}
+    plain_12cp: dict[tuple[float, str, int], float] = {}
     for p in PERIODS:
         # base
         for rname in RULES:
@@ -259,6 +260,9 @@ def main(argv: list[str] | None = None) -> int:
                         entities(tot - d_cov + llmbd, {"covered": llmbd}),
                     )
                     rate_llmbd = TCOS_2026 / (tot - d_cov + llmbd)
+                    for n in COVERED:  # each profile billed as an ordinary 12CP load instead
+                        d12_n = cpalloc.coincident_demand(pd.Series(l0[n], index=ax), pk)
+                        plain_12cp[(c_gw, n, p)] = TCOS_2026 / tot * d12_n
             # covered loads cap their NCP at the 12CP+LLMBD rate (only period p matters here)
             i0, i1 = ax.searchsorted(period_bounds(p)[0]), ax.searchsorted(period_bounds(p)[1])
             capped, llmbd_c = [], 0.0
@@ -440,14 +444,14 @@ def main(argv: list[str] | None = None) -> int:
             }
 
     covered_charges = {}
-    existing12 = arch[(arch["status"] == "existing") & (arch["rule"] == "12CP")]
     for n in COVERED:
         cov = arch[(arch["archetype"] == n) & (arch["rule"] == "12CP+LLMBD")].set_index("period")
-        ex = existing12[existing12["archetype"] == n].set_index("period")["charge_no_response"]
+        plain = pd.Series({p: plain_12cp[(10.0, n, p)] for p in PERIODS})
         covered_charges[n] = {
             "median_llmbd_no_response": float(cov["charge_no_response"].median()),
             "median_llmbd_with_capping": float(cov["charge_with_response"].median()),
-            "median_as_existing_12cp": float(ex.median()),
+            "median_billed_as_ordinary_12cp_load": float(plain.median()),
+            "llmbd_premium_over_ordinary": summarize(cov["charge_no_response"] - plain),
         }
     predictions = {
         "high_load_factor_share_rises_under_12cp": h7b["flat_share_ratio_12cp_over_4cp_base"][
