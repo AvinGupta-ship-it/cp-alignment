@@ -15,8 +15,9 @@ maximum exceeds both the running maximum and every remaining day. Trajectories n
 past the end of the training period.
 
 Within the day, hour probabilities come from the training distribution of the peak hour
-relative to the forecast peak hour (day-of) or from the peak-hour distribution of the calendar
-month and day type (day-ahead).
+relative to the forecast peak hour when the forecast covers the operating day itself, or from
+the peak-hour distribution of the calendar month and day type when it does not (the
+EIA-930 day-ahead variant, which only sees the forecast for the previous day).
 """
 
 from __future__ import annotations
@@ -41,6 +42,8 @@ class HourDistribution:
 
     def fit(self, train: pd.DataFrame) -> HourDistribution:
         t = train[train["outcome"]]
+        if self.relative:  # days without a forecast carry f_peak_hour = -1
+            t = t[t["f_peak_hour"] >= 0]
         key = "month_class" if self.relative else "month"
         for (k, weekend), g in t.groupby([key, "weekend"]):
             if self.relative:
@@ -110,9 +113,16 @@ class ScenarioModel(_HourScores):
     """M2."""
 
     def fit(
-        self, train: pd.DataFrame, decision_hour: int, offset_days: int, cutoff: pd.Timestamp
+        self,
+        train: pd.DataFrame,
+        decision_hour: int,
+        offset_days: int,
+        cutoff: pd.Timestamp,
+        relative_hours: bool | None = None,
     ) -> ScenarioModel:
         self.decision_hour, self.offset_days = decision_hour, offset_days
+        if relative_hours is None:
+            relative_hours = offset_days == 0
         h = train.set_index("day").sort_index()
         calendar = pd.date_range(h.index.min(), cutoff - pd.Timedelta(days=1), freq="D")
         h = h[~h.index.duplicated()].reindex(calendar)
@@ -126,7 +136,7 @@ class ScenarioModel(_HourScores):
         self.month = h.index.month.to_numpy()[keep]
         self.today = today[keep]
         self.traj = traj[keep]
-        self.hours = HourDistribution(relative=offset_days == 0).fit(train)
+        self.hours = HourDistribution(relative=relative_hours).fit(train)
         return self
 
     def prob(self, row: pd.Series) -> float:

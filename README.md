@@ -37,7 +37,9 @@ ERCOT's seven-day load forecast archive (DS-13) is served by the ERCOT Public AP
 a registered account. It is downloaded by the manually triggered workflow
 `.github/workflows/ercot-forecast-archive.yml`, which reads the credentials from the repository
 secrets `ERCOT_API_USERNAME`, `ERCOT_API_PASSWORD` and `ERCOT_API_KEY` and publishes the files as a
-workflow artifact.
+workflow artifact. The artifact's contents go in `data/raw/ercot/seven_day_load_forecast_np3_565/`
+after their digests are checked against the artifact's `manifest.jsonl`; the `seven_day_forecast`
+build target reads them.
 
 Harmonized tables (UTC interval starts, average MW) are then built under `data/interim/`:
 

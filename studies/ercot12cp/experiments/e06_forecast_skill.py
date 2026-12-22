@@ -1,12 +1,22 @@
 """E06: forecast skill, calibration and alert trade-offs from public information.
 
 Rolling origin by calendar year: models are fitted on days before 1 January of the test year
-and evaluated on that year, for test years 2018-2026, both rules (4CP, 12CP) and both decision
-times (09:00 on the operating day; 15:00 on the previous day). The truth is the 15-minute
-system demand series of Component B and the rule's month-peak windows selected from it.
+and evaluated on that year, for both rules (4CP, 12CP) and both decision times (09:00 on the
+operating day; 15:00 on the previous day). The truth is the 15-minute system demand series of
+Component B and the rule's month-peak windows selected from it.
 
-Outputs: results/e06/table_s6.csv (probability scores), table_s7.csv (alert trade-offs) and
-summary.json.
+Three configurations:
+  eia930_full     EIA-930 forecast, scenario model trained from 2015, test years 2018-2026.
+  eia930_matched  EIA-930 forecast, scenario model trained from 12 December 2023, test years
+                  2025-2026.
+  ercot_matched   ERCOT seven-day load forecast (in-use model, posting at or before 08:45 for
+                  the day-of decision and 14:45 on the previous day for the day-ahead
+                  decision), same training window and test years.
+Climatology (M0) is always trained on the full history, since it uses no forecast. The two
+matched configurations differ only in the forecast and are compared on common test days.
+
+Outputs: results/e06/table_s6.csv (probability scores), table_s7.csv and table_s7_by_class.csv
+(alert trade-offs), table_s6_paired.csv (ERCOT against EIA-930 forecasts) and summary.json.
 """
 
 from __future__ import annotations
@@ -37,6 +47,13 @@ from cpflex.provenance import write_sidecar
 TZ = "America/Chicago"
 YEARS = range(2015, 2027)
 TEST_YEARS = range(2018, 2027)
+ARCHIVE_START = pd.Timestamp("2023-12-12")
+CONFIGS = {
+    "eia930_full": ("eia930", pd.Timestamp("2015-01-01"), TEST_YEARS),
+    "eia930_matched": ("eia930", ARCHIVE_START, range(2025, 2027)),
+    "ercot_matched": ("ercot", ARCHIVE_START, range(2025, 2027)),
+}
+ERCOT_CUT = {"day_of_0900": "08:45", "day_ahead_1500": "14:45"}
 BUDGETS = (5, 10, 20, 40)
 QS = np.round(np.arange(0.05, 0.96, 0.05), 2)
 QS_DENSE = np.round(np.arange(0.01, 1.0, 0.01), 2)
@@ -106,20 +123,36 @@ def block_bootstrap_bss(test: pd.DataFrame, p_model: str, p_ref: str, rng) -> tu
     return float(point), float(lo), float(hi)
 
 
-def run(rule_name, rule, k, decision, demand, eia):
+def ercot_issued(forecast: pd.DataFrame, decision) -> pd.DataFrame:
+    f = forecast[forecast["cut_local"].str[11:] == ERCOT_CUT[decision.name]]
+    return pd.DataFrame(
+        {
+            "issue_day": pd.to_datetime(f["cut_local"].str[:10]),
+            "target_utc_start": f["target_utc_start"],
+            "forecast_mw": f["forecast_mw"],
+            "available_at": f["post_utc"],
+        }
+    )
+
+
+def run(rule_name, rule, k, decision, demand, eia, issued, train_start, test_years):
     w = windows_table(demand, rule, YEARS)
-    table = daily_table(w, eia, k, decision)
+    table = daily_table(w, eia, k, decision, issued=issued)
     assert_no_leakage(table)
     table["y"] = table["outcome"].astype(float)
+    targets_day = issued is not None or decision.offset_days == 0
     records, alerts = [], []
-    for ty in TEST_YEARS:
+    for ty in test_years:
         cutoff = pd.Timestamp(f"{ty}-01-01")
         train = table[table["day"] < cutoff].copy()
+        train_f = train[train["day"] >= train_start]
         test = table[table["year"] == ty].copy()
         if test.empty or train["outcome"].sum() == 0:
             continue
         m0 = Climatology().fit(train, decision.hour, decision.offset_days)
-        m2 = ScenarioModel().fit(train, decision.hour, decision.offset_days, cutoff)
+        m2 = ScenarioModel().fit(
+            train_f, decision.hour, decision.offset_days, cutoff, relative_hours=targets_day
+        )
         test["p_m0"] = [m0.prob(r) for _, r in test.iterrows()]
         test["p_m2"] = [m2.prob(r) for _, r in test.iterrows()]
         if records:  # recalibrate with out-of-sample predictions of earlier test years only
@@ -140,11 +173,14 @@ def run(rule_name, rule, k, decision, demand, eia):
         test["f_for_mape"] = test["f_day_max"] if decision.offset_days == 0 else test["f_ref"]
         records.append(test)
         models = {"M0": m0, "M2": m2}
-        if decision.offset_days == 0:
+        if decision.offset_days == 0:  # the overview's alert rule is a day-of rule
             models["M1"] = ThresholdRule()
-        n_months_train = train.groupby(["year", "month"]).ngroups
         for name, model in models.items():
-            tr = {"scores": scores_matrix(model, train), "n_months": n_months_train}
+            tr_rows = train if name == "M0" else train_f[train_f["f_ref"].notna()]
+            tr = {
+                "scores": scores_matrix(model, tr_rows),
+                "n_months": tr_rows.groupby(["year", "month"]).ngroups,
+            }
             te = scores_matrix(model, test.reset_index(drop=True))
             for b in BUDGETS:
                 for rec in alert_eval(tr, te, test.reset_index(drop=True), k, b):
@@ -152,6 +188,33 @@ def run(rule_name, rule, k, decision, demand, eia):
                         {"rule": rule_name, "decision": decision.name, "model": name, **rec}
                     )
     return pd.concat(records), pd.DataFrame(alerts)
+
+
+def paired(res_a: pd.DataFrame, res_b: pd.DataFrame, rng) -> list[dict]:
+    """Brier skill of forecast source A against B for the scenario model on common days."""
+    cols = ["day", "year", "month", "month_class", "y"]
+    m = res_a[[*cols, "p_m2"]].merge(
+        res_b[["day", "p_m2"]], on="day", suffixes=("_a", "_b"), validate="one_to_one"
+    )
+    m = m.dropna(subset=["p_m2_a", "p_m2_b"])
+    rows = []
+    for label, g in [("all", m), *m.groupby("month_class")]:
+        if g.empty:
+            continue
+        point, lo, hi = block_bootstrap_bss(g, "p_m2_a", "p_m2_b", rng)
+        rows.append(
+            {
+                "class": label,
+                "n_days": int(len(g)),
+                "n_months": int(g.groupby(["year", "month"]).ngroups),
+                "brier_a": brier(g["p_m2_a"].to_numpy(), g["y"].to_numpy()),
+                "brier_b": brier(g["p_m2_b"].to_numpy(), g["y"].to_numpy()),
+                "bss_a_vs_b": point,
+                "bss_lo90": lo,
+                "bss_hi90": hi,
+            }
+        )
+    return rows
 
 
 def summarize_probs(res: pd.DataFrame, rng) -> list[dict]:
@@ -214,22 +277,35 @@ def main(argv: list[str] | None = None) -> int:
     root = ap.parse_args(argv).root.resolve()
     fm_path = root / "data/interim/ercot/fuel_mix_15min.parquet"
     eia_path = root / "data/interim/eia/eia930_ercot_hourly.parquet"
+    fc_path = root / "data/interim/ercot/seven_day_forecast_in_use.parquet"
     eia = pd.read_parquet(eia_path)
+    ercot_fc = pd.read_parquet(fc_path)
     demand, _ = composite_demand(system_demand(pd.read_parquet(fm_path), eia))
     rules = {
         "4CP": (cpalloc.load_cp(root / "specs/rules/ercot_4cp.yaml"), 1),
         "12CP": (cpalloc.load_cp(root / "specs/rules/ercot_12cp_2026.yaml"), 2),
     }
     rng = np.random.default_rng(SEED)
-    prob_rows, alert_tables, calib = [], [], {}
+    prob_rows, alert_tables, paired_rows = [], [], []
     for rname, (rule, k) in rules.items():
         for decision in (DAY_OF, DAY_AHEAD):
-            res, al = run(rname, rule, k, decision, demand, eia)
-            alert_tables.append(al)
-            for rec in summarize_probs(res, rng):
-                prob_rows.append({"rule": rname, "decision": decision.name, **rec})
+            results = {}
+            for cname, (source, train_start, test_years) in CONFIGS.items():
+                issued = ercot_issued(ercot_fc, decision) if source == "ercot" else None
+                res, al = run(
+                    rname, rule, k, decision, demand, eia, issued, train_start, test_years
+                )
+                results[cname] = res
+                alert_tables.append(al.assign(config=cname))
+                for rec in summarize_probs(res, rng):
+                    prob_rows.append(
+                        {"config": cname, "rule": rname, "decision": decision.name, **rec}
+                    )
+            for rec in paired(results["ercot_matched"], results["eia930_matched"], rng):
+                paired_rows.append({"rule": rname, "decision": decision.name, **rec})
     probs = pd.DataFrame(prob_rows)
     alerts = pd.concat(alert_tables)
+    pairs = pd.DataFrame(paired_rows)
 
     def agg(g: pd.DataFrame) -> pd.Series:
         caps = int(g["captured"].sum())
@@ -242,7 +318,7 @@ def main(argv: list[str] | None = None) -> int:
             }
         )
 
-    keys = ["rule", "decision", "model", "budget"]
+    keys = ["config", "rule", "decision", "model", "budget"]
     alert_summary = alerts.groupby(keys).apply(agg, include_groups=False).reset_index()
     alert_by_class = (
         alerts.groupby([*keys, "month_class"]).apply(agg, include_groups=False).reset_index()
@@ -254,9 +330,11 @@ def main(argv: list[str] | None = None) -> int:
     alert_summary.to_csv(p7, index=False, float_format="%.6f")
     p7c = out / "table_s7_by_class.csv"
     alert_by_class.to_csv(p7c, index=False, float_format="%.6f")
+    p6p = out / "table_s6_paired.csv"
+    pairs.to_csv(p6p, index=False, float_format="%.6f")
     allrows = probs[probs["class"] == "all"]
     calib = {
-        f"{r.rule}/{r.decision}": {
+        f"{r.config}/{r.rule}/{r.decision}": {
             "cal_slope_m2": r.cal_slope_m2,
             "cal_slope_m2_iso": r.cal_slope_m2_iso,
             "bss": r.bss_m2_vs_m0,
@@ -278,16 +356,24 @@ def main(argv: list[str] | None = None) -> int:
         },
         "recall_by_class": alert_by_class.to_dict(orient="records"),
         "share_months_actionable": {
-            f"{r.rule}/{r.decision}/{r._3}": r.share_months_actionable for r in probs.itertuples()
+            f"{r.rule}/{r.decision}/{r._4}": r.share_months_actionable
+            for r in probs[probs["config"] == "eia930_full"].itertuples()
+        },
+        "ercot_vs_eia930_matched": pairs.to_dict(orient="records"),
+        "daily_peak_mape": {
+            f"{r.config}/{r.rule}/{r.decision}": r.daily_peak_mape for r in allrows.itertuples()
         },
         "notes": [
             "M3 (gradient-boosted quantiles) is not yet fitted; model choice in E07 is among "
             "M0-M2.",
-            "The day-ahead variant uses the EIA-930 forecast for the previous operating day, "
-            "since the ERCOT seven-day forecast archive (DS-13) requires registered API access; "
-            "it is pseudo-real-time in the sense of Component C.",
+            "With the EIA-930 source the day-ahead decision sees only the forecast for the "
+            "previous operating day; with the ERCOT source it sees ERCOT's forecast of the "
+            "operating day as posted at or before 14:45 on the previous day.",
             "EIA-930 forecast values are taken from the current six-month files; possible "
-            "revisions after first publication are not reconstructed.",
+            "revisions after first publication are not reconstructed. ERCOT forecasts are "
+            "archived postings and are real-time as posted.",
+            "The ERCOT archive starts on 11 December 2023, so the matched configurations train "
+            "the scenario model on at most two years and are tested on 2025-2026 only.",
         ],
     }
     write_sidecar(
@@ -300,12 +386,18 @@ def main(argv: list[str] | None = None) -> int:
             "n_boot": N_BOOT,
             "seed": SEED,
             "decision_times": ["09:00 D", "15:00 D-1"],
+            "configs": {
+                c: {"source": src, "train_start": str(ts.date()), "test_years": list(ty)}
+                for c, (src, ts, ty) in CONFIGS.items()
+            },
+            "ercot_cuts": ERCOT_CUT,
         },
-        inputs=[fm_path, eia_path],
-        outputs=[p6, p7, p7c],
+        inputs=[fm_path, eia_path, fc_path],
+        outputs=[p6, p6p, p7, p7c],
         results=summary,
     )
     cols = [
+        "config",
         "rule",
         "decision",
         "class",
@@ -322,6 +414,7 @@ def main(argv: list[str] | None = None) -> int:
         "daily_peak_mape",
     ]
     print(probs[cols].round(3).to_string(index=False))
+    print(pairs.round(3).to_string(index=False))
     print(alert_summary.round(3).to_string(index=False))
     return 0
 

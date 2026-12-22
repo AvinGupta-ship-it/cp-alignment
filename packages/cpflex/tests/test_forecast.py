@@ -63,3 +63,61 @@ def test_crps_of_point_mass_equals_absolute_error():
     qs = np.round(np.arange(0.01, 1.0, 0.01), 2)
     q = np.full((1, len(qs)), 100.0)
     assert crps_from_quantiles(q, np.array([103.0]), qs) == pytest.approx(3.0, rel=0.01)
+
+
+def _toy_windows() -> pd.DataFrame:
+    starts = pd.date_range("2024-07-01 05:00", "2024-07-04 04:45", freq="15min", tz="UTC")
+    local = starts.tz_convert("America/Chicago")
+    value = 60_000 + 10_000 * np.sin(np.pi * (local.hour.to_numpy() - 4) / 24) ** 2
+    value = value + np.where(local.day == 2, 3_000.0, 0.0)
+    w = pd.DataFrame(
+        {
+            "start_utc": starts,
+            "value": value,
+            "year": local.year,
+            "month": local.month,
+            "day": local.tz_localize(None).normalize(),
+            "hour": local.hour,
+        }
+    )
+    w["is_month_peak"] = False
+    w.loc[w["value"].idxmax(), "is_month_peak"] = True
+    return w
+
+
+def _toy_issued(post_hour_local: int) -> pd.DataFrame:
+    rows = []
+    for issue in pd.date_range("2024-06-30", "2024-07-03", freq="D"):
+        post = (issue + pd.Timedelta(hours=post_hour_local)).tz_localize("America/Chicago")
+        for target in pd.date_range(issue, periods=3, freq="D"):
+            hrs = pd.date_range(target, periods=24, freq="h").tz_localize("America/Chicago")
+            rows.append(
+                pd.DataFrame(
+                    {
+                        "issue_day": issue,
+                        "target_utc_start": hrs.tz_convert("UTC"),
+                        "forecast_mw": 50_000.0 + target.day * 1_000 + hrs.hour,
+                        "available_at": post.tz_convert("UTC"),
+                    }
+                )
+            )
+    return pd.concat(rows, ignore_index=True)
+
+
+def test_issued_forecast_day_ahead_sees_forecast_of_operating_day():
+    from cpflex.forecast.daily import DAY_AHEAD, daily_table
+
+    t = daily_table(_toy_windows(), pd.DataFrame(), 2, DAY_AHEAD, issued=_toy_issued(14))
+    assert_no_leakage(t)
+    r = t.set_index("day").loc[pd.Timestamp("2024-07-02")]
+    assert r["f_ref"] == 50_000.0 + 2 * 1_000 + 23  # forecast of 2 July issued on 1 July
+    assert r["f_peak_hour"] == 23
+    assert r["f_available_at"] == pd.Timestamp("2024-07-01 14:00", tz="America/Chicago")
+
+
+def test_issued_forecast_posted_after_decision_is_rejected():
+    from cpflex.forecast.daily import DAY_AHEAD, daily_table
+
+    t = daily_table(_toy_windows(), pd.DataFrame(), 2, DAY_AHEAD, issued=_toy_issued(16))
+    with pytest.raises(AssertionError):
+        assert_no_leakage(t)

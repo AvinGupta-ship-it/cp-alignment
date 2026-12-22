@@ -4,9 +4,13 @@ For each operating day D, a decision is taken at time s (09:00 Central on D for 
 variant, 15:00 Central on D-1 for the day-ahead variant). Every feature records when it
 became available; :func:`assert_no_leakage` checks that none is later than s.
 
-Information at s: the running monthly maximum of completed windows; the EIA-930 day-ahead
-demand forecast, treated as available at 08:30 Eastern on its operating day (so the day-of
-decision sees the forecast for D and the day-ahead decision the forecast for D-1); calendar.
+Information at s: the running monthly maximum of completed windows; a demand forecast;
+calendar. Two forecast sources are supported. The EIA-930 day-ahead forecast is treated as
+available at 08:30 Eastern on its operating day, so the day-of decision sees the forecast for
+D and the day-ahead decision only the forecast for D-1. Issued forecasts (ERCOT's seven-day
+load forecast, archived by posting time) are passed with their issue day and posting time;
+the forecast for D from the issuance selected for the decision is used, so the day-ahead
+decision sees a genuine forecast of D.
 
 Outcome: whether the month's peak window lies in the set of windows still actionable at s
 (windows of D starting at or after s for the day-of variant, all windows of D for the
@@ -86,16 +90,46 @@ def windows_table(
     return w
 
 
-def daily_table(
-    windows: pd.DataFrame, eia: pd.DataFrame, k: int, decision: Decision
-) -> pd.DataFrame:
-    """One row per operating day with features available at the decision time and outcomes."""
-    df = eia["demand_forecast_mw"]
-    f_local = df.index.tz_convert(TZ)
-    f_day = f_local.tz_localize(None).normalize()
-    fc = pd.DataFrame(
-        {"f": df.to_numpy(), "day": f_day, "hour": f_local.hour, "start_utc": df.index}
+def issued_frame(issued: pd.DataFrame) -> pd.DataFrame:
+    """Normalize issued forecasts with columns ``issue_day`` (local date of issuance),
+    ``target_utc_start``, ``forecast_mw`` and ``available_at`` (UTC)."""
+    local = pd.DatetimeIndex(issued["target_utc_start"]).tz_convert(TZ)
+    return pd.DataFrame(
+        {
+            "issue_day": pd.to_datetime(issued["issue_day"]).dt.normalize().to_numpy(),
+            "day": local.tz_localize(None).normalize(),
+            "hour": local.hour,
+            "start_utc": issued["target_utc_start"].to_numpy(),
+            "f": issued["forecast_mw"].to_numpy(dtype=float),
+            "available_at": issued["available_at"].to_numpy(),
+        }
     )
+
+
+def daily_table(
+    windows: pd.DataFrame,
+    eia: pd.DataFrame,
+    k: int,
+    decision: Decision,
+    issued: pd.DataFrame | None = None,
+) -> pd.DataFrame:
+    """One row per operating day with features available at the decision time and outcomes.
+
+    Without ``issued`` the EIA-930 forecast in ``eia`` is the forecast source; with it, the
+    issued forecasts (see :func:`issued_frame`) for the decision's issuance are used.
+    """
+    if issued is None:
+        df = eia["demand_forecast_mw"]
+        f_local = df.index.tz_convert(TZ)
+        f_day = f_local.tz_localize(None).normalize()
+        fc = pd.DataFrame(
+            {"f": df.to_numpy(), "day": f_day, "hour": f_local.hour, "start_utc": df.index}
+        )
+        by_day = {d: g for d, g in fc.groupby("day")}
+    else:
+        fi = issued_frame(issued)
+        by_issue = {key: g for key, g in fi.groupby(["issue_day", "day"])}
+    empty = pd.DataFrame(columns=["f", "day", "hour", "start_utc", "available_at"])
     w_end = windows["start_utc"] + k * STEP
     rows = []
     for (year, month), mw in windows.groupby(["year", "month"]):
@@ -113,10 +147,16 @@ def daily_table(
             if act.empty:
                 continue
             f_issue_day = pd.Timestamp(day) + pd.Timedelta(days=decision.offset_days)
-            f_rows = fc[fc["day"] == f_issue_day]
-            if decision.offset_days == 0:
-                f_rows = f_rows[f_rows["start_utc"] >= s]
-            f_day_full = fc[fc["day"] == pd.Timestamp(day)]["f"]
+            if issued is None:
+                f_all = by_day.get(f_issue_day, empty)
+                f_day_full = by_day.get(pd.Timestamp(day), empty)["f"]
+                f_avail = forecast_available_at(f_issue_day)
+            else:
+                f_all = by_issue.get((f_issue_day, pd.Timestamp(day)), empty)
+                f_day_full = f_all["f"]
+                f_avail = pd.Timestamp(f_all["available_at"].max()) if len(f_all) else pd.NaT
+            f_rows = f_all[f_all["start_utc"] >= s] if decision.offset_days == 0 else f_all
+            f_rows = f_rows.astype({"f": float})
             j = act["value"].to_numpy().argmax()
             rows.append(
                 {
@@ -124,7 +164,7 @@ def daily_table(
                     "year": int(year),
                     "month": int(month),
                     "month_class": MONTH_CLASS[int(month)],
-                    "weekend": pd.Timestamp(day).dayofweek >= 5,
+                    "weekend": pd.Timestamp(day).day_of_week >= 5,
                     "decision_utc": s,
                     "days_remaining": len(days) - i - 1,
                     "running_max": float(done["value"].max()) if not done.empty else float("-inf"),
@@ -138,7 +178,7 @@ def daily_table(
                     "f_hourly": {
                         int(h): float(v) for h, v in zip(f_rows["hour"], f_rows["f"], strict=True)
                     },
-                    "f_available_at": forecast_available_at(f_issue_day),
+                    "f_available_at": f_avail,
                     "f_day_max": float(f_day_full.max()) if f_day_full.notna().any() else np.nan,
                     "t_act": float(act["value"].iloc[j]),
                     "t_act_start": act["start_utc"].iloc[j],
@@ -159,5 +199,6 @@ def assert_no_leakage(table: pd.DataFrame) -> None:
     rm = table["running_max_available_at"]
     if ((rm.notna()) & (rm > s)).any():
         raise AssertionError("running maximum uses windows completed after the decision")
-    if (table["f_available_at"] > s).any():
+    fa = table["f_available_at"]
+    if ((fa.notna()) & (fa > s)).any():
         raise AssertionError("forecast used before its release time")
