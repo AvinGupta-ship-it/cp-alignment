@@ -1,0 +1,397 @@
+{
+  "experiment": "E18",
+  "created_utc": "2026-12-22T22:33:51+00:00",
+  "code": {
+    "commit": "4507b8f0d7672f721a841e95894f2a3fb7785b09",
+    "dirty": false
+  },
+  "config": {
+    "v": 100.0,
+    "constant_price": 40.0,
+    "covered_profiles": [
+      "A1",
+      "A2",
+      "A3-24h",
+      "A4",
+      "A5"
+    ],
+    "d_mw": [
+      1000.0,
+      5000.0
+    ],
+    "energy_hours": 8.0,
+    "segment": 16,
+    "segment_max_intervals": 5,
+    "segment_min_run": 3,
+    "model": "M2iso",
+    "rate_2026": 75527.27,
+    "tcos_2026": 6055595814.67,
+    "facility_seed": 58008
+  },
+  "inputs": {
+    "data/interim/ercot/fuel_mix_15min.parquet": "1f2318da9a0cb231fa87616ce008fceaf932fa0dce2f874ca72eb77c75cbd913",
+    "data/interim/eia/eia930_ercot_hourly.parquet": "9af56836ed9568df0ede6f4ddad243b2b79f69663d5397d1b5e281070b89dc57",
+    "data/interim/ercot/rt_hub_prices_15min.parquet": "763c6a45cae572c1e30f1940fd3c30b3a2dd12015a87652d529458a8b4306a8e",
+    "data/interim/ercot/dam_hub_prices_hourly.parquet": "bd088a255a24d2ab79849d561f158f5484737a1e81f57f7afecf5a733c99a9cc",
+    "data/interim/noaa/zone_temperature_hourly.parquet": "5eaad43235f18e6de8cbb6591ddf26eb400b52e6a53d27239bd90d044b2174e2"
+  },
+  "outputs": {
+    "results/validation/e18_tests.csv": "9a97709e065a3da53e7202812cf87634e3f9d683a17d1e98c912c600f2987eb1",
+    "results/validation/e18_flat_load_p4.csv": "1cf1c05de193024bed71a971f120596af728cb7e4e45a0c47bc12077b5a1f760"
+  },
+  "results": {
+    "verdict": "all pass",
+    "checks": [
+      {
+        "check": "full test suite",
+        "passed": true,
+        "tests": 153,
+        "failed": 0
+      },
+      {
+        "check": "P1 dilution invariance",
+        "passed": true,
+        "tests": 2,
+        "missing": []
+      },
+      {
+        "check": "P2 non-binding 12CP term",
+        "passed": true,
+        "tests": 3,
+        "missing": []
+      },
+      {
+        "check": "P2' expanded interconnections",
+        "passed": true,
+        "tests": 2,
+        "missing": []
+      },
+      {
+        "check": "P3 incentive mass",
+        "passed": true,
+        "tests": 3,
+        "missing": []
+      },
+      {
+        "check": "P4 revenue-neutral rate ratio",
+        "passed": true,
+        "tests": 1,
+        "missing": []
+      },
+      {
+        "check": "P5 floors in the denominator",
+        "passed": true,
+        "tests": 2,
+        "missing": []
+      },
+      {
+        "check": "P6 myopic optimality",
+        "passed": true,
+        "tests": 2,
+        "missing": []
+      },
+      {
+        "check": "P7 load-duration bound",
+        "passed": true,
+        "tests": 22,
+        "missing": []
+      },
+      {
+        "check": "P8 piecewise-linear regimes",
+        "passed": true,
+        "tests": 2,
+        "missing": []
+      },
+      {
+        "check": "P9 transfer neutrality",
+        "passed": true,
+        "tests": 2,
+        "missing": []
+      },
+      {
+        "check": "zero flexibility, v to infinity, known peaks",
+        "passed": true,
+        "tests": 1,
+        "missing": []
+      },
+      {
+        "check": "deferral versus loss",
+        "passed": true,
+        "tests": 2,
+        "missing": []
+      },
+      {
+        "check": "single customer pays TCOS",
+        "passed": true,
+        "tests": 1,
+        "missing": []
+      },
+      {
+        "check": "myopic closed form equals LP",
+        "passed": true,
+        "tests": 1,
+        "missing": []
+      },
+      {
+        "check": "enumeration equals MILP",
+        "passed": true,
+        "tests": 12,
+        "missing": []
+      },
+      {
+        "check": "gamma <= gamma*",
+        "passed": true,
+        "tests": 16,
+        "missing": []
+      },
+      {
+        "check": "4CP: no response equals baseline",
+        "passed": true,
+        "max_abs_net": 0.0,
+        "max_rel_charge_gap": 2.1240120420464982e-16,
+        "periods": 9
+      },
+      {
+        "check": "4CP: zero flexibility",
+        "passed": true
+      },
+      {
+        "check": "4CP: v to infinity",
+        "passed": true
+      },
+      {
+        "check": "4CP: constant price shifts v",
+        "passed": true,
+        "net_exposed": 380851.63389066246,
+        "net_hedged_shifted": 380851.63389066246
+      },
+      {
+        "check": "4CP: known peaks equal perfect foresight",
+        "passed": true,
+        "net_pf": 588958.3342055546,
+        "closed_form": 588958.3342055546
+      },
+      {
+        "check": "4CP: deferral without rebound equals loss",
+        "passed": true,
+        "max_gap_mw_per_mw": 0.0,
+        "energy_deferral": 829.8264807770591,
+        "energy_loss": 829.8264807770591
+      },
+      {
+        "check": "4CP: myopic rule equals LP",
+        "passed": true,
+        "months": 107,
+        "max_rel_objective_gap": 0.0,
+        "max_decisive_gap": 0.0
+      },
+      {
+        "check": "4CP: enumeration equals MILP",
+        "passed": true,
+        "segments": 6,
+        "max_gap": 1.1368683772161603e-13
+      },
+      {
+        "check": "4CP: gamma <= gamma*",
+        "passed": true,
+        "month_capacity_pairs": 72,
+        "centralized_violations": 0,
+        "open_loop_violations": 0
+      },
+      {
+        "check": "4CP: single customer pays TCOS",
+        "passed": true,
+        "max_rel_gap": 1.5748645477558521e-16
+      },
+      {
+        "check": "12CP: no response equals baseline",
+        "passed": true,
+        "max_abs_net": 0.0,
+        "max_rel_charge_gap": 2.1739963136235715e-16,
+        "periods": 8
+      },
+      {
+        "check": "12CP: zero flexibility",
+        "passed": true
+      },
+      {
+        "check": "12CP: v to infinity",
+        "passed": true
+      },
+      {
+        "check": "12CP: constant price shifts v",
+        "passed": true,
+        "net_exposed": 314059.74935438833,
+        "net_hedged_shifted": 314059.74935438833
+      },
+      {
+        "check": "12CP: known peaks equal perfect foresight",
+        "passed": true,
+        "net_pf": 562640.5729288643,
+        "closed_form": 562640.5729288643
+      },
+      {
+        "check": "12CP: deferral without rebound equals loss",
+        "passed": true,
+        "max_gap_mw_per_mw": 0.0,
+        "energy_deferral": 552.1975201545301,
+        "energy_loss": 552.1975201545301
+      },
+      {
+        "check": "12CP: myopic rule equals LP",
+        "passed": true,
+        "months": 107,
+        "max_rel_objective_gap": 0.0,
+        "max_decisive_gap": 0.0
+      },
+      {
+        "check": "12CP: enumeration equals MILP",
+        "passed": true,
+        "segments": 6,
+        "max_gap": 0.0
+      },
+      {
+        "check": "12CP: gamma <= gamma*",
+        "passed": true,
+        "month_capacity_pairs": 214,
+        "centralized_violations": 0,
+        "open_loop_violations": 0
+      },
+      {
+        "check": "12CP: single customer pays TCOS",
+        "passed": true,
+        "max_rel_gap": 1.5748645477558521e-16
+      },
+      {
+        "check": "flat load: P4 with ERCOT demand",
+        "passed": true,
+        "years": 8,
+        "condition_years": 8,
+        "ratio_range": [
+          1.0993445364372165,
+          1.1933125134763507
+        ]
+      },
+      {
+        "check": "floors: P2, LLMBD terms and P8 on facility profiles",
+        "passed": true,
+        "profile_periods": 80,
+        "p2_violations": 0,
+        "cp12_only_binding": 0,
+        "max_p8_gap": 4.163336342344337e-17,
+        "binding": 40,
+        "nonbinding": 40
+      }
+    ],
+    "incentive_mass_ratio_diagnostic": {
+      "4CP/M0/day_ahead": {
+        "mean": 1.1655855902643113,
+        "median": 1.1538300843340792,
+        "min": 1.0911409168062896,
+        "max": 1.2959348590766424
+      },
+      "4CP/M0/day_of": {
+        "mean": 1.1655855902643113,
+        "median": 1.1538300843340794,
+        "min": 1.091140916806289,
+        "max": 1.2959348590766424
+      },
+      "4CP/M0/decision": {
+        "mean": 1.4664933546905128,
+        "median": 1.4445094549955004,
+        "min": 1.3327038410552172,
+        "max": 1.697383346566803
+      },
+      "4CP/M2/day_ahead": {
+        "mean": 1.2580404113359172,
+        "median": 1.3779409124037256,
+        "min": 0.6360800552535674,
+        "max": 1.7998782322068612
+      },
+      "4CP/M2/day_of": {
+        "mean": 0.9346326986581097,
+        "median": 0.9783274694953706,
+        "min": 0.373649049478637,
+        "max": 1.548823661299689
+      },
+      "4CP/M2/decision": {
+        "mean": 1.2786549935616498,
+        "median": 1.36495571433698,
+        "min": 0.5703542259491808,
+        "max": 2.012569725047769
+      },
+      "4CP/M2iso/day_ahead": {
+        "mean": 1.2397888248021298,
+        "median": 1.3106076980890344,
+        "min": 0.6859203296703297,
+        "max": 1.5540121063147379
+      },
+      "4CP/M2iso/day_of": {
+        "mean": 1.4123003373074199,
+        "median": 1.4601435069603514,
+        "min": 0.5649671052631579,
+        "max": 2.3001028861406794
+      },
+      "4CP/M2iso/decision": {
+        "mean": 1.7554117382740593,
+        "median": 1.792393569103036,
+        "min": 0.7746812192741469,
+        "max": 2.742170399219706
+      },
+      "12CP/M0/day_ahead": {
+        "mean": 1.1688951686910882,
+        "median": 1.1440522004609637,
+        "min": 1.0995070348001632,
+        "max": 1.3083322771459471
+      },
+      "12CP/M0/day_of": {
+        "mean": 0.943914469804014,
+        "median": 0.909161267092099,
+        "min": 0.8796344282347957,
+        "max": 1.1177503677303284
+      },
+      "12CP/M0/decision": {
+        "mean": 1.3262111059277908,
+        "median": 1.2858075508501812,
+        "min": 1.2196170615519228,
+        "max": 1.5616799855305556
+      },
+      "12CP/M2/day_ahead": {
+        "mean": 0.9827106062972604,
+        "median": 1.0187650415872738,
+        "min": 0.6708314940827843,
+        "max": 1.3411755809510628
+      },
+      "12CP/M2/day_of": {
+        "mean": 0.5654910643304127,
+        "median": 0.5538954511269614,
+        "min": 0.30357098493773527,
+        "max": 0.8155118563860988
+      },
+      "12CP/M2/decision": {
+        "mean": 0.8811178590713629,
+        "median": 0.8979594919241444,
+        "min": 0.5316623311533992,
+        "max": 1.1958986893238188
+      },
+      "12CP/M2iso/day_ahead": {
+        "mean": 1.1309810418992599,
+        "median": 1.2022534246653414,
+        "min": 0.8025015130087773,
+        "max": 1.3924536203185465
+      },
+      "12CP/M2iso/day_of": {
+        "mean": 0.8655834236218852,
+        "median": 1.0335412273671694,
+        "min": 0.3603988603988604,
+        "max": 1.1487068730702743
+      },
+      "12CP/M2iso/decision": {
+        "mean": 1.2335148422570519,
+        "median": 1.4380027876225796,
+        "min": 0.6331602436979754,
+        "max": 1.5489996090610527
+      }
+    }
+  }
+}
