@@ -1,0 +1,259 @@
+{
+  "experiment": "E07",
+  "created_utc": "2026-12-22T07:39:54+00:00",
+  "code": {
+    "commit": "28101e4d861f44dabc1414531b365ced1cc1bb86",
+    "dirty": false
+  },
+  "config": {
+    "v_grid": [
+      100.0,
+      1000.0,
+      5000.0
+    ],
+    "budgets": [
+      5,
+      10,
+      20,
+      40
+    ],
+    "rate_2026": 75527.27,
+    "first_year_policy": "MY-M2iso",
+    "n_boot": 2000,
+    "seed": 58007,
+    "configs": {
+      "eia930_full": {
+        "source": "eia930",
+        "train_start": "2015-01-01",
+        "test_years": [
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ]
+      },
+      "eia930_matched": {
+        "source": "eia930",
+        "train_start": "2023-12-12",
+        "test_years": [
+          2025,
+          2026
+        ]
+      },
+      "ercot_matched": {
+        "source": "ercot",
+        "train_start": "2023-12-12",
+        "test_years": [
+          2025,
+          2026
+        ]
+      }
+    },
+    "decision_split_hour": 9,
+    "variants": {
+      "eia930_full": [
+        [
+          "common",
+          "even"
+        ],
+        [
+          "revenue_neutral",
+          "even"
+        ],
+        [
+          "common",
+          "learned"
+        ]
+      ],
+      "eia930_matched": [
+        [
+          "common",
+          "even"
+        ]
+      ],
+      "ercot_matched": [
+        [
+          "common",
+          "even"
+        ]
+      ]
+    }
+  },
+  "inputs": {
+    "data/interim/ercot/fuel_mix_15min.parquet": "1f2318da9a0cb231fa87616ce008fceaf932fa0dce2f874ca72eb77c75cbd913",
+    "data/interim/eia/eia930_ercot_hourly.parquet": "9af56836ed9568df0ede6f4ddad243b2b79f69663d5397d1b5e281070b89dc57",
+    "data/interim/ercot/seven_day_forecast_in_use.parquet": "572784212cd7d1110061cde3770d221e90235a07bed967875a31e72937b06c23",
+    "data/interim/ercot/rt_hub_prices_15min.parquet": "763c6a45cae572c1e30f1940fd3c30b3a2dd12015a87652d529458a8b4306a8e",
+    "data/interim/ercot/dam_hub_prices_hourly.parquet": "bd088a255a24d2ab79849d561f158f5484737a1e81f57f7afecf5a733c99a9cc",
+    "results/e04/summary.json": "5d732f66d778539dcd1952ef0a93194e7865a182bb4284b51873826c6d5b966a"
+  },
+  "outputs": {
+    "results/e07/table_s8.csv": "2084425aedc47844ec03bf572da32768013d475299c75099952393c66bc129ca",
+    "results/e07/month_values.csv": "ddc39182a7c78b96a72fe61fccbd2b5dbc50410a379e695ccaef35625d36a822",
+    "results/e07/candidate_alpha.csv": "d68bd36a4ea8e9cc31da2db712b2fc4de41cd311e50f4346a39972a89aeec5ce",
+    "results/e07/policy_selection.csv": "961d540d35632d6f9da480967c7aa8f98928b5f34e21bea5feae5d1f3458dff4"
+  },
+  "results": {
+    "h3": {
+      "verdict": "supported",
+      "v_with_interval_below_minus_0.05": 2,
+      "v_with_interval_above_0": 0,
+      "intervals": {
+        "100.0": [
+          -0.2991440396608354,
+          -0.12360030933157903
+        ],
+        "1000.0": [
+          -0.31065419572815656,
+          -0.11886957845189472
+        ],
+        "5000.0": [
+          -0.027985447646310745,
+          0.03150869475342264
+        ]
+      }
+    },
+    "h3_exposed_contract_exploratory": {
+      "verdict": "inconclusive",
+      "v_with_interval_below_minus_0.05": 0,
+      "v_with_interval_above_0": 0,
+      "intervals": {
+        "100.0": [
+          -0.0333219604534441,
+          0.03192650774353938
+        ],
+        "1000.0": [
+          -0.16707231710477155,
+          -0.0035921145470541897
+        ],
+        "5000.0": [
+          -0.020234358740378888,
+          0.09969759585146898
+        ]
+      }
+    },
+    "primary": [
+      {
+        "contract": "exposed",
+        "v": 100.0,
+        "alpha_4": 0.8094919901880417,
+        "alpha_4_lo90": 0.630694708309672,
+        "alpha_4_hi90": 0.8901304494958521,
+        "alpha_12": 0.8106713696301774,
+        "alpha_12_lo90": 0.6359909503389451,
+        "alpha_12_hi90": 0.8904068472299198,
+        "delta": 0.0011793794421356418,
+        "delta_lo90": -0.0333219604534441,
+        "delta_hi90": 0.03192650774353938,
+        "alpha_12_summer": 0.7523303370805174,
+        "alpha_12_winter": 0.9123184460026894,
+        "alpha_12_shoulder": 0.607334048363475,
+        "H_best_4": 650.6666666666666,
+        "H_best_12": 631.875
+      },
+      {
+        "contract": "exposed",
+        "v": 1000.0,
+        "alpha_4": 0.593207654750872,
+        "alpha_4_lo90": 0.1867846969040612,
+        "alpha_4_hi90": 0.7758366966447805,
+        "alpha_12": 0.5485460438778531,
+        "alpha_12_lo90": 0.0843769620768015,
+        "alpha_12_hi90": 0.7616745424582558,
+        "delta": -0.0446616108730189,
+        "delta_lo90": -0.16707231710477155,
+        "delta_hi90": -0.0035921145470541897,
+        "alpha_12_summer": 0.2021790726549775,
+        "alpha_12_winter": 0.8233417703190171,
+        "alpha_12_shoulder": 0.0624767069772441,
+        "H_best_4": 99.6,
+        "H_best_12": 227.84210526315792
+      },
+      {
+        "contract": "exposed",
+        "v": 5000.0,
+        "alpha_4": 0.29084533800258333,
+        "alpha_4_lo90": -0.029876693423747873,
+        "alpha_4_hi90": 0.5025798539039747,
+        "alpha_12": 0.37668700248231374,
+        "alpha_12_lo90": -0.02254777848875113,
+        "alpha_12_hi90": 0.5836559366274793,
+        "delta": 0.0858416644797304,
+        "delta_lo90": -0.020234358740378888,
+        "delta_hi90": 0.09969759585146898,
+        "alpha_12_summer": -0.030278523847456558,
+        "alpha_12_winter": 0.6428501461156934,
+        "alpha_12_shoulder": 0.0,
+        "H_best_4": 464.0,
+        "H_best_12": 1344.0
+      },
+      {
+        "contract": "hedged",
+        "v": 100.0,
+        "alpha_4": 0.6474093668127072,
+        "alpha_4_lo90": 0.5605627152855694,
+        "alpha_4_hi90": 0.7380458746330516,
+        "alpha_12": 0.4373167229710903,
+        "alpha_12_lo90": 0.3783733571447191,
+        "alpha_12_hi90": 0.4977239826520418,
+        "delta": -0.2100926438416169,
+        "delta_lo90": -0.2991440396608354,
+        "delta_hi90": -0.12360030933157903,
+        "alpha_12_summer": 0.5208350081055638,
+        "alpha_12_winter": 0.22515072590752644,
+        "alpha_12_shoulder": 0.49308689316690424,
+        "H_best_4": 127.42857142857143,
+        "H_best_12": 228.04511278195488
+      },
+      {
+        "contract": "hedged",
+        "v": 1000.0,
+        "alpha_4": 0.21133879734372552,
+        "alpha_4_lo90": 0.1134605879834321,
+        "alpha_4_hi90": 0.30927393105756973,
+        "alpha_12": -0.0022777938073324164,
+        "alpha_12_lo90": -0.014118773310367162,
+        "alpha_12_hi90": 0.011010024031597987,
+        "delta": -0.21361659115105794,
+        "delta_lo90": -0.31065419572815656,
+        "delta_hi90": -0.11886957845189472,
+        "alpha_12_summer": -0.01896647091773406,
+        "alpha_12_winter": 0.0,
+        "alpha_12_shoulder": 0.009757089236752396,
+        "H_best_4": 45.68421052631579,
+        "H_best_12": 84.0
+      },
+      {
+        "contract": "hedged",
+        "v": 5000.0,
+        "alpha_4": -0.001761623553555949,
+        "alpha_4_lo90": -0.03150869475342264,
+        "alpha_4_hi90": 0.027985447646310745,
+        "alpha_12": 0.0,
+        "alpha_12_lo90": 0.0,
+        "alpha_12_hi90": 0.0,
+        "delta": 0.001761623553555949,
+        "delta_lo90": -0.027985447646310745,
+        "delta_hi90": 0.03150869475342264,
+        "alpha_12_summer": 0.0,
+        "alpha_12_winter": 0.0,
+        "alpha_12_shoulder": 0.0,
+        "H_best_4": 16.0,
+        "H_best_12": NaN
+      }
+    ],
+    "rho_revenue_neutral": 1.1561107543070355,
+    "notes": [
+      "alpha is a lower bound on attainability for operators with better forecasts than the public-information models.",
+      "Policies decide twice a day (15:00 on the previous day, 09:00 on the day) and do not update within the day on observed demand.",
+      "Real-time and day-ahead prices are hub averages; a load settled at a load zone or node faces different prices.",
+      "The data end on 20 December 2026, so December 2026 is not evaluated.",
+      "The confirmatory analysis uses the fixed-price hedge; under full real-time exposure (EXPERIMENTS.md default contract) energy arbitrage, identical under both rules, enters numerator and denominator of alpha, and that analysis is reported as exploratory."
+    ]
+  }
+}
