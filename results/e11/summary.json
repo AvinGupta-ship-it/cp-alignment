@@ -1,14 +1,14 @@
 {
   "experiment": "E11",
-  "created_utc": "2026-12-22T10:18:45+00:00",
+  "created_utc": "2026-12-22T22:29:38+00:00",
   "code": {
-    "commit": "2ccf69fd9d7905959a53521d97a8a5b9a5b6bbb0",
+    "commit": "614405e0febe22e5aa0407547885c6ff115150e8",
     "dirty": false
   },
   "config": {
     "status": {
       "fig4_curves": "primary",
-      "covered": "primary",
+      "covered": "exploratory",
       "break_even": "exploratory"
     },
     "v_grid": [
@@ -50,14 +50,14 @@
     "data/interim/ercot/rt_hub_prices_15min.parquet": "763c6a45cae572c1e30f1940fd3c30b3a2dd12015a87652d529458a8b4306a8e",
     "data/interim/ercot/dam_hub_prices_hourly.parquet": "bd088a255a24d2ab79849d561f158f5484737a1e81f57f7afecf5a733c99a9cc",
     "data/interim/noaa/zone_temperature_hourly.parquet": "5eaad43235f18e6de8cbb6591ddf26eb400b52e6a53d27239bd90d044b2174e2",
-    "results/e05/summary.json": "458e4cb437c41998013899cf12b1aebb707e9efa3c8b5873ccbd7400c473dda0"
+    "results/e05/summary.json": "c97bd4718533dbc46449610ee6065b81162c2a1542938e36037f4c1d01bb68dd"
   },
   "outputs": {
     "results/e11/table_break_even.csv": "6286808485006526ba18baaa910845be49554e4d481a5a8c044d9289a9aa7e17",
     "results/e11/fig4_curves.csv": "18ffb0252145a310ae0c9bfd01a5c441eaabc457afdc63ef5a96597e3ff3371d",
-    "results/e11/covered_capping.csv": "3c8bbad934b789ba2b5f9c6370712b156cb2bed0de7ee60683ad2881228f90fb",
-    "results/e11/covered_capping_summary.csv": "383078aaeb6d0e5c59c7a99e8c69684601c15093724ed434ae98e47befca5fa0",
-    "results/e11/covered_break_even.csv": "ece91023ab82a16852e78f80bc19409f964580fb18c7a2c06680258efec355a3",
+    "results/e11/covered_capping.csv": "39549edcc05a6ea34e31ad13b1dcbdafad4c638aa20211bbe5a830ecdfa63a92",
+    "results/e11/covered_capping_summary.csv": "89c889c6ab96b07e64a5bf01dff79b3e5d1a4cff74a93f1469bcd8512a119d41",
+    "results/e11/covered_break_even.csv": "9cd72846528bad14cf6c73a0423e2c525ea11937c6e4dc7bcb33922518252367",
     "results/e11/expansions.csv": "f667b30159877daf54a9afc0bdae18f7b43c7e1498fb338478a4a809d51749d1"
   },
   "results": {
@@ -220,15 +220,15 @@
       },
       {
         "profile": "A4",
-        "capturable_depth_median": 0.056024394016946255,
+        "capturable_depth_median": 0.08973514208531275,
         "ncp_median": 0.9397351420853127,
-        "d12_median": 0.8860354047726829,
+        "d12_median": 0.8862526886865524,
         "first_depth": 0.0025,
         "H_first": 1.2250929332986438,
         "v_star_first": 61667.38166865651,
-        "deepest_depth": 0.0625,
-        "H_deepest": 397.8485242417082,
-        "v_star_deepest": 189.83926142230527,
+        "deepest_depth": 0.095,
+        "H_deepest": 1405.1201781276654,
+        "v_star_deepest": 53.75146636968855,
         "depth_with_v_star_ge_250": 0.0475,
         "depth_with_v_star_ge_1000": 0.0275
       },

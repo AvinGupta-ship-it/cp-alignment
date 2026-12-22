@@ -1,8 +1,8 @@
 {
   "experiment": "E05",
-  "created_utc": "2026-12-22T04:51:32+00:00",
+  "created_utc": "2026-12-22T22:28:22+00:00",
   "code": {
-    "commit": "917ae5173318ff6af3e6bb42becb1426fade56a5",
+    "commit": "614405e0febe22e5aa0407547885c6ff115150e8",
     "dirty": false
   },
   "config": {
@@ -15,15 +15,20 @@
     "data/interim/noaa/zone_temperature_hourly.parquet": "5eaad43235f18e6de8cbb6591ddf26eb400b52e6a53d27239bd90d044b2174e2",
     "data/processed/event_catalog_12cp.parquet": "0d8a80e844e729264ae6556b83b6e3915dedc7aade8f2fd1be40a4f1a8c4029d",
     "data/interim/ercot/fuel_mix_15min.parquet": "1f2318da9a0cb231fa87616ce008fceaf932fa0dce2f874ca72eb77c75cbd913",
-    "data/interim/eia/eia930_ercot_hourly.parquet": "54daf2bf9871707a6681478f28edc8a41aac6e61e9c05f46401355047c3e07d8",
+    "data/interim/eia/eia930_ercot_hourly.parquet": "9af56836ed9568df0ede6f4ddad243b2b79f69663d5397d1b5e281070b89dc57",
     "data/interim/ercot/native_load_hourly.parquet": "bc9b8cb210078540813d782155e200d8ce96ade99b22dffa58dad15313cbc08a",
     "data/interim/ercot/rt_hub_prices_15min.parquet": "763c6a45cae572c1e30f1940fd3c30b3a2dd12015a87652d529458a8b4306a8e",
     "data/interim/ercot/rt_price_adders_15min.parquet": "8712ab2e0c6c794f5efe313b55dc942374b6b016227988dfb41cf3256e51bd90"
   },
   "outputs": {
-    "results/e05/table_s5.csv": "fc0b86479a4abe28e348e7055993f0e659ecd3af76dd8bf0a066a989d08a7aa7"
+    "results/e05/table_s5.csv": "251f4ccb9eba54b845f9f55127a379ffdbcf1f14957c50b9b74d6f8788729a22"
   },
   "results": {
+    "status": {
+      "h2a": "primary",
+      "h2b_w250": "exploratory",
+      "h2c": "primary"
+    },
     "n_profile_years": 6336,
     "rate_usd_per_mw_yr": 75527.27,
     "h2a": {
