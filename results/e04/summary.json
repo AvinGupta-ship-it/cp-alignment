@@ -1,0 +1,88 @@
+{
+  "experiment": "E04",
+  "created_utc": "2026-12-22T04:18:43+00:00",
+  "code": {
+    "commit": "b67f343e409970ef787563c8f2984348b7078149",
+    "dirty": false
+  },
+  "config": {
+    "rate_2024": 66.756998,
+    "rate_2026": 75.52727,
+    "n_draws": 2000,
+    "base_seed": 58004
+  },
+  "inputs": {
+    "data/interim/ercot/fuel_mix_15min.parquet": "1f2318da9a0cb231fa87616ce008fceaf932fa0dce2f874ca72eb77c75cbd913",
+    "data/interim/eia/eia930_ercot_hourly.parquet": "54daf2bf9871707a6681478f28edc8a41aac6e61e9c05f46401355047c3e07d8",
+    "results/e02/summary.json": "c877dc6c6869422a7c17552b9fd3fe7985c283cc68675a3248b7f09235510ab5"
+  },
+  "outputs": {
+    "results/e04/table1.csv": "35995216cec5fff6b8d875384bcc523ac75506f56e703787617d070a58f58cec"
+  },
+  "results": {
+    "overview_arithmetic": {
+      "constant_load_mw": 100.0,
+      "d4_mw": 100.0,
+      "d12_mw": 100.0,
+      "h1a_relative_difference": 0.0,
+      "rate_2024": {
+        "usd_per_kw_yr": 66.756998,
+        "annual_charge_usd_4cp": 6675699.8,
+        "annual_charge_usd_12cp": 6675699.8,
+        "per_peak_usd_per_kw_4cp": 16.6892495,
+        "per_peak_usd_per_kw_12cp": 5.563083166666666,
+        "interval_value_usd_per_mwh_4cp": 66756.99799999999,
+        "interval_value_usd_per_mwh_12cp": 11126.166333333333
+      },
+      "rate_2026": {
+        "usd_per_kw_yr": 75.52727,
+        "annual_charge_usd_4cp": 7552727.0,
+        "annual_charge_usd_12cp": 7552727.0,
+        "per_peak_usd_per_kw_4cp": 18.8818175,
+        "per_peak_usd_per_kw_12cp": 6.293939166666667,
+        "interval_value_usd_per_mwh_4cp": 75527.27,
+        "interval_value_usd_per_mwh_12cp": 12587.878333333334
+      }
+    },
+    "h1a_holds": true,
+    "h1b": {
+      "replay_years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "years_lo95_above_1.05": 8,
+      "years_hi95_below_1.00": 0,
+      "verdict": "supported",
+      "median_rho_R": 1.1561107543070355,
+      "range_rho_R": [
+        1.0993445364372163,
+        1.1933125134763507
+      ]
+    },
+    "proxy_vs_official_4cp_pct": 0.4177198927668767,
+    "add_back_mw": [
+      0.0,
+      1501.0,
+      4652.0
+    ],
+    "llmbd_gw": [
+      0.0,
+      1.0,
+      5.0,
+      10.0
+    ],
+    "error_scale": {
+      "interchange_months_rel_sd": 0.00130704058330202,
+      "other_months_rel_sd": 0.004950709544343106
+    },
+    "notes": [
+      "Add-back values are the published 2025 peak-day estimates (4CP reduction; 4CP plus crypto-mining reduction) applied to every year as a sensitivity, not year-specific estimates."
+    ]
+  }
+}
