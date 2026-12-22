@@ -2,6 +2,10 @@
 
 ## Methods
 
+### EXPERIMENTS.md 1.5.0
+
+**E05, E11, E14.** The E18 check of P8 found that the capturable depth of a covered load's NCP cap stopped at the larger of 0.85 CPD and the load's 12CP demand. A cap applies to every interval, so it lowers the 12CP demand with the NCP and the LLMBD keeps falling until 0.85 CPD (framework §10). The depth is now NCP − 0.85 CPD. Rerun: E05 (W250 metrics of H2b; the H2b verdict cannot change because its worst case already sat at the 0.15 CPD maximum), E11 (covered-load results) and E14 (H6c). Those analyses are exploratory; all other results are unchanged.
+
 ### EXPERIMENTS.md 1.4.0
 
 **E12.** After the first full-configuration run: the non-participating alternatives of existing loads now include no response, which the first run listed only for covered loads (it changes only the mixed site, A5, whose alert rule loses money); break-even payments are also reported by billing year, because February 2021 dominates the averages; and the price relation uses the mean price per net-load bin with finer bins in the top percentile, because the median relation missed scarcity pricing. Where coincident-peak response is allowed, the participant now keeps the better of responding or only following deployments (this too changes only A5). A break-even against the best alternative available under a fixed-price contract (coincident-peak response or none) was added for loads that cannot respond to prices. A5 rows, the by-year values, the fixed-price comparison and the price sensitivity are exploratory.

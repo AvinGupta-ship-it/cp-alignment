@@ -8,7 +8,8 @@ share, utilization pattern) over the 12CP periods ending 2016-2026, computes:
 - the binding LLMBD term for kappa = NCP / CPD between 0.6 and 1.0;
 - the curtailed energy needed to cap the facility's own NCP by x and the break-even value of
   compute R x / E(x); W250 is the NCP reduction (share of CPD) with break-even >= USD 250/MWh
-  inside the slice where the NCP term still sets the LLMBD;
+  inside the slice where capping still lowers the LLMBD (NCP down to 0.85 CPD; a cap also
+  lowers the 12CP demand);
 - d(billing demand)/d(12CP demand) for expansions;
 - when NCP-capping curtailment would occur and how it overlaps the E03 stress indicators.
 
@@ -177,7 +178,7 @@ def main(argv: list[str] | None = None) -> int:
         for kappa, res in itertools.product(KAPPAS, RESOLUTIONS):
             ncp_cpd = kappa * pr[f"ncp_{res}"]
             d12_cpd = kappa * pr["d12"]
-            slice_cpd = capturable_depth(ncp_cpd, d12_cpd)
+            slice_cpd = capturable_depth(ncp_cpd)
             energy = curves[(key, res)]
             # depths are reductions of NCP_rho in NCP15 units; slice in the same units:
             w_avg, w_marg = break_even_depth(DEPTHS, energy, slice_cpd / kappa)
@@ -253,6 +254,7 @@ def main(argv: list[str] | None = None) -> int:
     timing = pd.DataFrame(timing_rows)
     timing_hi = timing[timing["load_factor"] >= 0.80]
     summary = {
+        "status": {"h2a": "primary", "h2b_w250": "exploratory", "h2c": "primary"},
         "n_profile_years": int(len(prof)),
         "rate_usd_per_mw_yr": RATE_MW,
         "h2a": {

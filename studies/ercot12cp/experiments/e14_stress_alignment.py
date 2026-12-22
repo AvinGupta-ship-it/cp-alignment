@@ -14,9 +14,9 @@ EIA-930), test years 2018-2026:
   deferrable     A3 with a 24-hour deadline (deferred MWh; rebound reported separately);
   perfect        A4 under perfect foresight (reference);
   covered        E-NCP: each covered profile (A1, A2, A3, A4, A5) caps its own billing-year
-                 peak down to where 0.85 CPD or 12CP demand takes over, curtailing the energy
-                 above the cap (billing years October-September 2019-2026; the load is assumed
-                 to know its own profile).
+                 peak down to 0.85 CPD (a cap also lowers its 12CP demand), curtailing the
+                 energy above the cap (billing years October-September 2019-2026; the load is
+                 assumed to know its own profile).
 Uncertainty: E07's year-stratified month bootstrap (2,000 replicates, paired across rules,
 indicators and schedules).
 H6a: supported if, for both rules, A(gross) - A(s) is positive with a 90 % interval excluding
@@ -56,7 +56,7 @@ N_BOOT = 2000
 SEED = 58014
 
 
-def covered_capping(l0: np.ndarray, ax: pd.DatetimeIndex, mask12: np.ndarray) -> np.ndarray:
+def covered_capping(l0: np.ndarray, ax: pd.DatetimeIndex) -> np.ndarray:
     """E-NCP curtailment: energy above the billing-year cap at the capturable depth."""
     x = np.zeros(len(l0))
     for p in PERIODS:
@@ -66,11 +66,8 @@ def covered_capping(l0: np.ndarray, ax: pd.DatetimeIndex, mask12: np.ndarray) ->
             continue
         i0, i1 = ax.searchsorted(lo), ax.searchsorted(hi)
         seg = l0[i0:i1]
-        m = mask12[i0:i1]
-        n_win = m.sum() / 2
-        d12 = seg[m].sum() / 2 / n_win if n_win else 0.0
         ncp = float(seg.max())
-        cap = ncp - capturable_depth(ncp, d12, FLOOR)
+        cap = ncp - capturable_depth(ncp, FLOOR)
         x[i0:i1] = np.maximum(seg - cap, 0.0)
     return x
 
@@ -143,12 +140,10 @@ def main(argv: list[str] | None = None) -> int:
     base = {a.name: a for a in E08_ARCHETYPES}
     l0 = {n: facility_demand(base[n], ax, weather, E08_SEED) for n in COVERED_PROFILES}
     schedules: dict[str, np.ndarray] = {}
-    infos = {}
     for rname, (_, k, n) in RULES.items():
         info = RuleInfo(
             rname, k, n, ax, windows[rname], staged, dam, rt, RATE_2026, MODEL, BUDGETS, TEST_YEARS
         )
-        infos[rname] = info
         a4, a3 = base["A4"], base["A3-24h"]
         schedules[f"{rname}/interruptible"] = run_lost(a4, info, l0["A4"], False, False, a4.v)[0]
         schedules[f"{rname}/perfect"] = run_lost(a4, info, l0["A4"], False, True, a4.v)[0]
@@ -156,9 +151,7 @@ def main(argv: list[str] | None = None) -> int:
         schedules[f"{rname}/deferrable"] = xd
         schedules[f"{rname}/deferrable_rebound"] = yd
     for name in COVERED_PROFILES:
-        schedules[f"covered/{name.split('-')[0]}"] = covered_capping(
-            l0[name], ax, infos["12CP"].peak
-        )
+        schedules[f"covered/{name.split('-')[0]}"] = covered_capping(l0[name], ax)
     local = ax.tz_convert(TZ)
     ym = local.year.to_numpy() * 12 + local.month.to_numpy() - 1
     month_keys, month_id = np.unique(ym, return_inverse=True)
@@ -244,6 +237,7 @@ def main(argv: list[str] | None = None) -> int:
     files = {"s14": out / "table_s14.csv"}
     table.to_csv(files["s14"], index=False, float_format="%.4f")
     results = {
+        "status": {"h6a": "primary", "h6b": "primary", "h6c": "exploratory"},
         "h6a": {"verdict": h6a_verdict, **h6a},
         "h6b": {"direction": h6b_direction, **h6b},
         "h6c": h6c,

@@ -59,8 +59,8 @@ def test_rolling_greedy_is_optimal(seed):
 
 
 def test_regime_helpers():
-    assert capturable_depth(0.80, 0.70) == 0.0
-    assert capturable_depth(0.95, 0.70) == pytest.approx(0.10)
+    assert capturable_depth(0.80) == 0.0
+    assert capturable_depth(0.95) == pytest.approx(0.10)
     assert capturable_depth(0.95, 0.90) == pytest.approx(0.05)
     assert binding_term(0.80, 0.70) == "contracted_peak_demand"
     assert binding_term(0.95, 0.70) == "ncp"

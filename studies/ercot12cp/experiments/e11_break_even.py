@@ -139,7 +139,7 @@ def covered_curves(
         n_win = m.sum() / 2
         d12 = seg[m].sum() / 2 / n_win if n_win else 0.0
         ncp0 = float(seg.max())
-        depth_max = capturable_depth(ncp0, d12)
+        depth_max = capturable_depth(ncp0)
         depths = np.arange(DEPTH_STEP, depth_max + 1e-12, DEPTH_STEP)
         if not len(depths):
             rows.append(
@@ -337,7 +337,11 @@ def main(argv: list[str] | None = None) -> int:
         out,
         experiment="E11",
         config={
-            "status": {"fig4_curves": "primary", "covered": "primary", "break_even": "exploratory"},
+            "status": {
+                "fig4_curves": "primary",
+                "covered": "exploratory",
+                "break_even": "exploratory",
+            },
             "v_grid": [float(V_GRID[0]), float(V_GRID[-1]), len(V_GRID)],
             "models": MODELS,
             "periods": list(PERIODS),

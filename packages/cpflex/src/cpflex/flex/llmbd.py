@@ -66,10 +66,14 @@ def capping_curve(p: np.ndarray, resolution: str, depths: np.ndarray) -> np.ndar
     return capping_energy_block(p, caps, RESOLUTION_BLOCK[resolution])
 
 
-def capturable_depth(ncp_cpd: float, cp12_cpd: float, floor_share: float = 0.85) -> float:
-    """Largest NCP reduction (fraction of CPD) that still lowers the new-interconnection LLMBD:
-    the NCP term must stay above both 0.85 CPD and the 12CP demand."""
-    return max(0.0, ncp_cpd - max(floor_share, cp12_cpd))
+def capturable_depth(ncp_cpd: float, floor_share: float = 0.85) -> float:
+    """Largest NCP reduction (fraction of CPD) that still lowers the new-interconnection LLMBD.
+
+    A cap at level c applies to every interval, so it lowers the 12CP demand with the NCP (by P2
+    the 12CP demand stays at or below the capped NCP) and the LLMBD falls to max(0.85 CPD, c).
+    The capturable depth is therefore NCP - 0.85 CPD, whatever the 12CP demand.
+    """
+    return max(0.0, ncp_cpd - floor_share)
 
 
 def binding_term(ncp_cpd: float, cp12_cpd: float, floor_share: float = 0.85) -> str:
