@@ -320,6 +320,9 @@ def main(argv: list[str] | None = None) -> int:
         arch = base[p["archetype"]]
         q = arch.flex_share * float(l0[p["archetype"]].max())  # committed MW per MW CPD
         a_star = (v_alt - p["net"]) / (q * obligation_months)
+        fixed = [t for t in alternatives if t[1] in ("hedged response", "no response")]
+        v_fixed, fixed_label, _ = max(fixed, key=lambda t: t[0])
+        a_fixed = (v_fixed - p["net"]) / (q * obligation_months)
         a_year = [
             (alt_per[yr] - p["per_period_net"][yr]) / (q * len(OBLIGATION_MONTHS))
             for yr in p["per_period_net"]
@@ -338,6 +341,8 @@ def main(argv: list[str] | None = None) -> int:
             / n_years,
             "break_even_availability_usd_per_mw_month": a_star,
             "break_even_median_year": float(np.median(a_year)),
+            "fixed_price_alternative": fixed_label,
+            "break_even_vs_fixed_price_alternative": a_fixed,
             "break_even_min_year": float(np.min(a_year)),
             "break_even_max_year": float(np.max(a_year)),
             "windows_covered_share": p["windows_covered_by_deployments"]
@@ -395,6 +400,7 @@ def main(argv: list[str] | None = None) -> int:
                 "table_s12": "primary except A5 rows (exploratory)",
                 "break_even_by_year": "exploratory",
                 "price_sensitivity": "exploratory",
+                "break_even_vs_fixed_price_alternative": "exploratory",
             },
             "obligation_months": list(OBLIGATION_MONTHS),
             "events": list(EVENTS),
@@ -422,6 +428,7 @@ def main(argv: list[str] | None = None) -> int:
         "break_even_availability_usd_per_mw_month",
         "windows_covered_share",
         "break_even_median_year",
+        "break_even_vs_fixed_price_alternative",
     ]
     print(s12[cols].round(2).to_string(index=False))
     print(sens.round(2).to_string(index=False))
