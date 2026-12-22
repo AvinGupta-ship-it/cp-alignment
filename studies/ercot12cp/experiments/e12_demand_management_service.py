@@ -294,7 +294,22 @@ def main(argv: list[str] | None = None) -> int:
     obligation_months = n_years * len(OBLIGATION_MONTHS)
     alt = rows[rows["role"] == "alternative"]
     table = []
-    for _, p in rows[rows["role"] == "participant"].iterrows():
+    part = rows[rows["role"] == "participant"].copy()
+    # where coincident-peak response is allowed it is optional: keep the better of responding
+    # or only following deployments (the excluded run with the same deployments)
+    for i, p in part[part["reading"] == "allowed"].iterrows():
+        ex = part[
+            (part["archetype"] == p["archetype"])
+            & (part["status"] == p["status"])
+            & (part["events"] == p["events"])
+            & (part["reading"] == "excluded")
+        ].iloc[0]
+        if ex["net"] > p["net"]:
+            part.loc[i, ["net", "transmission", "lost_value", "deferral_cost"]] = ex[
+                ["net", "transmission", "lost_value", "deferral_cost"]
+            ].to_numpy()
+            part.at[i, "per_period_net"] = ex["per_period_net"]  # noqa: PD008 (dict cell)
+    for _, p in part.iterrows():
         a_rows = alt[(alt["archetype"] == p["archetype"]) & (alt["status"] == p["status"])]
         alternatives = [
             (r["net"], f"{r['contract']} response", r["per_period_net"])

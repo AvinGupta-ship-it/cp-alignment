@@ -4,7 +4,7 @@
 
 ### EXPERIMENTS.md 1.4.0
 
-**E12.** After the first full-configuration run: the non-participating alternatives of existing loads now include no response, which the first run listed only for covered loads (it changes only the mixed site, A5, whose alert rule loses money); break-even payments are also reported by billing year, because February 2021 dominates the averages; and the price relation uses the mean price per net-load bin with finer bins in the top percentile, because the median relation missed scarcity pricing. A5 rows, the by-year values and the price sensitivity are exploratory.
+**E12.** After the first full-configuration run: the non-participating alternatives of existing loads now include no response, which the first run listed only for covered loads (it changes only the mixed site, A5, whose alert rule loses money); break-even payments are also reported by billing year, because February 2021 dominates the averages; and the price relation uses the mean price per net-load bin with finer bins in the top percentile, because the median relation missed scarcity pricing. Where coincident-peak response is allowed, the participant now keeps the better of responding or only following deployments (this too changes only A5). A5 rows, the by-year values and the price sensitivity are exploratory.
 
 ### EXPERIMENTS.md 1.3.0
 
