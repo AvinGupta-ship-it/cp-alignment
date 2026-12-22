@@ -8,7 +8,7 @@ determinant removed. This experiment traces v* against H:
 * 4CP and 12CP under perfect foresight and under public information (two decisions a day as in
   E07, hour probabilities of M0, M2 and recalibrated M2 spread evenly over the hour; EIA-930,
   test years 2018-2026). Sweeping the P6 threshold v traces each information set's curve; the
-  break-even value of computing is the largest v at which the P6 policy still earns a
+  break-even value of computing is the v at which the P6 policy first stops earning a
   non-negative realized net value (90 % interval from the year-stratified month bootstrap of
   E07). p-bar, the average real-time hub price over the curtailed intervals, is reported so
   the curves can be read for an exposed load.
@@ -94,11 +94,18 @@ def curve(red, energy, price, n_peaks: int, rate: float) -> pd.DataFrame:
 
 
 def break_even(red, energy, n_peaks: int, rate: float) -> float:
-    """Largest v on the grid at which the P6 policy curtails and earns non-negative net value."""
+    """Value of computing at which the P6 policy first stops paying: the largest grid v such
+    that the policy earns non-negative realized net value at every lower v where it curtails.
+    If it never loses, the largest v at which it still curtails. Isolated profitable pockets
+    above the first loss (a few lucky intervals) do not count."""
     db = red.sum(axis=0) / n_peaks
     e = energy.sum(axis=0)
-    ok = (e > 0) & (rate * db - V_GRID * e >= 0)
-    return float(V_GRID[ok].max()) if ok.any() else float("nan")
+    net = rate * db - V_GRID * e
+    loss = np.flatnonzero((e > 0) & (net < 0))
+    if len(loss):
+        return float(V_GRID[loss[0] - 1]) if loss[0] > 0 else float("nan")
+    act = np.flatnonzero(e > 0)
+    return float(V_GRID[act[-1]]) if len(act) else float("nan")
 
 
 def bootstrap(red, energy, months, n_peaks, rate, rng) -> list[float]:
@@ -234,6 +241,10 @@ def main(argv: list[str] | None = None) -> int:
                             float(at["delta_b"] / pf_db) if at is not None else np.nan
                         ),
                         "p_bar_at_break_even": float(at["p_bar"]) if at is not None else np.nan,
+                        "net_per_year_v100": float(c.loc[np.searchsorted(V_GRID, 100.0), "net"])
+                        / len(TEST_YEARS),
+                        "net_per_year_v1000": float(c.loc[np.searchsorted(V_GRID, 1000.0), "net"])
+                        / len(TEST_YEARS),
                         "pf_v_star": RATE_2026 / (n * k * DELTA_H),
                         "pf_H": n * k * DELTA_H,
                     }
@@ -272,6 +283,20 @@ def main(argv: list[str] | None = None) -> int:
         columns={"depth": "first_depth", "H_median": "H_first", "v_star_median": "v_star_first"}
     )
     covered_table = depth_sum.merge(first, on="profile", how="left")
+    deep = cov_sum.sort_values("depth").groupby("profile").last().reset_index()
+    deep = deep[["profile", "depth", "H_median", "v_star_median"]].rename(
+        columns={
+            "depth": "deepest_depth",
+            "H_median": "H_deepest",
+            "v_star_median": "v_star_deepest",
+        }
+    )
+    covered_table = covered_table.merge(deep, on="profile", how="left")
+    for thr in (250.0, 1000.0):
+        ok = cov_sum[cov_sum["v_star_median"] >= thr].groupby("profile")["depth"].max()
+        covered_table[f"depth_with_v_star_ge_{int(thr)}"] = (
+            covered_table["profile"].map(ok).fillna(0.0)
+        )
     e05 = json.loads(paths["e05"].read_text())["results"]["expansion_share_derivative_one"]
     expansions = [
         {"scenario": key.replace("dB_dcp12_", ""), "share_retaining_12cp_incentive": val}
