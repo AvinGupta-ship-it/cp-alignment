@@ -47,9 +47,10 @@ HYPOTHESIS_PROFILE=full pytest packages/cpalloc/tests   # 10,000 examples per pr
 pytest packages/cpflex/tests
 python studies/ercot12cp/checks/component_a_reproduction.py --root .
 python studies/ercot12cp/experiments/e01_official_4cp_reproduction.py --root .
+python studies/ercot12cp/experiments/e02_event_catalog.py --root .
 ```
 
-Outputs are written to `results/validation/`.
+Validation outputs are written to `results/validation/`; each experiment writes its tables and a `summary.json` run record (configuration, code version, input and output digests) to `results/<experiment>/`.
 
 ## License
 

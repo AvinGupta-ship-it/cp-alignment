@@ -27,6 +27,7 @@ Companion to `RESEARCH_MANUAL.md` §4 and §10.
 - **Controls.** Identical demand series; eligibility rule.
 - **Outputs.** Event catalog; Fig. 2; Table S2.
 - **Interpretation.** Descriptive; feeds H1b, H3, H5.
+- **Deviation recorded at execution.** The count of 12CP windows outside June–September is eight per period by construction; the reported variable is the number of non-summer windows above the lowest summer 12CP window of the same period. The degrees of freedom of the proxy-error innovations are chosen on a grid with lower bound 3; the fit sits at that bound, so identification probabilities use the heaviest tails on the grid.
 
 ### E03 — Stress coincidence of billing peaks
 - **Question.** How often do 4CP intervals and 12CP windows coincide with each stress indicator?

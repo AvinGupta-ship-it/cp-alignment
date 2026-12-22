@@ -505,7 +505,7 @@ flowchart LR
 
 The complete registry and schemas are in `DATA_CONTRACTS.md` and `specs/schemas/records.yaml`. The governing rules:
 
-- **Layers.** `data/raw/` (immutable downloads, never edited, each with SHA-256, retrieval timestamp, source URL and HTTP metadata in `data/raw/MANIFEST.parquet`); `data/interim/` (parsed and typed, native timestamps preserved alongside UTC); `data/processed/` (harmonized series, event catalog, stress series); `data/model/` (scenario panels, forecast issues); `results/` (experiment outputs with JSON sidecars recording configuration hash, code version, input hashes, seeds and solver settings).
+- **Layers.** `data/raw/` (immutable downloads, never edited, each with SHA-256, retrieval timestamp, source URL and HTTP metadata in `data/raw/MANIFEST.jsonl`); `data/interim/` (parsed and typed, native timestamps preserved alongside UTC); `data/processed/` (harmonized series, event catalog, stress series); `data/model/` (scenario panels, forecast issues); `results/` (experiment outputs with JSON sidecars recording configuration hash, code version, input hashes, seeds and solver settings).
 - **Provenance classes.** Every record carries `provenance_class` ∈ {`official_observation`, `official_revised`, `official_publication`, `published_estimate`, `literature_bound`, `scenario_input`, `simulated_outcome`, `derived_estimate`}. Figures and tables display the class in captions or legends; a test fails if a `simulated_outcome` series is plotted without a "modeled" label.
 - **Time.** UTC storage; local labels computed with `zoneinfo`; interval-ending source conventions (ERCOT "hour ending", "interval ending") converted to interval-start with the conversion recorded; the repeated autumn hour and the missing spring hour handled by explicit flags and tested (92, 100 and 96 intervals on transition days in local time).
 - **Money.** Nominal USD with `usd_year`. Real comparisons use the BLS CPI-U (series CUUR0000SA0) with the base year stated in each table. Rates are never inflation-adjusted silently.
@@ -652,7 +652,7 @@ cp-alignment/
 │   ├── figures/ fig*.py
 │   └── tables/ tab*.py
 ├── data/ {raw,interim,processed,model}/   # git-ignored; manifests tracked
-├── results/                               # git-ignored except manifests
+├── results/                               # git-ignored except validation/ and run summaries
 ├── docs/
 │   ├── specs/ (linked specifications)
 │   └── site/  (Sphinx sources: theory, user guide, API, data, validation, reproduction)
