@@ -62,6 +62,7 @@ python studies/ercot12cp/experiments/e05_llmbd_regimes.py --root .
 python studies/ercot12cp/experiments/e06_forecast_skill.py --root .
 python studies/ercot12cp/experiments/e07_attainability.py --root .
 python studies/ercot12cp/experiments/e08_archetypes.py --root .
+python studies/ercot12cp/experiments/e09_interactions.py --root .
 python studies/ercot12cp/experiments/e10_deferral_rebound.py --root .
 python studies/ercot12cp/experiments/e11_break_even.py --root .
 python studies/ercot12cp/experiments/e12_demand_management_service.py --root .
