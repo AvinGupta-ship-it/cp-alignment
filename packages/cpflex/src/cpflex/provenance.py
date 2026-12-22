@@ -27,7 +27,10 @@ def code_version(root: Path) -> dict[str, Any]:
 
     return {
         "commit": git("rev-parse", "HEAD"),
-        "dirty": bool(git("status", "--porcelain", "--untracked-files=no")),
+        # outputs under results/ do not count: they are written by the runs themselves
+        "dirty": bool(
+            git("status", "--porcelain", "--untracked-files=no", "--", ".", ":(exclude)results")
+        ),
     }
 
 
