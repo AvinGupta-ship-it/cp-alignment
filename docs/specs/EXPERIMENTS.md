@@ -4,7 +4,7 @@ Companion to `RESEARCH_MANUAL.md` §4 and §10.
 
 ## 1. Rules for all experiments
 
-- **Versioning.** This file is version 1.2.0 (changes in `CHANGELOG.md`). Any change after an experiment's first full-configuration run increments the version, records the change and its reason in `CHANGELOG.md` under "Methods", and marks affected analyses `exploratory` in result metadata. Decision criteria are never changed after results are seen.
+- **Versioning.** This file is version 1.3.0 (changes in `CHANGELOG.md`). Any change after an experiment's first full-configuration run increments the version, records the change and its reason in `CHANGELOG.md` under "Methods", and marks affected analyses `exploratory` in result metadata. Decision criteria are never changed after results are seen.
 - **Common design.** Replay years 2019–2026 for 12CP (billing years ending 30 September) and summers 2018–2026 for 4CP, extended back to 2011 where data pass the eligibility rules (`DATA_CONTRACTS.md` §5). Forecast evaluation uses rolling origins with test years 2018–2026. Paired comparisons share system paths, prices, weather, forecasts and random streams (common random numbers seeded by (year, month, replicate)).
 - **Default scenario values.** R = $66.76/kW-yr as a labeled scenario until the authoritative series (DS-03) is reproduced, then R(y) by year. CPD 100 MW. Contract: full real-time exposure, with hedge and partial exposure in E09. Information: M2 at 09:00 CPT. NCP resolution 15 minutes. Expansion basis incremental. Baseline B0 with B1 and B2 in E13–E17.
 - **Uncertainty.** Block bootstrap over billing months resampled by year (2,000 replicates); proxy-error Monte Carlo (2,000 draws); scenario envelopes over archetype parameters (Sobol sequence of 1,024 points per archetype). Intervals are 90 % unless stated.
@@ -94,6 +94,7 @@ Companion to `RESEARCH_MANUAL.md` §4 and §10.
 - **Question.** Which compute values make curtailment worthwhile under each rule?
 - **Dependent variables.** v* as a function of H for 4CP, 12CP, covered (NCP), expansions; under perfect foresight and each information set.
 - **Outputs.** Fig. 4.
+- **Deviation recorded at execution.** Flat interruptible load at full depth; v* is the transmission part R·ΔB/E, with the average real-time hub price over the curtailed intervals reported for reading the curves as an exposed load. Information sets: perfect foresight and public information as in E07's confirmatory analysis (two decisions a day, M0, M2 and recalibrated M2, even spread within the hour, EIA-930, test years 2018–2026); each curve is traced by sweeping the P6 threshold over 400 values from $1 to $300,000/MWh. The break-even value of computing is where the P6 policy first stops earning non-negative realized net value, with a 90 % interval from E07's year-stratified month bootstrap (2,000 replicates). Covered loads: capping curves on E08's facility profiles by billing year October–September 2019–2026, NCP at 15 minutes, down to the depth where 0.85·CPD or 12CP demand binds; the load is assumed to know its own uncurtailed profile. Expansions take the share of facility-years keeping the 12CP incentive from E05.
 
 ### E12 — Demand-management-service scenario
 - **Question.** How would a 24-hour-notice availability product interact with 12CP incentives?

@@ -337,6 +337,7 @@ def main(argv: list[str] | None = None) -> int:
         out,
         experiment="E11",
         config={
+            "status": {"fig4_curves": "primary", "covered": "primary", "break_even": "exploratory"},
             "v_grid": [float(V_GRID[0]), float(V_GRID[-1]), len(V_GRID)],
             "models": MODELS,
             "periods": list(PERIODS),

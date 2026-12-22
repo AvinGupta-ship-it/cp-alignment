@@ -2,6 +2,10 @@
 
 ## Methods
 
+### EXPERIMENTS.md 1.3.0
+
+**E11.** The first full-configuration run defined the break-even value of computing as the largest v at which the P6 policy earned non-negative net value. That picked isolated profitable pockets at high v where the policy curtailed about one MWh a year and caught a peak by chance. The break-even is now where the policy first stops paying. The break-even table is exploratory; the curves and the covered-load results are unchanged.
+
 ### EXPERIMENTS.md 1.2.0
 
 **E08.** After the first full-configuration run, the mixed site (A5) was added with alert budgets of 20 and 40 hours per month, because at the prespecified 10 hours the overview's alert rule caught few peaks. The variants are exploratory; all other E08 results are unchanged.
