@@ -1,0 +1,613 @@
+{
+  "experiment": "E17",
+  "created_utc": "2026-12-22T23:06:54+00:00",
+  "code": {
+    "commit": "8c6b5ec01b6d195b990f3140978ff6b792ae8d8b",
+    "dirty": false
+  },
+  "config": {
+    "periods": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "tcos_2026": 6055595814.67,
+    "flat_mw": 100.0,
+    "h_gw": [
+      5.0,
+      10.0,
+      20.0
+    ],
+    "c_gw": [
+      5.0,
+      10.0,
+      20.0
+    ],
+    "f_gw": [
+      1.0,
+      5.0
+    ],
+    "v_flex": 100.0,
+    "v_cover": 250.0,
+    "depth_step": 0.0025,
+    "covered_profiles": [
+      "A1",
+      "A2",
+      "A3-24h",
+      "A4",
+      "A5"
+    ],
+    "zones": [
+      "COAST",
+      "EAST",
+      "FWEST",
+      "NORTH",
+      "NCENT",
+      "SOUTH",
+      "SCENT",
+      "WEST"
+    ],
+    "model": "M2iso",
+    "facility_seed": 58008
+  },
+  "inputs": {
+    "data/interim/ercot/fuel_mix_15min.parquet": "1f2318da9a0cb231fa87616ce008fceaf932fa0dce2f874ca72eb77c75cbd913",
+    "data/interim/eia/eia930_ercot_hourly.parquet": "9af56836ed9568df0ede6f4ddad243b2b79f69663d5397d1b5e281070b89dc57",
+    "data/interim/ercot/rt_hub_prices_15min.parquet": "763c6a45cae572c1e30f1940fd3c30b3a2dd12015a87652d529458a8b4306a8e",
+    "data/interim/ercot/dam_hub_prices_hourly.parquet": "bd088a255a24d2ab79849d561f158f5484737a1e81f57f7afecf5a733c99a9cc",
+    "data/interim/noaa/zone_temperature_hourly.parquet": "5eaad43235f18e6de8cbb6591ddf26eb400b52e6a53d27239bd90d044b2174e2",
+    "data/interim/ercot/native_load_hourly.parquet": "bc9b8cb210078540813d782155e200d8ce96ade99b22dffa58dad15313cbc08a",
+    "results/e08/month_values.csv": "14a4829a9865117a182b8916cd7b67aa368a11c13ebb691033797e54939c2edd"
+  },
+  "outputs": {
+    "results/e17/table_s17.csv": "50d2f36869d5a126e504d75fadf8ab58e28f4d15cb6f8a6963689d8f4cc5c67e",
+    "results/e17/residual_shares.csv": "1858c43af0edc140e5379a898617ce699f094a9628ea3aafa5fdf636d8e2e49a",
+    "results/e17/dsp_shares.csv": "3df1560cd6952602b0ed671b9b19534ca111f75a27568bf6f0fa45adef43e6fd",
+    "results/e17/dsp_summary.csv": "b046acf062225f7e54fa52a6ca8da3d68e17fc07f35bbaf1ae66129f1bd86c82",
+    "results/e17/archetype_charges.csv": "8876561e0faec8d14533d83de5b0d15a065735c49ec6abec831b7c0277a27c5c"
+  },
+  "results": {
+    "status": {
+      "covered_archetype_charges_10gw": "exploratory",
+      "other": "primary"
+    },
+    "h7a": {
+      "allocations": 182,
+      "max_residual_usd": 9.5367431640625e-07,
+      "verdict": "holds"
+    },
+    "denominators_mw": {
+      "2019/4CP": 70888.467292,
+      "2019/12CP": 61352.349980000006,
+      "2020/4CP": 70518.713767,
+      "2020/12CP": 61701.56170216668,
+      "2021/4CP": 72506.848577,
+      "2021/12CP": 62350.531409333336,
+      "2022/4CP": 76707.852778,
+      "2022/12CP": 65610.41554683332,
+      "2023/4CP": 83559.952229,
+      "2023/12CP": 70023.52802416666,
+      "2024/4CP": 81040.256219,
+      "2024/12CP": 70056.18075050002,
+      "2025/4CP": 80846.758346,
+      "2025/12CP": 73540.87428133334,
+      "2026/4CP": 88008.777466,
+      "2026/12CP": 76695.05578966666
+    },
+    "rate_ratio_12cp_over_4cp": {
+      "median": 0.15611075430703536,
+      "min": 0.0993445364372163,
+      "max": 0.1933125134763507,
+      "direction": "positive"
+    },
+    "h7b": {
+      "flat_share_ratio_12cp_over_4cp_base": {
+        "median": 0.15611075430703525,
+        "min": 0.09934453643721652,
+        "max": 0.1933125134763507,
+        "direction": "positive"
+      },
+      "flat_share_ratio_12cp_llmbd_over_4cp_covered_5gw": {
+        "median": 0.1435488203663271,
+        "min": 0.09209339569481068,
+        "max": 0.1794359913243193,
+        "direction": "positive"
+      },
+      "noncovered_rate_change_llmbd_vs_12cp_covered_5gw": {
+        "median": -0.007258868939499008,
+        "min": -0.009573614094903315,
+        "max": -0.005731922427126723,
+        "direction": "negative"
+      },
+      "covered_share_llmbd_covered_5gw": {
+        "median": 0.06288287624180969,
+        "min": 0.05586577392184878,
+        "max": 0.06765864024580528,
+        "direction": "positive"
+      },
+      "covered_share_change_llmbd_vs_4cp_covered_5gw": {
+        "median": 0.009840036522206823,
+        "min": 0.006270718704546395,
+        "max": 0.011765806188934635,
+        "direction": "positive"
+      },
+      "noncovered_rate_change_capping_vs_no_capping_covered_5gw": {
+        "median": 0.0026718130663038187,
+        "min": 0.0019786760908846457,
+        "max": 0.003576424917199228,
+        "direction": "positive"
+      },
+      "flat_share_ratio_12cp_llmbd_over_4cp_covered_10gw": {
+        "median": 0.13371798437891091,
+        "min": 0.08565264552730123,
+        "max": 0.16791376244224154,
+        "direction": "positive"
+      },
+      "noncovered_rate_change_llmbd_vs_12cp_covered_10gw": {
+        "median": -0.01290984191204586,
+        "min": -0.017047593568931152,
+        "max": -0.010789667070971287,
+        "direction": "negative"
+      },
+      "covered_share_llmbd_covered_10gw": {
+        "median": 0.11834031391995664,
+        "min": 0.10601339624034317,
+        "max": 0.12675830247314082,
+        "direction": "positive"
+      },
+      "covered_share_change_llmbd_vs_4cp_covered_10gw": {
+        "median": 0.0172164824156592,
+        "min": 0.011295303216019709,
+        "max": 0.02008852176990908,
+        "direction": "positive"
+      },
+      "noncovered_rate_change_capping_vs_no_capping_covered_10gw": {
+        "median": 0.005008669666992427,
+        "min": 0.003646042584274367,
+        "max": 0.006717987151805049,
+        "direction": "positive"
+      },
+      "flat_share_ratio_12cp_llmbd_over_4cp_covered_20gw": {
+        "median": 0.12023631913530186,
+        "min": 0.07478451098466432,
+        "max": 0.14876999907632782,
+        "direction": "positive"
+      },
+      "noncovered_rate_change_llmbd_vs_12cp_covered_20gw": {
+        "median": -0.021327657980910852,
+        "min": -0.027780934015427694,
+        "max": -0.01715708757502532,
+        "direction": "negative"
+      },
+      "covered_share_llmbd_covered_20gw": {
+        "median": 0.21170879203460644,
+        "min": 0.19219229041392272,
+        "max": 0.2250723316032155,
+        "direction": "positive"
+      },
+      "covered_share_change_llmbd_vs_4cp_covered_20gw": {
+        "median": 0.028183928220380627,
+        "min": 0.01825519540810891,
+        "max": 0.032296161939580875,
+        "direction": "positive"
+      },
+      "noncovered_rate_change_capping_vs_no_capping_covered_20gw": {
+        "median": 0.008738590230803811,
+        "min": 0.00649352653635793,
+        "max": 0.011764646716182936,
+        "direction": "positive"
+      },
+      "rate_change_from_response_4CP_flexible_1gw": {
+        "median": 0.003441444128100324,
+        "min": 0.0009314170460150706,
+        "max": 0.00912462827769156,
+        "direction": "positive"
+      },
+      "flexible_share_change_from_response_4CP_flexible_1gw": {
+        "median": 6.573441971580163e-06,
+        "min": -0.00905123869338256,
+        "max": 9.223281447757678e-05,
+        "direction": "mixed"
+      },
+      "rate_change_from_response_12CP_flexible_1gw": {
+        "median": 0.004091347862641093,
+        "min": 0.0005703181041467609,
+        "max": 0.005009042393299135,
+        "direction": "positive"
+      },
+      "flexible_share_change_from_response_12CP_flexible_1gw": {
+        "median": -0.0014551565492783632,
+        "min": -0.003365334067583419,
+        "max": 3.659533755362432e-06,
+        "direction": "mixed"
+      },
+      "rate_change_from_response_4CP_flexible_5gw": {
+        "median": 0.003441444128100324,
+        "min": 0.0009314170460150706,
+        "max": 0.014219305736015153,
+        "direction": "positive"
+      },
+      "flexible_share_change_from_response_4CP_flexible_5gw": {
+        "median": 0.0001231079190537332,
+        "min": -0.0006236147296859659,
+        "max": 0.00046116407238790125,
+        "direction": "mixed"
+      },
+      "rate_change_from_response_12CP_flexible_5gw": {
+        "median": 0.005074334165194427,
+        "min": 0.0005703181041467609,
+        "max": 0.008966643225720272,
+        "direction": "positive"
+      },
+      "flexible_share_change_from_response_12CP_flexible_5gw": {
+        "median": 0.0002653009089698746,
+        "min": 1.8297668776826037e-05,
+        "max": 0.0004322593194572566,
+        "direction": "positive"
+      },
+      "residual_share_change_12cp_vs_4cp_h5gw": {
+        "median": -0.010758550467563244,
+        "min": -0.011798640286766804,
+        "max": -0.006266882509518346,
+        "direction": "negative"
+      },
+      "residual_share_change_12cp_vs_4cp_h10gw": {
+        "median": -0.0213061489651743,
+        "min": -0.0233659346855577,
+        "max": -0.012410884969830449,
+        "direction": "negative"
+      },
+      "residual_share_change_12cp_vs_4cp_h20gw": {
+        "median": -0.04240134596039641,
+        "min": -0.04650052348313971,
+        "max": -0.024698889890454545,
+        "direction": "negative"
+      }
+    },
+    "residual_direction_all_h": "negative",
+    "dsp": {
+      "years": [
+        2019,
+        2020,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "share_up": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "share_down": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "undetermined": [
+        132,
+        134,
+        142,
+        142,
+        150,
+        154
+      ],
+      "envelope": [
+        {
+          "year": 2019,
+          "envelope_lo": 0.8346268134321511,
+          "envelope_hi": 1.0,
+          "system_ratio_12_over_4": 0.8654771689064834
+        },
+        {
+          "year": 2020,
+          "envelope_lo": 0.8395355103207953,
+          "envelope_hi": 1.0,
+          "system_ratio_12_over_4": 0.8752763718967692
+        },
+        {
+          "year": 2023,
+          "envelope_lo": 0.794321376822968,
+          "envelope_hi": 1.0,
+          "system_ratio_12_over_4": 0.8380034473004948
+        },
+        {
+          "year": 2024,
+          "envelope_lo": 0.8286602771294468,
+          "envelope_hi": 1.0,
+          "system_ratio_12_over_4": 0.8644614913504585
+        },
+        {
+          "year": 2025,
+          "envelope_lo": 0.8739493551740674,
+          "envelope_hi": 1.0141078180580576,
+          "system_ratio_12_over_4": 0.909632937496397
+        },
+        {
+          "year": 2026,
+          "envelope_lo": 0.8277172745303362,
+          "envelope_hi": 1.015102542333856,
+          "system_ratio_12_over_4": 0.8714750696609885
+        }
+      ],
+      "largest_latest_year": [
+        {
+          "name": "ONCOR ELECTRIC DELIVERY COMPANY LLC (TDSP)",
+          "share_4cp": 0.35665213737073237,
+          "change_lo": -0.017907926116634387,
+          "change_hi": 0.03230325794818856
+        },
+        {
+          "name": "CENTERPOINT ENERGY HOUSTON ELECTRIC LLC (TDSP)",
+          "share_4cp": 0.23862552962079805,
+          "change_lo": -0.011981670390355803,
+          "change_hi": 0.03822951367446728
+        },
+        {
+          "name": "AEP TEXAS CENTRAL COMPANY (TDSP)",
+          "share_4cp": 0.06891249740599487,
+          "change_lo": -0.00346017809161904,
+          "change_hi": 0.011357442321154265
+        },
+        {
+          "name": "CPS ENERGY (TDSP)",
+          "share_4cp": 0.06163472265358502,
+          "change_lo": -0.003094752403943475,
+          "change_hi": 0.01015799504978522
+        },
+        {
+          "name": "CITY OF AUSTIN DBA AUSTIN ENERGY (TDSP)",
+          "share_4cp": 0.03285704312952002,
+          "change_lo": -0.001649791040402162,
+          "change_hi": 0.005415156702109861
+        },
+        {
+          "name": "TEXAS-NEW MEXICO POWER CO (TDSP)",
+          "share_4cp": 0.02807487554298283,
+          "change_lo": -0.0014096727434857112,
+          "change_hi": 0.004627009492552132
+        },
+        {
+          "name": "PEDERNALES ELECTRIC CO OP INC (TDSP)",
+          "share_4cp": 0.023271137827946667,
+          "change_lo": -0.0011684713848768985,
+          "change_hi": 0.00383530731837246
+        },
+        {
+          "name": "DENTON COUNTY ELEC CO OP DBA COSERVE ELEC (TDSP)",
+          "share_4cp": 0.021524162803123338,
+          "change_lo": -0.0010807537003488417,
+          "change_hi": 0.0035473890331877804
+        },
+        {
+          "name": "AEP TEXAS NORTH COMPANY (TDSP)",
+          "share_4cp": 0.021203928994269112,
+          "change_lo": -0.0010646743816286885,
+          "change_hi": 0.003494611421720327
+        },
+        {
+          "name": "BLUEBONNET ELECTRIC CO OP INC (TDSP)",
+          "share_4cp": 0.010750230348970703,
+          "change_lo": -0.0005397817947914146,
+          "change_hi": 0.001771741349152374
+        }
+      ]
+    },
+    "covered_capping_depth_10gw": {
+      "A1": 0.036250000000000004,
+      "A2": 0.036250000000000004,
+      "A3-24h": 0.035,
+      "A4": 0.0475,
+      "A5": 0.03375
+    },
+    "archetype_charge_change_12cp_minus_4cp": {
+      "A0/charge_no_response": {
+        "median_4cp": 70130.3224330828,
+        "median_12cp": 77547.68775854459,
+        "median": 6932.191559949781,
+        "min": 2889.9901776599,
+        "max": 8290.143996632629,
+        "direction": "positive"
+      },
+      "A0/charge_with_response": {
+        "median_4cp": 70130.3224330828,
+        "median_12cp": 77547.68775854459,
+        "median": 6932.191559949781,
+        "min": 2889.9901776599,
+        "max": 8290.143996632629,
+        "direction": "positive"
+      },
+      "A1/charge_no_response": {
+        "median_4cp": 66202.23163820589,
+        "median_12cp": 71371.52118064536,
+        "median": 3307.6650782437428,
+        "min": 130.8325806302455,
+        "max": 6261.509739340901,
+        "direction": "positive"
+      },
+      "A1/charge_with_response": {
+        "median_4cp": 66202.23163820589,
+        "median_12cp": 71371.52118064536,
+        "median": 3307.6650782437428,
+        "min": 130.8325806302455,
+        "max": 7168.183446193478,
+        "direction": "positive"
+      },
+      "A2/charge_no_response": {
+        "median_4cp": 64520.28836670774,
+        "median_12cp": 67861.72041574116,
+        "median": 4081.996879552673,
+        "min": 2507.577108747966,
+        "max": 12753.360668945286,
+        "direction": "positive"
+      },
+      "A2/charge_with_response": {
+        "median_4cp": 15595.374530285528,
+        "median_12cp": 23711.955212551577,
+        "median": 4297.714185726342,
+        "min": -1487.560828943806,
+        "max": 16388.746708732022,
+        "direction": "mixed"
+      },
+      "A3-6h/charge_no_response": {
+        "median_4cp": 65423.548304759475,
+        "median_12cp": 68531.03215504289,
+        "median": 917.7186675147241,
+        "min": -3435.7991642799752,
+        "max": 5017.236697113956,
+        "direction": "mixed"
+      },
+      "A3-6h/charge_with_response": {
+        "median_4cp": 31267.39742282145,
+        "median_12cp": 31970.851299202404,
+        "median": 206.8411993937716,
+        "min": -11680.786947262935,
+        "max": 10245.923412360939,
+        "direction": "mixed"
+      },
+      "A3-24h/charge_no_response": {
+        "median_4cp": 65423.548304759475,
+        "median_12cp": 68531.03215504289,
+        "median": 917.7186675147241,
+        "min": -3435.7991642799752,
+        "max": 5017.236697113956,
+        "direction": "mixed"
+      },
+      "A3-24h/charge_with_response": {
+        "median_4cp": 31290.77488377122,
+        "median_12cp": 32916.69041462274,
+        "median": 1148.7018641288068,
+        "min": -13371.756811031279,
+        "max": 11710.637647069369,
+        "direction": "mixed"
+      },
+      "A3-72h/charge_no_response": {
+        "median_4cp": 65423.548304759475,
+        "median_12cp": 68531.03215504289,
+        "median": 917.7186675147241,
+        "min": -3435.7991642799752,
+        "max": 5017.236697113956,
+        "direction": "mixed"
+      },
+      "A3-72h/charge_with_response": {
+        "median_4cp": 29958.536625495544,
+        "median_12cp": 29624.23227566425,
+        "median": -802.706124424356,
+        "min": -15104.11454502539,
+        "max": 7295.21818667373,
+        "direction": "mixed"
+      },
+      "A4/charge_no_response": {
+        "median_4cp": 70114.1991764305,
+        "median_12cp": 79061.42547141522,
+        "median": 8856.671601975533,
+        "min": 4621.539913833651,
+        "max": 10126.49745836429,
+        "direction": "positive"
+      },
+      "A4/charge_with_response": {
+        "median_4cp": 13012.906943430266,
+        "median_12cp": 30037.82286157194,
+        "median": 25914.449609923613,
+        "min": -20184.550336831046,
+        "max": 43413.138557529506,
+        "direction": "mixed"
+      },
+      "A5/charge_no_response": {
+        "median_4cp": 66202.23163820589,
+        "median_12cp": 71134.03672114396,
+        "median": 3422.3319437865284,
+        "min": 130.8325806302455,
+        "max": 6261.509739340901,
+        "direction": "positive"
+      },
+      "A5/charge_with_response": {
+        "median_4cp": 64838.09143249372,
+        "median_12cp": 67816.71500475152,
+        "median": 2558.5914535159245,
+        "min": -1632.7098543020693,
+        "max": 7480.955237378395,
+        "direction": "mixed"
+      }
+    },
+    "covered_archetype_charges_10gw": {
+      "A1": {
+        "median_llmbd_no_response": 70915.54356691879,
+        "median_llmbd_with_capping": 67525.33408641949,
+        "median_billed_as_ordinary_12cp_load": 64094.9413171708,
+        "llmbd_premium_over_ordinary": {
+          "median": 7097.399155943636,
+          "min": 6035.342183427354,
+          "max": 9340.717008212698,
+          "direction": "positive"
+        }
+      },
+      "A2": {
+        "median_llmbd_no_response": 70952.77457430013,
+        "median_llmbd_with_capping": 67495.70553644064,
+        "median_billed_as_ordinary_12cp_load": 62163.28587355967,
+        "llmbd_premium_over_ordinary": {
+          "median": 7685.908662226018,
+          "min": 3410.9445214304505,
+          "max": 12150.510405750872,
+          "direction": "positive"
+        }
+      },
+      "A3-24h": {
+        "median_llmbd_no_response": 70872.23106034266,
+        "median_llmbd_with_capping": 67535.76216817685,
+        "median_billed_as_ordinary_12cp_load": 61811.477592437936,
+        "llmbd_premium_over_ordinary": {
+          "median": 9733.81065309959,
+          "min": 7638.843125645391,
+          "max": 13458.812676060552,
+          "direction": "positive"
+        }
+      },
+      "A4": {
+        "median_llmbd_no_response": 74654.46207173134,
+        "median_llmbd_with_capping": 70963.09224405568,
+        "median_billed_as_ordinary_12cp_load": 70721.56635175602,
+        "llmbd_premium_over_ordinary": {
+          "median": 3418.9600839829873,
+          "min": 2910.0709025658434,
+          "max": 4175.2238540498365,
+          "direction": "positive"
+        }
+      },
+      "A5": {
+        "median_llmbd_no_response": 70915.54356691879,
+        "median_llmbd_with_capping": 67525.33408641949,
+        "median_billed_as_ordinary_12cp_load": 63883.348527505004,
+        "llmbd_premium_over_ordinary": {
+          "median": 7501.783172108728,
+          "min": 6035.342183427354,
+          "max": 9108.270496061741,
+          "direction": "positive"
+        }
+      }
+    },
+    "h7b_predictions": {
+      "high_load_factor_share_rises_under_12cp": true,
+      "llmbd_lowers_noncovered_rate": true
+    },
+    "notes": [
+      "TCOS is held at its 2026 value; shares and rate ratios do not depend on it.",
+      "System billing demands use the composite demand proxy; DSP-level totals are scaled by each year's ratio of the published ERCOT 4CP to the proxy at the official intervals.",
+      "DSP 12CP shares are bounds under a stated assumption (load as a nonnegative combination of weather-zone shapes and a flat load), not estimates.",
+      "Class entities are scenario constructions; ERCOT does not publish class-level coincident demands.",
+      "Response scenarios are open loop: peaks are reselected once after the response."
+    ]
+  }
+}
