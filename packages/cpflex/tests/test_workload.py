@@ -196,3 +196,17 @@ def test_pause_model_cannot_fake_restarts_to_absorb_negative_prices():
     )
     assert sol.y.sum() == pytest.approx(0.0, abs=1e-9)
     assert sol.objective == pytest.approx(0.0, abs=1e-7)
+
+
+def test_forced_deferral_is_respected_and_settled():
+    n, d = 40, 12
+    b = np.zeros(n)
+    floor = np.zeros(n)
+    floor[5:9] = 1.0  # instructed deployment; capped at the deferrable share below
+    cap = np.full(n, 0.6)
+    sol = solve_deferral(
+        b, cap, np.full(n, 0.4), d, 1.0, 1e6, 5.0, 0.0, 0.0, np.zeros(d), defer_floor=floor
+    )
+    assert np.allclose(sol.x[5:9], 0.6)
+    _check_feasible(sol, cap, np.full(n, 0.4), d, 1.0)
+    assert sol.objective == pytest.approx(-5.0 * 4 * 0.6 * DELTA_H, rel=1e-9)

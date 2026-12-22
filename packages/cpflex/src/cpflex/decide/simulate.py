@@ -202,10 +202,13 @@ def run_deferral(
     v: float,
     cp: bool = True,
     rebound_cap: np.ndarray | None = None,
+    forced: np.ndarray | None = None,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, int]:
     """Receding-horizon deferral. Rebound is capped at contracted demand unless
-    ``rebound_cap`` (MW per MW, per interval) is given. Perfect foresight solves monthly blocks
-    with the LP and daily blocks with the pause model."""
+    ``rebound_cap`` (MW per MW, per interval) is given. ``forced`` (boolean per interval)
+    marks instructed deployments, where the whole flexible share is deferred (LP model only).
+    Perfect foresight solves monthly blocks with the LP and daily blocks with the pause
+    model."""
     n_ax = len(info.ax)
     d = int(arch.deadline_h * STEPS_PER_H)
     cap_x = arch.flex_share * l0
@@ -234,7 +237,13 @@ def run_deferral(
         before = cum_x[s - 1] if s > 0 else 0.0
         backlog = before - settled
         gain = b[: e - s].max() - arch.defer_cost - arch.kappa * b.min()
-        if backlog <= 1e-12 and gain <= 0 and b[: e - s].max() - arch.defer_cost - v <= 0:
+        must = forced is not None and bool(forced[s:h_end].any())
+        if (
+            not must
+            and backlog <= 1e-12
+            and gain <= 0
+            and b[: e - s].max() - arch.defer_cost - v <= 0
+        ):
             cum_x[s:e] = before
             paused = False
             continue
@@ -259,6 +268,10 @@ def run_deferral(
                 pausable_hours=(e - s) // STEPS_PER_H,
             )
         else:
+            floor = None
+            if forced is not None:
+                floor = np.where(forced[s:h_end], cap_x[s:h_end], 0.0)
+                floor[e - s :] = 0.0  # only this block's deployments bind now
             sol = solve_deferral(
                 b,
                 cap_x[s:h_end],
@@ -270,6 +283,7 @@ def run_deferral(
                 before,
                 settled,
                 due,
+                defer_floor=floor,
             )
         solves += 1
         m = e - s

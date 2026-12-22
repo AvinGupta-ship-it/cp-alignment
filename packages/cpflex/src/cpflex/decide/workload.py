@@ -87,10 +87,13 @@ def solve_deferral(
     deferred_before: float,
     settled_before: float,
     due_history: np.ndarray,
+    defer_floor: np.ndarray | None = None,
 ) -> DeferralSolution:
     """Solve one horizon. ``due_history[t]`` (t < deadline) is the cumulative work deferred up
     to interval t - deadline, before the horizon, that must be settled by t; use the value of
-    ``deferred_before`` at the moment of that interval (non-decreasing)."""
+    ``deferred_before`` at the moment of that interval (non-decreasing). ``defer_floor``
+    (optional, per interval) forces at least that much deferral, for instructed
+    deployments."""
     b = np.asarray(benefit, dtype=float)
     n = len(b)
     if len(defer_cap) != n or len(rebound_cap) != n:
@@ -105,10 +108,16 @@ def solve_deferral(
     y_lower = np.zeros(n)
     k = min(deadline, n)
     y_lower[:k] = np.asarray(due_history[:k], dtype=float)
-    col_lower = np.concatenate([np.zeros(3 * n), np.zeros(n), y_lower])
+    x_cap = np.maximum(np.asarray(defer_cap, dtype=float), 0.0)
+    x_lower = (
+        np.zeros(n)
+        if defer_floor is None
+        else np.minimum(np.maximum(np.asarray(defer_floor, dtype=float), 0.0), x_cap)
+    )
+    col_lower = np.concatenate([x_lower, np.zeros(2 * n), np.zeros(n), y_lower])
     col_upper = np.concatenate(
         [
-            np.maximum(np.asarray(defer_cap, dtype=float), 0.0),
+            x_cap,
             np.maximum(np.asarray(rebound_cap, dtype=float), 0.0),
             np.full(n, inf),
             np.full(2 * n, inf),
