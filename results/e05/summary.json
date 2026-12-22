@@ -1,0 +1,170 @@
+{
+  "experiment": "E05",
+  "created_utc": "2026-12-22T04:51:32+00:00",
+  "code": {
+    "commit": "917ae5173318ff6af3e6bb42becb1426fade56a5",
+    "dirty": false
+  },
+  "config": {
+    "rate_usd_per_mw_yr": 75527.27,
+    "threshold": 250.0,
+    "base_seed": 58005,
+    "depth_step": 0.0025
+  },
+  "inputs": {
+    "data/interim/noaa/zone_temperature_hourly.parquet": "5eaad43235f18e6de8cbb6591ddf26eb400b52e6a53d27239bd90d044b2174e2",
+    "data/processed/event_catalog_12cp.parquet": "0d8a80e844e729264ae6556b83b6e3915dedc7aade8f2fd1be40a4f1a8c4029d",
+    "data/interim/ercot/fuel_mix_15min.parquet": "1f2318da9a0cb231fa87616ce008fceaf932fa0dce2f874ca72eb77c75cbd913",
+    "data/interim/eia/eia930_ercot_hourly.parquet": "54daf2bf9871707a6681478f28edc8a41aac6e61e9c05f46401355047c3e07d8",
+    "data/interim/ercot/native_load_hourly.parquet": "bc9b8cb210078540813d782155e200d8ce96ade99b22dffa58dad15313cbc08a",
+    "data/interim/ercot/rt_hub_prices_15min.parquet": "763c6a45cae572c1e30f1940fd3c30b3a2dd12015a87652d529458a8b4306a8e",
+    "data/interim/ercot/rt_price_adders_15min.parquet": "8712ab2e0c6c794f5efe313b55dc942374b6b016227988dfb41cf3256e51bd90"
+  },
+  "outputs": {
+    "results/e05/table_s5.csv": "fc0b86479a4abe28e348e7055993f0e659ecd3af76dd8bf0a066a989d08a7aa7"
+  },
+  "results": {
+    "n_profile_years": 6336,
+    "rate_usd_per_mw_yr": 75527.27,
+    "h2a": {
+      "violations_15_and_30r": 0,
+      "verdict": "holds",
+      "omega_max_cpd": {
+        "30c": 0.0,
+        "60": 0.0
+      },
+      "share_omega_positive": {
+        "30c": 0.0,
+        "60": 0.0
+      }
+    },
+    "h2b": {
+      "max_w250_avg_cpd_by_resolution_lf_ge_0.8": {
+        "15": 0.15,
+        "30c": 0.1475,
+        "30r": 0.1475,
+        "60": 0.1475
+      },
+      "max_w250_marg_cpd_lf_ge_0.8": 0.12,
+      "worst_15_30r": 0.15,
+      "verdict": "contradicted",
+      "share_zero_w250_lf_ge_0.8": 0.6616207163102293
+    },
+    "h2c": {
+      "profiles": 792,
+      "load_factor_range": [
+        0.7291261735805726,
+        0.9882755429066289
+      ],
+      "curtailed_energy_mwh_range": [
+        2166.2094554081023,
+        121464.69377775166
+      ],
+      "break_even_usd_mwh_range": [
+        9.327064637176996,
+        522.9914619620964
+      ],
+      "annual_saving_usd_at_15_mw": 1132909.05
+    },
+    "binding_by_kappa_15": {
+      "0.6": {
+        "contracted_peak_demand": 1.0,
+        "ncp": 0.0
+      },
+      "0.7": {
+        "contracted_peak_demand": 1.0,
+        "ncp": 0.0
+      },
+      "0.8": {
+        "contracted_peak_demand": 1.0,
+        "ncp": 0.0
+      },
+      "0.85": {
+        "contracted_peak_demand": 1.0,
+        "ncp": 0.0
+      },
+      "0.9": {
+        "contracted_peak_demand": 0.0,
+        "ncp": 1.0
+      },
+      "0.95": {
+        "contracted_peak_demand": 0.0,
+        "ncp": 1.0
+      },
+      "1.0": {
+        "contracted_peak_demand": 0.0,
+        "ncp": 1.0
+      }
+    },
+    "expansion_share_derivative_one": {
+      "dB_dcp12_s0.25_inc_tic1.0": 0.6227453102453102,
+      "dB_dcp12_s0.25_inc_tic1.2": 0.9969561688311688,
+      "dB_dcp12_s0.25_tot_tic1.0": 0.00027056277056277056,
+      "dB_dcp12_s0.25_tot_tic1.2": 0.0,
+      "dB_dcp12_s0.5_inc_tic1.0": 0.1551902958152958,
+      "dB_dcp12_s0.5_inc_tic1.2": 0.5806953463203464,
+      "dB_dcp12_s0.5_tot_tic1.0": 0.00027056277056277056,
+      "dB_dcp12_s0.5_tot_tic1.2": 0.0,
+      "dB_dcp12_s1.0_inc_tic1.0": 0.00027056277056277056,
+      "dB_dcp12_s1.0_inc_tic1.2": 0.0,
+      "dB_dcp12_s1.0_tot_tic1.0": 0.00027056277056277056,
+      "dB_dcp12_s1.0_tot_tic1.2": 0.0
+    },
+    "capping_timing_lf_ge_0.8_depth_5pct": {
+      "share_s_gross": 0.1421746889794324,
+      "share_s_net": 0.09410891010394104,
+      "share_s_price": 0.014428174584679215,
+      "share_s_temp": 0.11840851517346346,
+      "share_hours_14_19": 0.6113919015955117
+    },
+    "grid": {
+      "zones": [
+        "NCENT",
+        "FWEST",
+        "COAST"
+      ],
+      "pue0": [
+        1.1,
+        1.2,
+        1.35
+      ],
+      "beta_per_degC_above_20C": [
+        0.0,
+        0.005,
+        0.01,
+        0.02
+      ],
+      "idle": [
+        0.3,
+        0.6
+      ],
+      "utilization": [
+        "diurnal_high",
+        "diurnal_low",
+        "diurnal_mid",
+        "flat",
+        "noisy_high",
+        "noisy_low",
+        "on_off",
+        "weekly"
+      ],
+      "kappa": [
+        0.6,
+        0.7,
+        0.8,
+        0.85,
+        0.9,
+        0.95,
+        1.0
+      ],
+      "periods": [
+        2016,
+        2026
+      ]
+    },
+    "notes": [
+      "Facility parameters are scenario ranges, not estimates of any site.",
+      "Break-even values are annual: R times the billed reduction over the curtailed energy, net of the energy price saved."
+    ]
+  }
+}
