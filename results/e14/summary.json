@@ -1,0 +1,365 @@
+{
+  "experiment": "E14",
+  "created_utc": "2026-12-22T21:55:48+00:00",
+  "code": {
+    "commit": "81bdc966666d588660a0d2beb00419e5660a1c70",
+    "dirty": false
+  },
+  "config": {
+    "indicators": [
+      "s_gross",
+      "s_net",
+      "s_adder",
+      "s_price",
+      "s_emergency",
+      "s_temp"
+    ],
+    "counted": [
+      "s_net",
+      "s_adder",
+      "s_price",
+      "s_emergency"
+    ],
+    "scarcity": [
+      "s_net",
+      "s_adder",
+      "s_price",
+      "s_emergency"
+    ],
+    "covered_profiles": [
+      "A1",
+      "A2",
+      "A3-24h",
+      "A4",
+      "A5"
+    ],
+    "periods": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "n_boot": 2000,
+    "seed": 58014,
+    "model": "M2iso",
+    "rate_2026": 75527.27,
+    "facility_seed": 58008
+  },
+  "inputs": {
+    "data/interim/ercot/fuel_mix_15min.parquet": "1f2318da9a0cb231fa87616ce008fceaf932fa0dce2f874ca72eb77c75cbd913",
+    "data/interim/eia/eia930_ercot_hourly.parquet": "9af56836ed9568df0ede6f4ddad243b2b79f69663d5397d1b5e281070b89dc57",
+    "data/interim/ercot/native_load_hourly.parquet": "bc9b8cb210078540813d782155e200d8ce96ade99b22dffa58dad15313cbc08a",
+    "data/interim/ercot/rt_hub_prices_15min.parquet": "763c6a45cae572c1e30f1940fd3c30b3a2dd12015a87652d529458a8b4306a8e",
+    "data/interim/ercot/rt_price_adders_15min.parquet": "8712ab2e0c6c794f5efe313b55dc942374b6b016227988dfb41cf3256e51bd90",
+    "data/interim/ercot/dam_hub_prices_hourly.parquet": "bd088a255a24d2ab79849d561f158f5484737a1e81f57f7afecf5a733c99a9cc",
+    "data/interim/noaa/zone_temperature_hourly.parquet": "5eaad43235f18e6de8cbb6591ddf26eb400b52e6a53d27239bd90d044b2174e2",
+    "specs/events/ercot_conservation_emergency.csv": "778ee4c0166779acf51d1a0f70a8fc5e18901cbd8cb3313287e1159d758930df"
+  },
+  "outputs": {
+    "results/e14/table_s14.csv": "691594fb49f56b07448326fbbafeef2f2d26c34511157770ee346c87bdbe88fb"
+  },
+  "results": {
+    "h6a": {
+      "verdict": "supported",
+      "4CP": {
+        "s_net": {
+          "difference": 7.55085085520691,
+          "lo90": 4.933515667721414,
+          "hi90": 11.376589892540334
+        },
+        "s_adder": {
+          "difference": 14.095688357657234,
+          "lo90": 11.143627165630205,
+          "hi90": 18.33764253776071
+        },
+        "s_price": {
+          "difference": 13.259708137465942,
+          "lo90": 7.668752156162865,
+          "hi90": 17.94071591602144
+        },
+        "s_emergency": {
+          "difference": 13.39450829565541,
+          "lo90": 7.832787481677682,
+          "hi90": 17.857716013198214
+        },
+        "positive_count": 4
+      },
+      "12CP": {
+        "s_net": {
+          "difference": 8.276309663879928,
+          "lo90": 6.199187678482837,
+          "hi90": 11.250955598765495
+        },
+        "s_adder": {
+          "difference": 12.920170814736107,
+          "lo90": 10.471931040694548,
+          "hi90": 16.580291911391328
+        },
+        "s_price": {
+          "difference": 9.586471546254204,
+          "lo90": 5.100101256132831,
+          "hi90": 13.454136674603152
+        },
+        "s_emergency": {
+          "difference": 9.14322058854515,
+          "lo90": 4.5186105555597775,
+          "hi90": 12.766790615326855
+        },
+        "positive_count": 4
+      }
+    },
+    "h6b": {
+      "direction": "no directional claim",
+      "s_net": {
+        "difference": -1.7087057468080866,
+        "lo90": -3.527056075523645,
+        "hi90": 0.05568239468453295
+      },
+      "s_adder": {
+        "difference": 0.19227060478605695,
+        "lo90": -0.09556792960824445,
+        "hi90": 0.5033358292856202
+      },
+      "s_price": {
+        "difference": 2.689989653076669,
+        "lo90": 0.11838285013161219,
+        "hi90": 4.428136311715891
+      },
+      "s_emergency": {
+        "difference": 3.26804076897519,
+        "lo90": 0.5444119264914588,
+        "hi90": 5.815387669177665
+      }
+    },
+    "h6c": [
+      {
+        "schedule": "covered/A1",
+        "indicator": "s_gross",
+        "A": 47.005419252596404,
+        "A_lo90": 36.63077593560162,
+        "A_hi90": 62.72977218505065
+      },
+      {
+        "schedule": "covered/A1",
+        "indicator": "s_net",
+        "A": 20.787258213172873,
+        "A_lo90": 14.635973085643526,
+        "A_hi90": 28.7352383461926
+      },
+      {
+        "schedule": "covered/A1",
+        "indicator": "s_adder",
+        "A": 3.082282345696619,
+        "A_lo90": 2.33623471657488,
+        "A_hi90": 3.717619887971301
+      },
+      {
+        "schedule": "covered/A1",
+        "indicator": "s_price",
+        "A": 17.893318758855962,
+        "A_lo90": 6.925461145207052,
+        "A_hi90": 41.34208608269953
+      },
+      {
+        "schedule": "covered/A1",
+        "indicator": "s_emergency",
+        "A": 12.077215706855117,
+        "A_lo90": 2.876641580417853,
+        "A_hi90": 31.64665855337135
+      },
+      {
+        "schedule": "covered/A1",
+        "indicator": "s_temp",
+        "A": 10.80609365236977,
+        "A_lo90": 8.725072551830129,
+        "A_hi90": 12.976279851235137
+      },
+      {
+        "schedule": "covered/A2",
+        "indicator": "s_gross",
+        "A": 36.35822292314916,
+        "A_lo90": 28.635816095157487,
+        "A_hi90": 47.96928087333535
+      },
+      {
+        "schedule": "covered/A2",
+        "indicator": "s_net",
+        "A": 23.06295717923022,
+        "A_lo90": 17.46311684061248,
+        "A_hi90": 30.440292619600953
+      },
+      {
+        "schedule": "covered/A2",
+        "indicator": "s_adder",
+        "A": 3.224484639982404,
+        "A_lo90": 2.4831216644747305,
+        "A_hi90": 3.7871677080847066
+      },
+      {
+        "schedule": "covered/A2",
+        "indicator": "s_price",
+        "A": 18.050875237171503,
+        "A_lo90": 6.958966714478275,
+        "A_hi90": 42.21108271271897
+      },
+      {
+        "schedule": "covered/A2",
+        "indicator": "s_emergency",
+        "A": 15.216529655800578,
+        "A_lo90": 4.715773423566759,
+        "A_hi90": 38.96775395697826
+      },
+      {
+        "schedule": "covered/A2",
+        "indicator": "s_temp",
+        "A": 9.815854533139845,
+        "A_lo90": 8.117472650518144,
+        "A_hi90": 11.63639223809003
+      },
+      {
+        "schedule": "covered/A3",
+        "indicator": "s_gross",
+        "A": 47.334473920574396,
+        "A_lo90": 36.912752966539216,
+        "A_hi90": 63.280757018869714
+      },
+      {
+        "schedule": "covered/A3",
+        "indicator": "s_net",
+        "A": 20.839860965896044,
+        "A_lo90": 14.60664092895761,
+        "A_hi90": 28.85573235793504
+      },
+      {
+        "schedule": "covered/A3",
+        "indicator": "s_adder",
+        "A": 3.0752410597704443,
+        "A_lo90": 2.3001873187949218,
+        "A_hi90": 3.7258684595082
+      },
+      {
+        "schedule": "covered/A3",
+        "indicator": "s_price",
+        "A": 18.044073620884646,
+        "A_lo90": 6.96587040888539,
+        "A_hi90": 41.430606158588766
+      },
+      {
+        "schedule": "covered/A3",
+        "indicator": "s_emergency",
+        "A": 11.456568301248497,
+        "A_lo90": 2.4673619735596555,
+        "A_hi90": 30.056837269468943
+      },
+      {
+        "schedule": "covered/A3",
+        "indicator": "s_temp",
+        "A": 10.751355950896626,
+        "A_lo90": 8.608557677745361,
+        "A_hi90": 12.933027741279902
+      },
+      {
+        "schedule": "covered/A4",
+        "indicator": "s_gross",
+        "A": 10.956093409884602,
+        "A_lo90": 9.503995366521822,
+        "A_hi90": 12.529737202343902
+      },
+      {
+        "schedule": "covered/A4",
+        "indicator": "s_net",
+        "A": 6.9851673540147505,
+        "A_lo90": 5.713122993753033,
+        "A_hi90": 8.027056491272258
+      },
+      {
+        "schedule": "covered/A4",
+        "indicator": "s_adder",
+        "A": 2.0613417584318943,
+        "A_lo90": 1.8289476498489576,
+        "A_hi90": 2.2937687994279155
+      },
+      {
+        "schedule": "covered/A4",
+        "indicator": "s_price",
+        "A": 3.921441906353634,
+        "A_lo90": 1.7281594170936005,
+        "A_hi90": 8.758521892146966
+      },
+      {
+        "schedule": "covered/A4",
+        "indicator": "s_emergency",
+        "A": 2.732936696245229,
+        "A_lo90": 1.0788141078566127,
+        "A_hi90": 7.264679855476149
+      },
+      {
+        "schedule": "covered/A4",
+        "indicator": "s_temp",
+        "A": 3.4277253888320005,
+        "A_lo90": 2.9047701237197496,
+        "A_hi90": 4.046235994521388
+      },
+      {
+        "schedule": "covered/A5",
+        "indicator": "s_gross",
+        "A": 53.26781560049894,
+        "A_lo90": 41.15082273265236,
+        "A_hi90": 71.98993574837637
+      },
+      {
+        "schedule": "covered/A5",
+        "indicator": "s_net",
+        "A": 22.623883478594887,
+        "A_lo90": 16.187165149878155,
+        "A_hi90": 31.574801669641104
+      },
+      {
+        "schedule": "covered/A5",
+        "indicator": "s_adder",
+        "A": 3.2901763995410236,
+        "A_lo90": 2.461184781878408,
+        "A_hi90": 4.034385141869082
+      },
+      {
+        "schedule": "covered/A5",
+        "indicator": "s_price",
+        "A": 20.823047003101756,
+        "A_lo90": 7.940447830766884,
+        "A_hi90": 48.997013413832576
+      },
+      {
+        "schedule": "covered/A5",
+        "indicator": "s_emergency",
+        "A": 11.639983053773648,
+        "A_lo90": 3.764485637089561,
+        "A_hi90": 28.85223624179531
+      },
+      {
+        "schedule": "covered/A5",
+        "indicator": "s_temp",
+        "A": 10.486236500723097,
+        "A_lo90": 8.419666622130306,
+        "A_hi90": 12.649084439391695
+      }
+    ],
+    "stress_interval_counts": {
+      "s_gross": 3131,
+      "s_net": 3131,
+      "s_adder": 48759,
+      "s_price": 1233,
+      "s_emergency": 1136,
+      "s_temp": 12348
+    },
+    "notes": [
+      "Curtailment is driven by the transmission incentive only (fixed-price contract).",
+      "The emergency indicator is compiled from ERCOT's conservation fact sheet and news release titles; requests without stated hours use a default window.",
+      "Covered E-NCP capping assumes the load knows its own uncurtailed profile.",
+      "Alignment measures coincidence with stress indicators, not avoided unserved energy."
+    ]
+  }
+}
