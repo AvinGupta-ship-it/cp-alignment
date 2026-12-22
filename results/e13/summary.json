@@ -1,0 +1,161 @@
+{
+  "experiment": "E13",
+  "created_utc": "2026-12-22T20:44:59+00:00",
+  "code": {
+    "commit": "77b5cd288614be43aeb238513f9894cfddbbe8f6",
+    "dirty": false
+  },
+  "config": {
+    "d_gw": [
+      1.0,
+      2.0,
+      5.0,
+      10.0,
+      20.0
+    ],
+    "v_interruptible": 100.0,
+    "add_back_mw": {
+      "B0": 0.0,
+      "B1": 1501.0,
+      "B2": 4652.0
+    },
+    "add_back_hours": [
+      15,
+      19
+    ],
+    "alert_share": 0.97,
+    "lambda": 0.5,
+    "tol_mw": 1.0,
+    "max_iter": 200,
+    "n_init": 5,
+    "n_boot": 2000,
+    "budgets_h": [
+      20,
+      50,
+      100,
+      200
+    ],
+    "h4_profiles": [
+      "A1",
+      "A4",
+      "A5",
+      "flat"
+    ],
+    "h5_d_gw": 5.0,
+    "seed": 58013,
+    "model": "M2iso",
+    "rate_2026": 75527.27,
+    "facility_seed": 58008
+  },
+  "inputs": {
+    "data/interim/ercot/fuel_mix_15min.parquet": "1f2318da9a0cb231fa87616ce008fceaf932fa0dce2f874ca72eb77c75cbd913",
+    "data/interim/eia/eia930_ercot_hourly.parquet": "9af56836ed9568df0ede6f4ddad243b2b79f69663d5397d1b5e281070b89dc57",
+    "data/interim/ercot/rt_hub_prices_15min.parquet": "763c6a45cae572c1e30f1940fd3c30b3a2dd12015a87652d529458a8b4306a8e",
+    "data/interim/ercot/dam_hub_prices_hourly.parquet": "bd088a255a24d2ab79849d561f158f5484737a1e81f57f7afecf5a733c99a9cc",
+    "data/interim/noaa/zone_temperature_hourly.parquet": "5eaad43235f18e6de8cbb6591ddf26eb400b52e6a53d27239bd90d044b2174e2"
+  },
+  "outputs": {
+    "results/e13/month_metrics.csv": "d1900cebe0b0243b36e861a44258dcaba3a5d038c06fe4788142c1f2041fd0d6",
+    "results/e13/table_s13.csv": "7a90dbac5ce000e8dd3c82bdce12fa67a8c6a8054b713f80a7f4ae805957ea63",
+    "results/e13/fixed_point_status.csv": "ac6773f92d2d0527f47d06bb36bc3ba876b196fc20467421fbbda4401625ed23",
+    "results/e13/fixed_point_limits.csv": "9a1381073e225c42501ea6c98c2a01a0628967e5191f30ffcb3abe1f046ab9b5",
+    "results/e13/h4_budgets.csv": "8bfcf6617d0b686387d9f81985f296ad8d37416059956d4cd2c37ef875f0955a"
+  },
+  "results": {
+    "h5": {
+      "verdict": "contradicted",
+      "mean_gamma_shoulder": 0.1740366648870114,
+      "mean_gamma_summer": 0.04408120907010951,
+      "difference": 0.12995545581690188,
+      "difference_lo90": 0.0716351071565075,
+      "difference_hi90": 0.18838725908378123,
+      "months_shoulder": 30,
+      "months_summer": 30,
+      "months_without_curtailment_at_peak": 37
+    },
+    "h4": {
+      "verdict": "inconclusive",
+      "median_share_outside_summer": 0.44425392381126827,
+      "median_psi": 0.9512365835258155,
+      "median_psi_at_4cp_intervals_sensitivity": 0.8992279989000564,
+      "configurations": 16
+    },
+    "p7_violations": 0,
+    "centralized_above_bound": 0,
+    "zero_response_density_max_abs_diff": {
+      "4CP": 0.0,
+      "12CP": 0.0
+    },
+    "fixed_point_status_counts": {
+      "max_iter": 50
+    },
+    "fixed_point_limits": [
+      {
+        "rule": "12CP",
+        "d_gw": 1.0,
+        "converged_runs": 0,
+        "distinct_limits": 0
+      },
+      {
+        "rule": "12CP",
+        "d_gw": 2.0,
+        "converged_runs": 0,
+        "distinct_limits": 0
+      },
+      {
+        "rule": "12CP",
+        "d_gw": 5.0,
+        "converged_runs": 0,
+        "distinct_limits": 0
+      },
+      {
+        "rule": "12CP",
+        "d_gw": 10.0,
+        "converged_runs": 0,
+        "distinct_limits": 0
+      },
+      {
+        "rule": "12CP",
+        "d_gw": 20.0,
+        "converged_runs": 0,
+        "distinct_limits": 0
+      },
+      {
+        "rule": "4CP",
+        "d_gw": 1.0,
+        "converged_runs": 0,
+        "distinct_limits": 0
+      },
+      {
+        "rule": "4CP",
+        "d_gw": 2.0,
+        "converged_runs": 0,
+        "distinct_limits": 0
+      },
+      {
+        "rule": "4CP",
+        "d_gw": 5.0,
+        "converged_runs": 0,
+        "distinct_limits": 0
+      },
+      {
+        "rule": "4CP",
+        "d_gw": 10.0,
+        "converged_runs": 0,
+        "distinct_limits": 0
+      },
+      {
+        "rule": "4CP",
+        "d_gw": 20.0,
+        "converged_runs": 0,
+        "distinct_limits": 0
+      }
+    ],
+    "notes": [
+      "Wholesale prices are held at historical values (partial equilibrium).",
+      "Agents in the fixed point re-evaluate models fitted on historical data with forecasts that include the expected change; fitted trajectories and recalibration maps are not refitted.",
+      "B1 and B2 shapes are assumptions; no conclusion rests on B1 alone.",
+      "No output is an estimate of avoided unserved energy, congestion relief or avoided transmission investment."
+    ]
+  }
+}
