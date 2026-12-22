@@ -49,6 +49,7 @@ Companion to `RESEARCH_MANUAL.md` §4 and §10.
 - **Dependent variables.** Binding term frequency; ω (12CP term excess under coarse ρ); v*_NCP(x) curves; W₂₅₀ (MW of NCP reduction with v*_NCP − p̄ ≥ $250/MWh); savings from NCP capping and required curtailed energy; ∂b/∂d¹² for expansions; timing of NCP-capping curtailment.
 - **Decision.** H2a: zero violations for ρ ∈ {15, 30r}. H2b and H2c per manual §4.
 - **Outputs.** Fig. 4 panel (regime map), Table S5.
+- **Deviation recorded at execution.** Load factor is an outcome of the facility parameters (zone temperature, PUE₀ ∈ {1.10, 1.20, 1.35}, β ∈ {0, 0.005, 0.01, 0.02} per °C above 20 °C, idle share ∈ {0.3, 0.6}, eight utilization patterns) and is binned rather than set directly; the grid spans 0.57–0.99. These ranges are scenario inputs. W₂₅₀ uses the average break-even R·x/E(x) as preregistered; the marginal break-even is reported alongside.
 
 ### E06 — Forecast skill, calibration and alert trade-offs
 - **Question.** How skillful and calibrated are public-information peak probabilities by month, and what is the capture–burden trade-off?

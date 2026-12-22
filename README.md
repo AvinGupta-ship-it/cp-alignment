@@ -50,6 +50,7 @@ python studies/ercot12cp/experiments/e01_official_4cp_reproduction.py --root .
 python studies/ercot12cp/experiments/e02_event_catalog.py --root .
 python studies/ercot12cp/experiments/e03_stress_coincidence.py --root .
 python studies/ercot12cp/experiments/e04_rate_ratios.py --root .
+python studies/ercot12cp/experiments/e05_llmbd_regimes.py --root .
 ```
 
 Validation outputs are written to `results/validation/`; each experiment writes its tables and a `summary.json` run record (configuration, code version, input and output digests) to `results/<experiment>/`.
