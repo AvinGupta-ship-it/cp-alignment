@@ -1,0 +1,1029 @@
+{
+  "experiment": "E06",
+  "created_utc": "2026-12-22T05:17:44+00:00",
+  "code": {
+    "commit": "de7cefebf005c4cd816c66fd16db6e3268d9c130",
+    "dirty": false
+  },
+  "config": {
+    "test_years": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "budgets": [
+      5,
+      10,
+      20,
+      40
+    ],
+    "n_boot": 1000,
+    "seed": 58006,
+    "decision_times": [
+      "09:00 D",
+      "15:00 D-1"
+    ]
+  },
+  "inputs": {
+    "data/interim/ercot/fuel_mix_15min.parquet": "1f2318da9a0cb231fa87616ce008fceaf932fa0dce2f874ca72eb77c75cbd913",
+    "data/interim/eia/eia930_ercot_hourly.parquet": "9af56836ed9568df0ede6f4ddad243b2b79f69663d5397d1b5e281070b89dc57"
+  },
+  "outputs": {
+    "results/e06/table_s6.csv": "3f5bbde3dc311084fdc0aeac9ed64baec81af27c903b51df29178e5e9bea7297",
+    "results/e06/table_s7.csv": "3c063abb575c22b37ef628aba4bf415829529880b95ec694f7564105648dc776",
+    "results/e06/table_s7_by_class.csv": "a2f49fe82dfd4cc338daaf86faefdc8ffeffb81a4b2e7cb1e4ffe376eedf36b0"
+  },
+  "results": {
+    "test_years": [
+      2018,
+      2026
+    ],
+    "pooled": {
+      "4CP/day_of_0900": {
+        "cal_slope_m2": 0.3911923122199869,
+        "cal_slope_m2_iso": 0.5453134308049257,
+        "bss": 0.05817859265889369,
+        "bss_90": [
+          0.01860017933566757,
+          0.10201205803657784
+        ],
+        "bss_iso": -0.052727167183999724,
+        "bss_iso_90": [
+          -0.14090467616388358,
+          0.03410312628861342
+        ]
+      },
+      "4CP/day_ahead_1500": {
+        "cal_slope_m2": 0.22594811450007313,
+        "cal_slope_m2_iso": 0.7711831235753583,
+        "bss": -0.02336387964879716,
+        "bss_90": [
+          -0.05507078935517913,
+          0.005525455115594035
+        ],
+        "bss_iso": 0.029976788597306236,
+        "bss_iso_90": [
+          -0.0020706295474168237,
+          0.06172823652191099
+        ]
+      },
+      "12CP/day_of_0900": {
+        "cal_slope_m2": 0.6743009403283308,
+        "cal_slope_m2_iso": 0.78560776217219,
+        "bss": 0.10309484832056626,
+        "bss_90": [
+          0.0715085377058029,
+          0.13904381455563022
+        ],
+        "bss_iso": 0.07214515279736144,
+        "bss_iso_90": [
+          0.030560540587315,
+          0.11306735483637163
+        ]
+      },
+      "12CP/day_ahead_1500": {
+        "cal_slope_m2": 0.3721501048780055,
+        "cal_slope_m2_iso": 0.898746757311854,
+        "bss": 0.01922038791834002,
+        "bss_90": [
+          0.00045434160780195057,
+          0.0403140802547846
+        ],
+        "bss_iso": 0.026699091136736852,
+        "bss_iso_90": [
+          0.01090907018928537,
+          0.04295182869430854
+        ]
+      }
+    },
+    "acceptance_cal_slope_in_0.8_1.2": {
+      "4CP/day_of_0900": {
+        "raw": false,
+        "isotonic": false
+      },
+      "4CP/day_ahead_1500": {
+        "raw": false,
+        "isotonic": false
+      },
+      "12CP/day_of_0900": {
+        "raw": false,
+        "isotonic": false
+      },
+      "12CP/day_ahead_1500": {
+        "raw": false,
+        "isotonic": true
+      }
+    },
+    "recall_by_class": [
+      {
+        "rule": "12CP",
+        "decision": "day_ahead_1500",
+        "model": "M0",
+        "budget": 5,
+        "month_class": "shoulder",
+        "months": 45.0,
+        "recall": 0.044444444444444446,
+        "alerts_per_month": 2.8444444444444446,
+        "false_alarms_per_capture": 62.0
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_ahead_1500",
+        "model": "M0",
+        "budget": 5,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.1111111111111111,
+        "alerts_per_month": 6.694444444444445,
+        "false_alarms_per_capture": 58.25
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_ahead_1500",
+        "model": "M0",
+        "budget": 5,
+        "month_class": "winter",
+        "months": 26.0,
+        "recall": 0.0,
+        "alerts_per_month": 0.0,
+        "false_alarms_per_capture": NaN
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_ahead_1500",
+        "model": "M0",
+        "budget": 10,
+        "month_class": "shoulder",
+        "months": 45.0,
+        "recall": 0.17777777777777778,
+        "alerts_per_month": 6.844444444444444,
+        "false_alarms_per_capture": 37.25
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_ahead_1500",
+        "model": "M0",
+        "budget": 10,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.4722222222222222,
+        "alerts_per_month": 16.916666666666668,
+        "false_alarms_per_capture": 34.529411764705884
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_ahead_1500",
+        "model": "M0",
+        "budget": 10,
+        "month_class": "winter",
+        "months": 26.0,
+        "recall": 0.0,
+        "alerts_per_month": 0.8846153846153846,
+        "false_alarms_per_capture": NaN
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_ahead_1500",
+        "model": "M0",
+        "budget": 20,
+        "month_class": "shoulder",
+        "months": 45.0,
+        "recall": 0.35555555555555557,
+        "alerts_per_month": 17.733333333333334,
+        "false_alarms_per_capture": 48.4375
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_ahead_1500",
+        "model": "M0",
+        "budget": 20,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.6944444444444444,
+        "alerts_per_month": 21.77777777777778,
+        "false_alarms_per_capture": 30.16
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_ahead_1500",
+        "model": "M0",
+        "budget": 20,
+        "month_class": "winter",
+        "months": 26.0,
+        "recall": 0.6153846153846154,
+        "alerts_per_month": 19.923076923076923,
+        "false_alarms_per_capture": 31.3125
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_ahead_1500",
+        "model": "M0",
+        "budget": 40,
+        "month_class": "shoulder",
+        "months": 45.0,
+        "recall": 0.5777777777777777,
+        "alerts_per_month": 37.644444444444446,
+        "false_alarms_per_capture": 63.76923076923077
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_ahead_1500",
+        "model": "M0",
+        "budget": 40,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.7222222222222222,
+        "alerts_per_month": 29.666666666666668,
+        "false_alarms_per_capture": 39.88461538461539
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_ahead_1500",
+        "model": "M0",
+        "budget": 40,
+        "month_class": "winter",
+        "months": 26.0,
+        "recall": 0.7692307692307693,
+        "alerts_per_month": 49.53846153846154,
+        "false_alarms_per_capture": 63.3
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_ahead_1500",
+        "model": "M2",
+        "budget": 5,
+        "month_class": "shoulder",
+        "months": 45.0,
+        "recall": 0.3111111111111111,
+        "alerts_per_month": 4.6,
+        "false_alarms_per_capture": 13.5
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_ahead_1500",
+        "model": "M2",
+        "budget": 5,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.5,
+        "alerts_per_month": 10.583333333333334,
+        "false_alarms_per_capture": 19.88888888888889
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_ahead_1500",
+        "model": "M2",
+        "budget": 5,
+        "month_class": "winter",
+        "months": 26.0,
+        "recall": 0.34615384615384615,
+        "alerts_per_month": 4.153846153846154,
+        "false_alarms_per_capture": 10.88888888888889
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_ahead_1500",
+        "model": "M2",
+        "budget": 10,
+        "month_class": "shoulder",
+        "months": 45.0,
+        "recall": 0.35555555555555557,
+        "alerts_per_month": 10.066666666666666,
+        "false_alarms_per_capture": 27.0
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_ahead_1500",
+        "model": "M2",
+        "budget": 10,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.6388888888888888,
+        "alerts_per_month": 16.77777777777778,
+        "false_alarms_per_capture": 25.043478260869566
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_ahead_1500",
+        "model": "M2",
+        "budget": 10,
+        "month_class": "winter",
+        "months": 26.0,
+        "recall": 0.5769230769230769,
+        "alerts_per_month": 10.384615384615385,
+        "false_alarms_per_capture": 16.933333333333334
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_ahead_1500",
+        "model": "M2",
+        "budget": 20,
+        "month_class": "shoulder",
+        "months": 45.0,
+        "recall": 0.4888888888888889,
+        "alerts_per_month": 22.91111111111111,
+        "false_alarms_per_capture": 45.59090909090909
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_ahead_1500",
+        "model": "M2",
+        "budget": 20,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.7222222222222222,
+        "alerts_per_month": 33.44444444444444,
+        "false_alarms_per_capture": 45.11538461538461
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_ahead_1500",
+        "model": "M2",
+        "budget": 20,
+        "month_class": "winter",
+        "months": 26.0,
+        "recall": 0.6538461538461539,
+        "alerts_per_month": 21.23076923076923,
+        "false_alarms_per_capture": 31.41176470588235
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_ahead_1500",
+        "model": "M2",
+        "budget": 40,
+        "month_class": "shoulder",
+        "months": 45.0,
+        "recall": 0.5333333333333333,
+        "alerts_per_month": 39.86666666666667,
+        "false_alarms_per_capture": 73.41666666666667
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_ahead_1500",
+        "model": "M2",
+        "budget": 40,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.75,
+        "alerts_per_month": 69.47222222222223,
+        "false_alarms_per_capture": 91.44444444444444
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_ahead_1500",
+        "model": "M2",
+        "budget": 40,
+        "month_class": "winter",
+        "months": 26.0,
+        "recall": 0.7307692307692307,
+        "alerts_per_month": 41.42307692307692,
+        "false_alarms_per_capture": 55.578947368421055
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M0",
+        "budget": 5,
+        "month_class": "shoulder",
+        "months": 45.0,
+        "recall": 0.044444444444444446,
+        "alerts_per_month": 2.8444444444444446,
+        "false_alarms_per_capture": 62.0
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M0",
+        "budget": 5,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.1111111111111111,
+        "alerts_per_month": 6.694444444444445,
+        "false_alarms_per_capture": 58.25
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M0",
+        "budget": 5,
+        "month_class": "winter",
+        "months": 26.0,
+        "recall": 0.0,
+        "alerts_per_month": 0.0,
+        "false_alarms_per_capture": NaN
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M0",
+        "budget": 10,
+        "month_class": "shoulder",
+        "months": 45.0,
+        "recall": 0.17777777777777778,
+        "alerts_per_month": 7.311111111111111,
+        "false_alarms_per_capture": 39.875
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M0",
+        "budget": 10,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.4722222222222222,
+        "alerts_per_month": 16.916666666666668,
+        "false_alarms_per_capture": 34.529411764705884
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M0",
+        "budget": 10,
+        "month_class": "winter",
+        "months": 26.0,
+        "recall": 0.0,
+        "alerts_per_month": 0.0,
+        "false_alarms_per_capture": NaN
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M0",
+        "budget": 20,
+        "month_class": "shoulder",
+        "months": 45.0,
+        "recall": 0.5555555555555556,
+        "alerts_per_month": 25.31111111111111,
+        "false_alarms_per_capture": 44.24
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M0",
+        "budget": 20,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.6944444444444444,
+        "alerts_per_month": 26.11111111111111,
+        "false_alarms_per_capture": 36.4
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M0",
+        "budget": 20,
+        "month_class": "winter",
+        "months": 26.0,
+        "recall": 0.0,
+        "alerts_per_month": 0.7692307692307693,
+        "false_alarms_per_capture": NaN
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M0",
+        "budget": 40,
+        "month_class": "shoulder",
+        "months": 45.0,
+        "recall": 0.6666666666666666,
+        "alerts_per_month": 45.68888888888889,
+        "false_alarms_per_capture": 67.26666666666667
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M0",
+        "budget": 40,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.7222222222222222,
+        "alerts_per_month": 35.638888888888886,
+        "false_alarms_per_capture": 48.15384615384615
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M0",
+        "budget": 40,
+        "month_class": "winter",
+        "months": 26.0,
+        "recall": 0.07692307692307693,
+        "alerts_per_month": 25.0,
+        "false_alarms_per_capture": 323.5
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M1",
+        "budget": 5,
+        "month_class": "shoulder",
+        "months": 45.0,
+        "recall": 0.022222222222222223,
+        "alerts_per_month": 3.8444444444444446,
+        "false_alarms_per_capture": 172.0
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M1",
+        "budget": 5,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.08333333333333333,
+        "alerts_per_month": 9.13888888888889,
+        "false_alarms_per_capture": 108.66666666666667
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M1",
+        "budget": 5,
+        "month_class": "winter",
+        "months": 26.0,
+        "recall": 0.0,
+        "alerts_per_month": 0.4230769230769231,
+        "false_alarms_per_capture": NaN
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M1",
+        "budget": 10,
+        "month_class": "shoulder",
+        "months": 45.0,
+        "recall": 0.13333333333333333,
+        "alerts_per_month": 11.866666666666667,
+        "false_alarms_per_capture": 87.83333333333333
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M1",
+        "budget": 10,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.1111111111111111,
+        "alerts_per_month": 13.38888888888889,
+        "false_alarms_per_capture": 119.5
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M1",
+        "budget": 10,
+        "month_class": "winter",
+        "months": 26.0,
+        "recall": 0.038461538461538464,
+        "alerts_per_month": 4.0,
+        "false_alarms_per_capture": 102.0
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M1",
+        "budget": 20,
+        "month_class": "shoulder",
+        "months": 45.0,
+        "recall": 0.5111111111111111,
+        "alerts_per_month": 23.755555555555556,
+        "false_alarms_per_capture": 45.30434782608695
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M1",
+        "budget": 20,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.6944444444444444,
+        "alerts_per_month": 30.416666666666668,
+        "false_alarms_per_capture": 42.68
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M1",
+        "budget": 20,
+        "month_class": "winter",
+        "months": 26.0,
+        "recall": 0.11538461538461539,
+        "alerts_per_month": 12.384615384615385,
+        "false_alarms_per_capture": 106.0
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M1",
+        "budget": 40,
+        "month_class": "shoulder",
+        "months": 45.0,
+        "recall": 0.8222222222222222,
+        "alerts_per_month": 41.84444444444444,
+        "false_alarms_per_capture": 49.67567567567568
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M1",
+        "budget": 40,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 1.0,
+        "alerts_per_month": 72.77777777777777,
+        "false_alarms_per_capture": 71.63888888888889
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M1",
+        "budget": 40,
+        "month_class": "winter",
+        "months": 26.0,
+        "recall": 0.23076923076923078,
+        "alerts_per_month": 27.0,
+        "false_alarms_per_capture": 115.66666666666667
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M2",
+        "budget": 5,
+        "month_class": "shoulder",
+        "months": 45.0,
+        "recall": 0.5333333333333333,
+        "alerts_per_month": 6.622222222222222,
+        "false_alarms_per_capture": 11.125
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M2",
+        "budget": 5,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.6388888888888888,
+        "alerts_per_month": 10.055555555555555,
+        "false_alarms_per_capture": 14.521739130434783
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M2",
+        "budget": 5,
+        "month_class": "winter",
+        "months": 26.0,
+        "recall": 0.038461538461538464,
+        "alerts_per_month": 1.1923076923076923,
+        "false_alarms_per_capture": 30.0
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M2",
+        "budget": 10,
+        "month_class": "shoulder",
+        "months": 45.0,
+        "recall": 0.7333333333333333,
+        "alerts_per_month": 12.422222222222222,
+        "false_alarms_per_capture": 15.727272727272727
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M2",
+        "budget": 10,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.7222222222222222,
+        "alerts_per_month": 22.36111111111111,
+        "false_alarms_per_capture": 29.76923076923077
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M2",
+        "budget": 10,
+        "month_class": "winter",
+        "months": 26.0,
+        "recall": 0.038461538461538464,
+        "alerts_per_month": 3.923076923076923,
+        "false_alarms_per_capture": 101.0
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M2",
+        "budget": 20,
+        "month_class": "shoulder",
+        "months": 45.0,
+        "recall": 0.7777777777777778,
+        "alerts_per_month": 21.266666666666666,
+        "false_alarms_per_capture": 26.142857142857142
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M2",
+        "budget": 20,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.9166666666666666,
+        "alerts_per_month": 46.666666666666664,
+        "false_alarms_per_capture": 49.75757575757576
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M2",
+        "budget": 20,
+        "month_class": "winter",
+        "months": 26.0,
+        "recall": 0.15384615384615385,
+        "alerts_per_month": 11.923076923076923,
+        "false_alarms_per_capture": 76.25
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M2",
+        "budget": 40,
+        "month_class": "shoulder",
+        "months": 45.0,
+        "recall": 0.8222222222222222,
+        "alerts_per_month": 40.84444444444444,
+        "false_alarms_per_capture": 48.486486486486484
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M2",
+        "budget": 40,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.9722222222222222,
+        "alerts_per_month": 83.55555555555556,
+        "false_alarms_per_capture": 84.8
+      },
+      {
+        "rule": "12CP",
+        "decision": "day_of_0900",
+        "model": "M2",
+        "budget": 40,
+        "month_class": "winter",
+        "months": 26.0,
+        "recall": 0.15384615384615385,
+        "alerts_per_month": 30.423076923076923,
+        "false_alarms_per_capture": 196.5
+      },
+      {
+        "rule": "4CP",
+        "decision": "day_ahead_1500",
+        "model": "M0",
+        "budget": 5,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.0,
+        "alerts_per_month": 0.0,
+        "false_alarms_per_capture": NaN
+      },
+      {
+        "rule": "4CP",
+        "decision": "day_ahead_1500",
+        "model": "M0",
+        "budget": 10,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.2222222222222222,
+        "alerts_per_month": 5.416666666666667,
+        "false_alarms_per_capture": 23.375
+      },
+      {
+        "rule": "4CP",
+        "decision": "day_ahead_1500",
+        "model": "M0",
+        "budget": 20,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.5833333333333334,
+        "alerts_per_month": 16.27777777777778,
+        "false_alarms_per_capture": 26.904761904761905
+      },
+      {
+        "rule": "4CP",
+        "decision": "day_ahead_1500",
+        "model": "M0",
+        "budget": 40,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.8055555555555556,
+        "alerts_per_month": 34.55555555555556,
+        "false_alarms_per_capture": 41.89655172413793
+      },
+      {
+        "rule": "4CP",
+        "decision": "day_ahead_1500",
+        "model": "M2",
+        "budget": 5,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.5,
+        "alerts_per_month": 6.722222222222222,
+        "false_alarms_per_capture": 12.444444444444445
+      },
+      {
+        "rule": "4CP",
+        "decision": "day_ahead_1500",
+        "model": "M2",
+        "budget": 10,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.6388888888888888,
+        "alerts_per_month": 12.166666666666666,
+        "false_alarms_per_capture": 18.043478260869566
+      },
+      {
+        "rule": "4CP",
+        "decision": "day_ahead_1500",
+        "model": "M2",
+        "budget": 20,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.75,
+        "alerts_per_month": 27.333333333333332,
+        "false_alarms_per_capture": 35.44444444444444
+      },
+      {
+        "rule": "4CP",
+        "decision": "day_ahead_1500",
+        "model": "M2",
+        "budget": 40,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.7777777777777778,
+        "alerts_per_month": 51.19444444444444,
+        "false_alarms_per_capture": 64.82142857142857
+      },
+      {
+        "rule": "4CP",
+        "decision": "day_of_0900",
+        "model": "M0",
+        "budget": 5,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.0,
+        "alerts_per_month": 0.0,
+        "false_alarms_per_capture": NaN
+      },
+      {
+        "rule": "4CP",
+        "decision": "day_of_0900",
+        "model": "M0",
+        "budget": 10,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.2222222222222222,
+        "alerts_per_month": 5.416666666666667,
+        "false_alarms_per_capture": 23.375
+      },
+      {
+        "rule": "4CP",
+        "decision": "day_of_0900",
+        "model": "M0",
+        "budget": 20,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.5833333333333334,
+        "alerts_per_month": 16.27777777777778,
+        "false_alarms_per_capture": 26.904761904761905
+      },
+      {
+        "rule": "4CP",
+        "decision": "day_of_0900",
+        "model": "M0",
+        "budget": 40,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.8055555555555556,
+        "alerts_per_month": 34.55555555555556,
+        "false_alarms_per_capture": 41.89655172413793
+      },
+      {
+        "rule": "4CP",
+        "decision": "day_of_0900",
+        "model": "M1",
+        "budget": 5,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.05555555555555555,
+        "alerts_per_month": 4.027777777777778,
+        "false_alarms_per_capture": 71.5
+      },
+      {
+        "rule": "4CP",
+        "decision": "day_of_0900",
+        "model": "M1",
+        "budget": 10,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.08333333333333333,
+        "alerts_per_month": 9.88888888888889,
+        "false_alarms_per_capture": 117.66666666666667
+      },
+      {
+        "rule": "4CP",
+        "decision": "day_of_0900",
+        "model": "M1",
+        "budget": 20,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.5555555555555556,
+        "alerts_per_month": 23.5,
+        "false_alarms_per_capture": 41.3
+      },
+      {
+        "rule": "4CP",
+        "decision": "day_of_0900",
+        "model": "M1",
+        "budget": 40,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.9166666666666666,
+        "alerts_per_month": 50.833333333333336,
+        "false_alarms_per_capture": 54.45454545454545
+      },
+      {
+        "rule": "4CP",
+        "decision": "day_of_0900",
+        "model": "M2",
+        "budget": 5,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.5833333333333334,
+        "alerts_per_month": 6.111111111111111,
+        "false_alarms_per_capture": 9.476190476190476
+      },
+      {
+        "rule": "4CP",
+        "decision": "day_of_0900",
+        "model": "M2",
+        "budget": 10,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.7222222222222222,
+        "alerts_per_month": 12.527777777777779,
+        "false_alarms_per_capture": 16.346153846153847
+      },
+      {
+        "rule": "4CP",
+        "decision": "day_of_0900",
+        "model": "M2",
+        "budget": 20,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.8611111111111112,
+        "alerts_per_month": 25.0,
+        "false_alarms_per_capture": 28.032258064516128
+      },
+      {
+        "rule": "4CP",
+        "decision": "day_of_0900",
+        "model": "M2",
+        "budget": 40,
+        "month_class": "summer",
+        "months": 36.0,
+        "recall": 0.9166666666666666,
+        "alerts_per_month": 60.666666666666664,
+        "false_alarms_per_capture": 65.18181818181819
+      }
+    ],
+    "share_months_actionable": {
+      "4CP/day_of_0900/all": 1.0,
+      "4CP/day_of_0900/summer": 1.0,
+      "4CP/day_of_0900/record_months": 1.0,
+      "4CP/day_ahead_1500/all": 1.0,
+      "4CP/day_ahead_1500/summer": 1.0,
+      "4CP/day_ahead_1500/record_months": 1.0,
+      "12CP/day_of_0900/all": 0.7757009345794392,
+      "12CP/day_of_0900/shoulder": 0.9111111111111111,
+      "12CP/day_of_0900/summer": 1.0,
+      "12CP/day_of_0900/winter": 0.23076923076923078,
+      "12CP/day_of_0900/record_months": 0.8444444444444444,
+      "12CP/day_ahead_1500/all": 1.0,
+      "12CP/day_ahead_1500/shoulder": 1.0,
+      "12CP/day_ahead_1500/summer": 1.0,
+      "12CP/day_ahead_1500/winter": 1.0,
+      "12CP/day_ahead_1500/record_months": 1.0
+    },
+    "notes": [
+      "M3 (gradient-boosted quantiles) is not yet fitted; model choice in E07 is among M0-M2.",
+      "The day-ahead variant uses the EIA-930 forecast for the previous operating day, since the ERCOT seven-day forecast archive (DS-13) requires registered API access; it is pseudo-real-time in the sense of Component C.",
+      "EIA-930 forecast values are taken from the current six-month files; possible revisions after first publication are not reconstructed."
+    ]
+  }
+}
