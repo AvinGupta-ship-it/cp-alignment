@@ -62,3 +62,29 @@ def monthly_completeness(series: pd.Series, tz: str = "America/Chicago") -> pd.D
         .agg(["size", "sum", "mean"])
         .rename(columns={"size": "n_intervals", "sum": "n_missing", "mean": "share_missing"})
     )
+
+
+def composite_demand(
+    system: pd.DataFrame, *, missing_limit: float = 0.005, tz: str = "America/Chicago"
+) -> tuple[pd.Series, pd.DataFrame]:
+    """Demand series choosing, month by month, the interchange-adjusted column where it is
+    complete to within ``missing_limit`` and the series without interchange otherwise.
+
+    Returns the series and a table of local months with the column used and its missing share.
+    """
+    local = system.index.tz_convert(tz)
+    key = pd.PeriodIndex(local.tz_localize(None), freq="M")
+    series = system["demand_mw"].copy()
+    rows = []
+    for period in key.unique():
+        sel = np.asarray(key == period)
+        share_x = float(system.loc[sel, "demand_mw"].isna().mean())
+        if share_x <= missing_limit:
+            used = "demand_mw"
+            share = share_x
+        else:
+            used = "demand_no_interchange_mw"
+            series[sel] = system.loc[sel, "demand_no_interchange_mw"]
+            share = float(series[sel].isna().mean())
+        rows.append({"month": period, "series": used, "share_missing": share})
+    return series, pd.DataFrame(rows).set_index("month")

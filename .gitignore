@@ -15,3 +15,6 @@ data/processed/
 data/model/
 results/*
 !results/validation/
+!results/e*/
+results/e*/*
+!results/e*/summary.json
