@@ -18,6 +18,7 @@ import pandas as pd
 from cpflex.data.harmonize import (
     STATION_ZONE,
     fuel_mix_wide,
+    read_dam_spp,
     read_eia930_ercot,
     read_fuel_mix,
     read_ghcnh_temperature,
@@ -71,6 +72,13 @@ def build_rt_prices(root: Path) -> pd.DataFrame:
     return out[~out.index.duplicated(keep="last")]
 
 
+def build_dam_prices(root: Path) -> pd.DataFrame:
+    files = sorted((root / "data/raw/ercot/dam_spp_historical").glob("*.zip"))
+    parts = [read_dam_spp(f, points=("HB_HUBAVG", "HB_NORTH", "HB_HOUSTON")) for f in files]
+    out = pd.concat(parts).sort_index()
+    return out[~out.index.duplicated(keep="last")]
+
+
 def build_rt_adders(root: Path) -> pd.DataFrame:
     files = sorted((root / "data/raw/ercot/rt_price_adders_15min").glob("*.zip"))
     out = pd.concat([read_rt_adders(f) for f in files]).sort_index()
@@ -109,6 +117,7 @@ def main(argv: list[str] | None = None) -> int:
             "rt_adders",
             "weather",
             "seven_day_forecast",
+            "dam_prices",
         ],
     )
     args = ap.parse_args(argv)
@@ -120,6 +129,7 @@ def main(argv: list[str] | None = None) -> int:
         "rt_prices": (build_rt_prices, "data/interim/ercot/rt_hub_prices_15min.parquet"),
         "rt_adders": (build_rt_adders, "data/interim/ercot/rt_price_adders_15min.parquet"),
         "weather": (build_weather, "data/interim/noaa/zone_temperature_hourly.parquet"),
+        "dam_prices": (build_dam_prices, "data/interim/ercot/dam_hub_prices_hourly.parquet"),
         "seven_day_forecast": (
             build_seven_day_forecast,
             "data/interim/ercot/seven_day_forecast_in_use.parquet",

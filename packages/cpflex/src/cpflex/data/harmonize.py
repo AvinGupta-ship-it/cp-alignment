@@ -401,6 +401,42 @@ def _workbook_from_zip(path: Path) -> pd.ExcelFile:
     return pd.ExcelFile(io.BytesIO(data), engine="calamine")
 
 
+def read_dam_spp(path: str | Path, points: tuple[str, ...] = ("HB_HUBAVG",)) -> pd.DataFrame:
+    """Day-ahead settlement point prices (USD/MWh) by delivery hour, indexed by the UTC start
+    of the hour, for chosen points. Day-ahead prices for operating day D are published on D-1,
+    before any decision taken on D."""
+    xl = _workbook_from_zip(Path(path))
+    parts = []
+    for sheet in xl.sheet_names:
+        if not _MONTH_SHEET.match(sheet.strip()):
+            continue
+        df = pd.read_excel(xl, sheet_name=sheet)
+        df.columns = [str(c).strip() for c in df.columns]
+        df = df[df["Settlement Point"].astype(str).str.strip().isin(points)]
+        if df.empty:
+            continue
+        hour = df["Hour Ending"].astype(str).str.split(":").str[0].astype(int)
+        idx = ercot_interval_starts(
+            df["Delivery Date"], hour, pd.Series(1, index=df.index), df["Repeated Hour Flag"]
+        )
+        parts.append(
+            pd.DataFrame(
+                {
+                    "point": df["Settlement Point"].astype(str).str.strip().to_numpy(),
+                    "price": pd.to_numeric(df["Settlement Point Price"]).to_numpy(dtype=float),
+                },
+                index=idx,
+            )
+        )
+    long = pd.concat(parts)
+    long.index.name = "utc_start"
+    wide = long.reset_index().pivot_table(
+        index="utc_start", columns="point", values="price", aggfunc="first"
+    )
+    wide.columns.name = None
+    return wide.sort_index()
+
+
 def read_rt_spp(path: str | Path, points: tuple[str, ...] = ("HB_HUBAVG",)) -> pd.DataFrame:
     """Real-time settlement point prices (USD/MWh) by 15-minute interval for chosen points."""
     xl = _workbook_from_zip(Path(path))

@@ -75,8 +75,11 @@ class _HourScores:
     def prob(self, row: pd.Series) -> float:
         raise NotImplementedError
 
-    def hour_scores(self, row: pd.Series) -> np.ndarray:
-        p = self.prob(row)
+    def hour_scores(self, row: pd.Series, p: float | None = None) -> np.ndarray:
+        """Pr(peak window starts in hour h), h = 0..23; ``p`` replaces the model's day
+        probability (for recalibrated variants)."""
+        if p is None:
+            p = self.prob(row)
         if not np.isfinite(p):
             return np.zeros(24)
         h = self.hours.probs(row) * actionable_mask(self.decision_hour, self.offset_days)

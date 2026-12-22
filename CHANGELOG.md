@@ -1,0 +1,19 @@
+# Changelog
+
+## Methods
+
+### EXPERIMENTS.md 1.1.0
+
+**E06.** After the first full-configuration run:
+
+- The scenario model's hour distribution relative to the forecast peak hour is fitted only on days with a forecast. Days before July 2015 had carried a placeholder forecast hour. Correction; it changes alert recall, not probability scores.
+- Alert thresholds for M1 and M2 are set on training days with a forecast, and the M1 rule stays a day-of rule. Correction; it changes alert recall.
+- Two configurations sharing a scenario-model training window from 12 December 2023 and test years 2025–2026 were added: one with EIA-930 forecasts and one with ERCOT's archived seven-day forecasts (DS-13), compared on common days. Added once DS-13 was acquired.
+- Status: Table S6 for the full EIA-930 configuration remains confirmatory; the matched configurations, the paired comparison and the alert tables (Table S7) are exploratory.
+
+**E07.** After the first full-configuration run:
+
+- Under 4CP, months outside June–September are evaluated (with no peak) so that both rules cover the same calendar months. Correction; it changes only the exposed contract, where energy arbitrage in those months exists under both rules.
+- A variant spreading hour probabilities over the hour's intervals by the start minutes of month peaks in the training years was added, after the peak-timing distribution was examined.
+- A matched EIA-930 configuration (training from 12 December 2023, test years 2025–2026) was added for comparison with the ERCOT-forecast configuration.
+- Status: the confirmatory H3 analysis (full EIA-930 configuration, common rate, even within-hour spread, fixed-price hedge) is unchanged; the learned-weight variant, the matched EIA-930 configuration and all exposed-contract results are exploratory.

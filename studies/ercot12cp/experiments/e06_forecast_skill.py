@@ -35,13 +35,12 @@ from cpflex.forecast.metrics import (
     brier,
     calibration_slope,
     crps_from_quantiles,
-    isotonic_apply,
-    isotonic_fit,
     log_score,
     mape,
     pinball,
 )
-from cpflex.forecast.models import Climatology, ScenarioModel, ThresholdRule
+from cpflex.forecast.models import ThresholdRule
+from cpflex.forecast.rolling import budget_threshold, rolling_fits
 from cpflex.provenance import write_sidecar
 
 TZ = "America/Chicago"
@@ -83,9 +82,7 @@ def alert_eval(train_scores, test_scores, test, k, budget) -> list[dict]:
     reported, since a fixed threshold does not enforce the budget month by month (an online
     cap would spend the budget early in the month and make recall depend on the cap rule).
     A capture is a month whose whole peak window lies in alerted hours."""
-    flat = np.sort(train_scores["scores"].ravel())[::-1]
-    n_alert = int(round(budget * train_scores["n_months"]))
-    tau = flat[min(n_alert, len(flat) - 1)] if n_alert > 0 else np.inf
+    tau = budget_threshold(train_scores["scores"], train_scores["n_months"], budget)
     out = []
     for (year, month), g in test.groupby(["year", "month"]):
         alerted = {
@@ -142,25 +139,8 @@ def run(rule_name, rule, k, decision, demand, eia, issued, train_start, test_yea
     table["y"] = table["outcome"].astype(float)
     targets_day = issued is not None or decision.offset_days == 0
     records, alerts = [], []
-    for ty in test_years:
-        cutoff = pd.Timestamp(f"{ty}-01-01")
-        train = table[table["day"] < cutoff].copy()
-        train_f = train[train["day"] >= train_start]
-        test = table[table["year"] == ty].copy()
-        if test.empty or train["outcome"].sum() == 0:
-            continue
-        m0 = Climatology().fit(train, decision.hour, decision.offset_days)
-        m2 = ScenarioModel().fit(
-            train_f, decision.hour, decision.offset_days, cutoff, relative_hours=targets_day
-        )
-        test["p_m0"] = [m0.prob(r) for _, r in test.iterrows()]
-        test["p_m2"] = [m2.prob(r) for _, r in test.iterrows()]
-        if records:  # recalibrate with out-of-sample predictions of earlier test years only
-            pr = pd.concat(records).dropna(subset=["p_m2"])
-            knots = isotonic_fit(pr["p_m2"].to_numpy(), pr["y"].to_numpy())
-            test["p_m2_iso"] = isotonic_apply(knots, test["p_m2"].to_numpy())
-        else:
-            test["p_m2_iso"] = np.nan
+    for fit in rolling_fits(table, decision, test_years, train_start, targets_day):
+        train, train_f, test, m0, m2 = fit.train, fit.train_f, fit.test, fit.m0, fit.m2
         q = np.vstack([m2.quantiles(r, QS_DENSE) for _, r in test.iterrows()])
         test["crps_m2"] = [
             crps_from_quantiles(q[i : i + 1], test["t_act"].to_numpy()[i : i + 1], QS_DENSE)
@@ -391,6 +371,13 @@ def main(argv: list[str] | None = None) -> int:
                 for c, (src, ts, ty) in CONFIGS.items()
             },
             "ercot_cuts": ERCOT_CUT,
+            "status": {
+                "table_s6/eia930_full": "confirmatory",
+                "table_s6/eia930_matched": "exploratory",
+                "table_s6/ercot_matched": "exploratory",
+                "table_s6_paired": "exploratory",
+                "table_s7": "exploratory",
+            },
         },
         inputs=[fm_path, eia_path, fc_path],
         outputs=[p6, p6p, p7, p7c],
