@@ -1,8 +1,8 @@
 {
   "experiment": "E02",
-  "created_utc": "2026-12-22T03:56:26+00:00",
+  "created_utc": "2026-12-22T04:13:14+00:00",
   "code": {
-    "commit": "dbcd2e3270bb0e2daaeef1c9429b6644a309e36b",
+    "commit": "475339894771637f98ace24dfe8ed6d558ca642a",
     "dirty": false
   },
   "config": {
@@ -18,14 +18,14 @@
     ]
   },
   "inputs": {
-    "data/interim/ercot/fuel_mix_15min.parquet": "695ce46bf1ebfbbed2a3da7a8882cb51113fe6fe25808a8fb933c0e68e9c9b2f",
+    "data/interim/ercot/fuel_mix_15min.parquet": "1f2318da9a0cb231fa87616ce008fceaf932fa0dce2f874ca72eb77c75cbd913",
     "data/interim/eia/eia930_ercot_hourly.parquet": "54daf2bf9871707a6681478f28edc8a41aac6e61e9c05f46401355047c3e07d8",
     "data/interim/ercot/native_load_hourly.parquet": "bc9b8cb210078540813d782155e200d8ce96ade99b22dffa58dad15313cbc08a",
     "results/validation/e01_match_table.csv": "fc838ca93a8e9c4e3f690a079082a34faef372907249f619ffdbc4b5bf789d64"
   },
   "outputs": {
     "results/e02/event_catalog_12cp.csv": "932583e5d659be4658e98583d52c33abc32d4309c76a024e1867e04e21ace8d8",
-    "data/processed/event_catalog_12cp.parquet": "b9543b304a022d82e8c3b49763dc61ff62ce1366005015891dbbcfa9a3b9121a"
+    "data/processed/event_catalog_12cp.parquet": "0d8a80e844e729264ae6556b83b6e3915dedc7aade8f2fd1be40a4f1a8c4029d"
   },
   "results": {
     "confirmatory_sample": "12CP periods ending 2016-2026, interchange-adjusted, eligible months",
@@ -36,8 +36,8 @@
     "share_identified_non_summer": 0.7738095238095238,
     "share_same_day_p_ge_0.9": 0.8699186991869918,
     "median_g2_pct": {
-      "summer": 0.3727397643670341,
-      "non_summer": 2.1994156357752845
+      "summer": 0.3727397643670548,
+      "non_summer": 2.199415635775291
     },
     "median_near_2pct_days": {
       "summer": 5.0,
@@ -105,7 +105,7 @@
         "local_start": "2026-10-13 16:30",
         "value_mw": 81521.543286,
         "p_identified": 0.819,
-        "g2_pct": 2.6163755640851676,
+        "g2_pct": 2.61637556408515,
         "series": "demand_mw"
       },
       {
@@ -135,7 +135,7 @@
         "official_label": "9/19/2016 16:15",
         "proxy_selected_local_end": "2016-09-19 16:45",
         "offset_intervals": 2,
-        "gap_max_minus_official_interval_pct": 0.7391536652104687,
+        "gap_max_minus_official_interval_pct": 0.739153665210447,
         "candidate_explanation": "unexplained by proxy error",
         "p_4cp_identified_proxy": 0.9395
       },
@@ -155,7 +155,7 @@
         "official_label": "7/13/2020 16:45",
         "proxy_selected_local_end": "2020-07-13 17:00",
         "offset_intervals": 1,
-        "gap_max_minus_official_interval_pct": 0.133800583487307,
+        "gap_max_minus_official_interval_pct": 0.13380058348728743,
         "candidate_explanation": "within twice the proxy error SD at official intervals",
         "p_4cp_identified_proxy": 0.9245
       },
@@ -165,7 +165,7 @@
         "official_label": "6/18/2026 17:00",
         "proxy_selected_local_end": "2026-06-18 16:45",
         "offset_intervals": -1,
-        "gap_max_minus_official_interval_pct": 0.013282565137591587,
+        "gap_max_minus_official_interval_pct": 0.013282565137609132,
         "candidate_explanation": "within twice the proxy error SD at official intervals",
         "p_4cp_identified_proxy": 0.528
       }
@@ -180,7 +180,7 @@
       "rel_sd": 0.00130704058330202,
       "phi": 0.9606427231917789,
       "nu": 3.0,
-      "hourly_lag1": 0.8965889721651823,
+      "hourly_lag1": 0.8965889721651824,
       "n_official": 33
     }
   }
