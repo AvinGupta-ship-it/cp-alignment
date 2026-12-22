@@ -40,8 +40,10 @@ def write_sidecar(
     inputs: Iterable[Path],
     outputs: Iterable[Path],
     results: dict[str, Any],
+    name: str = "summary.json",
 ) -> Path:
-    """Write ``summary.json`` with everything needed to audit and rerun the experiment."""
+    """Write ``name`` (default ``summary.json``) with everything needed to audit and rerun the
+    experiment."""
     record = {
         "experiment": experiment,
         "created_utc": datetime.now(UTC).isoformat(timespec="seconds"),
@@ -51,6 +53,6 @@ def write_sidecar(
         "outputs": {p.relative_to(root).as_posix(): sha256(p) for p in outputs},
         "results": results,
     }
-    path = out_dir / "summary.json"
+    path = out_dir / name
     path.write_text(json.dumps(record, indent=2, default=str) + "\n", encoding="utf-8")
     return path
