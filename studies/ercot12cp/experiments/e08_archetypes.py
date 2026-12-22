@@ -35,7 +35,7 @@ from __future__ import annotations
 
 import argparse
 import multiprocessing as mp
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 
 import numpy as np
@@ -208,6 +208,9 @@ ARCHETYPES = [
         "th",
     ),
 ]
+ARCHETYPES += [
+    replace(ARCHETYPES[-1], name=f"A5-b{b}", alert_budget=b) for b in (20, 40)
+]  # the mixed site with looser alert budgets
 
 
 def axis() -> pd.DatetimeIndex:
