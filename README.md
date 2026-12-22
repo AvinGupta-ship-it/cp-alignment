@@ -67,6 +67,7 @@ python studies/ercot12cp/experiments/e11_break_even.py --root .
 python studies/ercot12cp/experiments/e12_demand_management_service.py --root .
 python studies/ercot12cp/experiments/e13_aggregate_displacement.py --root .
 python studies/ercot12cp/experiments/e14_stress_alignment.py --root .
+python studies/ercot12cp/experiments/e16_design_comparison.py --root .
 python studies/ercot12cp/experiments/e17_incidence.py --root .
 python studies/ercot12cp/experiments/e18_limits_controls.py --root .
 ```
