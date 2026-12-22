@@ -30,7 +30,7 @@ SHA-256 digests in `data/raw/MANIFEST.jsonl`:
 
 ```bash
 python -m cpflex.data.acquire R-01 R-03 R-04 R-06 R-15 DS-01 DS-02 DS-03 DS-04 DS-05 \
-    DS-07 DS-11 DS-12 DS-14 --root .
+    DS-07 DS-08 DS-11 DS-12 DS-14 --root .
 ```
 
 Harmonized tables (UTC interval starts, average MW) are then built under `data/interim/`:
@@ -48,6 +48,7 @@ pytest packages/cpflex/tests
 python studies/ercot12cp/checks/component_a_reproduction.py --root .
 python studies/ercot12cp/experiments/e01_official_4cp_reproduction.py --root .
 python studies/ercot12cp/experiments/e02_event_catalog.py --root .
+python studies/ercot12cp/experiments/e03_stress_coincidence.py --root .
 ```
 
 Validation outputs are written to `results/validation/`; each experiment writes its tables and a `summary.json` run record (configuration, code version, input and output digests) to `results/<experiment>/`.

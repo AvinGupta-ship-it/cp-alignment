@@ -34,6 +34,7 @@ Companion to `RESEARCH_MANUAL.md` §4 and §10.
 - **Dependent variables.** For each indicator s: share of peak windows flagged; median rank of the peak window in the month's s-distribution; hours between the gross-load peak and the month's net-load peak.
 - **Comparisons.** 4CP vs 12CP summer months; 12CP non-summer months by season.
 - **Outputs.** Table S3; Fig. 2 panel.
+- **Deviation recorded at execution.** Temperature is weighted by annual native-load shares of the eight weather zones rather than by population, which would need county population data outside the acquired set. The emergency-notice indicator awaits DS-09 and is not reported. After the December 2025 real-time co-optimization launch the ORDC reserve adder is no longer published, so the adder indicator then reflects reliability deployment adders only.
 
 ### E04 — Overview arithmetic and revenue-neutral rate ratios
 - **Question.** Verify the overview's illustrative arithmetic and estimate ρ_R(y).
