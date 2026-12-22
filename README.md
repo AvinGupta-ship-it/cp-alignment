@@ -62,6 +62,7 @@ python studies/ercot12cp/experiments/e05_llmbd_regimes.py --root .
 python studies/ercot12cp/experiments/e06_forecast_skill.py --root .
 python studies/ercot12cp/experiments/e07_attainability.py --root .
 python studies/ercot12cp/experiments/e08_archetypes.py --root .
+python studies/ercot12cp/experiments/e10_deferral_rebound.py --root .
 ```
 
 Validation outputs are written to `results/validation/`; each experiment writes its tables and a `summary.json` run record (configuration, code version, input and output digests) to `results/<experiment>/`.
