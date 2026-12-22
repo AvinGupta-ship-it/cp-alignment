@@ -38,3 +38,18 @@ def test_load_weighted_temperature_uses_load_shares():
     assert np.allclose(lw.to_numpy(), expected)
     temps.loc[idx[0], "COAST"] = np.nan  # 30 % of weight missing: below the 90 % coverage rule
     assert np.isnan(load_weighted_temperature(temps, native).iloc[0])
+
+
+def test_emergency_flag_marks_local_windows():
+    from cpflex.events.stress import emergency_flag
+
+    idx = pd.date_range("2023-08-26 00:00", "2023-08-28 00:00", freq="15min", tz="UTC")
+    periods = pd.DataFrame(
+        {"date": ["2023-08-26"], "start_local": ["15:00"], "end_local": ["21:00"]}
+    )
+    f = emergency_flag(idx, periods)
+    local = idx.tz_convert("America/Chicago")
+    sel = (local.day == 26) & (local.hour >= 15) & (local.hour < 21)
+    assert f.sum() == 24 and f[sel].all()
+    whole = pd.DataFrame({"date": ["2023-08-27"], "start_local": ["00:00"], "end_local": ["24:00"]})
+    assert emergency_flag(idx, whole).sum() == int((local.day == 27).sum())

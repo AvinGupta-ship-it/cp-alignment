@@ -10,7 +10,8 @@ is never treated as a reliability outcome.
 - ``s_temp``: load-weighted temperature beyond the 2nd or 98th percentile of the hourly
   distribution for the same calendar month over all years.
 
-The emergency-notice indicator requires the ERCOT notice archive (DS-09) and is not built here.
+- ``s_emergency`` (``emergency_flag``): ERCOT conservation requests and emergency operations,
+  from the compiled DS-09 period table.
 """
 
 from __future__ import annotations
@@ -104,3 +105,21 @@ def window_percentile(month_values: pd.Series, window_value: float) -> float:
     if v.size == 0 or not np.isfinite(window_value):
         return float("nan")
     return float(np.mean(v >= window_value) * 100.0)
+
+
+def emergency_flag(index: pd.DatetimeIndex, periods: pd.DataFrame) -> pd.Series:
+    """Conservation-request and emergency-operations intervals (DS-09).
+
+    ``periods`` has columns date, start_local and end_local (HH:MM, end exclusive; 24:00 for
+    the end of the day), all in local time.
+    """
+    local = index.tz_convert(TZ)
+    day = local.tz_localize(None).normalize()
+    minutes = local.hour * 60 + local.minute
+    flag = np.zeros(len(index), dtype=bool)
+    for row in periods.itertuples():
+        d = pd.Timestamp(row.date)
+        h0, m0 = (int(x) for x in str(row.start_local).split(":"))
+        h1, m1 = (int(x) for x in str(row.end_local).split(":"))
+        flag |= (day == d) & (minutes >= h0 * 60 + m0) & (minutes < h1 * 60 + m1)
+    return pd.Series(flag, index=index, name="s_emergency")
