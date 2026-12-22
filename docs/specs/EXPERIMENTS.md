@@ -58,6 +58,7 @@ Companion to `RESEARCH_MANUAL.md` §4 and §10.
 - **Partitions.** Rolling origin, test years 2018–2026; extreme months included in tests and also reported separately.
 - **Decision.** Component C acceptance criteria; model selection by economic value in E07 among models not significantly worse on Brier score.
 - **Outputs.** Fig. 3 panel, Tables S6–S7, reliability diagrams.
+- **Deviation recorded at execution.** The truth is the Component B 15-minute demand series and the month-peak windows selected from it. An alert is one hour of curtailment on the operating day; thresholds are set on the training years to give the budgeted alerted hours per month on average, and the realized test-year rate is reported. The day-ahead variant (15:00 on D−1) uses the EIA-930 forecast for D−1, because the ERCOT seven-day forecast archive (DS-13) needs registered API access; it is labeled pseudo-real-time. M3 is not yet fitted. Recalibration is isotonic, fitted only on out-of-sample predictions of earlier test years (none for 2018).
 
 ### E07 — Information attainability α
 - **Question.** What share of perfect-foresight value can be attained with public information, by rule and month?
