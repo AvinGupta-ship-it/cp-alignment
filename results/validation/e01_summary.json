@@ -6,9 +6,9 @@
     "exact_rate": 0.8484848484848485,
     "within_1_rate": 0.9090909090909091,
     "same_day_rate": 0.9696969696969697,
-    "median_abs_pct_error_at_official": 0.015580020056060724,
-    "mean_pct_error_at_official": -0.048726805678988884,
-    "sd_mw_error_at_official": 88.88333313669632,
+    "median_abs_pct_error_at_official": 0.015580020056039387,
+    "mean_pct_error_at_official": -0.04872680567898686,
+    "sd_mw_error_at_official": 88.88333313669462,
     "years": [
       2015,
       2016,
@@ -27,9 +27,9 @@
     "exact_rate": 0.8461538461538461,
     "within_1_rate": 0.8717948717948718,
     "same_day_rate": 0.8974358974358975,
-    "median_abs_pct_error_at_official": 0.9569695702170891,
-    "mean_pct_error_at_official": -0.8795430735781903,
-    "sd_mw_error_at_official": 316.5423893298842,
+    "median_abs_pct_error_at_official": 0.9569695702171002,
+    "mean_pct_error_at_official": -0.8795430735781895,
+    "sd_mw_error_at_official": 316.5423893298834,
     "years": [
       2007,
       2008,
@@ -50,7 +50,7 @@
     "exact_at_least_0.75": true,
     "median_abs_pct_error_at_most_0.5": true
   },
-  "proxy_error_sd_pct_at_official": 0.1307040710803766,
+  "proxy_error_sd_pct_at_official": 0.1307040710803741,
   "misses_confirmatory": [
     {
       "year": 2016,
@@ -67,7 +67,7 @@
       "official_label": "9/19/2016 16:15",
       "proxy_selected_local_end": "2016-09-19 16:45",
       "offset_intervals": 2,
-      "gap_max_minus_official_interval_pct": 0.7391536652104687,
+      "gap_max_minus_official_interval_pct": 0.739153665210447,
       "candidate_explanation": "unexplained by proxy error"
     },
     {
@@ -85,7 +85,7 @@
       "official_label": "7/13/2020 16:45",
       "proxy_selected_local_end": "2020-07-13 17:00",
       "offset_intervals": 1,
-      "gap_max_minus_official_interval_pct": 0.133800583487307,
+      "gap_max_minus_official_interval_pct": 0.13380058348728743,
       "candidate_explanation": "within twice the proxy error SD at official intervals"
     },
     {
@@ -94,18 +94,18 @@
       "official_label": "6/18/2026 17:00",
       "proxy_selected_local_end": "2026-06-18 16:45",
       "offset_intervals": -1,
-      "gap_max_minus_official_interval_pct": 0.013282565137591587,
+      "gap_max_minus_official_interval_pct": 0.013282565137609132,
       "candidate_explanation": "within twice the proxy error SD at official intervals"
     }
   ],
   "native_load_cross_check_2016_on": {
     "mean_diff_pct_by_half": {
-      "even_months": 0.028802478022030644,
-      "odd_months": 0.03430375181965407
+      "even_months": 0.028802478022030634,
+      "odd_months": 0.034303751819654046
     },
     "rmse_mw_median_by_half": {
-      "even_months": 25.989918644613606,
-      "odd_months": 24.79332509211495
+      "even_months": 25.98991864461361,
+      "odd_months": 24.793325092114895
     }
   },
   "not_yet_available": [
