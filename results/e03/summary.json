@@ -1,0 +1,118 @@
+{
+  "experiment": "E03",
+  "created_utc": "2026-12-22T04:13:26+00:00",
+  "code": {
+    "commit": "b013dd7f3702087111743b9a8952fd3cd08f8d40",
+    "dirty": false
+  },
+  "config": {
+    "top_share": 0.01,
+    "price_threshold": 1000.0,
+    "temp_tails": [
+      0.02,
+      0.98
+    ]
+  },
+  "inputs": {
+    "data/interim/ercot/fuel_mix_15min.parquet": "1f2318da9a0cb231fa87616ce008fceaf932fa0dce2f874ca72eb77c75cbd913",
+    "data/interim/eia/eia930_ercot_hourly.parquet": "54daf2bf9871707a6681478f28edc8a41aac6e61e9c05f46401355047c3e07d8",
+    "data/interim/ercot/native_load_hourly.parquet": "bc9b8cb210078540813d782155e200d8ce96ade99b22dffa58dad15313cbc08a",
+    "data/interim/ercot/rt_hub_prices_15min.parquet": "763c6a45cae572c1e30f1940fd3c30b3a2dd12015a87652d529458a8b4306a8e",
+    "data/interim/ercot/rt_price_adders_15min.parquet": "8712ab2e0c6c794f5efe313b55dc942374b6b016227988dfb41cf3256e51bd90",
+    "data/interim/noaa/zone_temperature_hourly.parquet": "5eaad43235f18e6de8cbb6591ddf26eb400b52e6a53d27239bd90d044b2174e2",
+    "data/processed/event_catalog_12cp.parquet": "0d8a80e844e729264ae6556b83b6e3915dedc7aade8f2fd1be40a4f1a8c4029d"
+  },
+  "outputs": {
+    "results/e03/stress_coincidence.csv": "f81adf48689708228ed4b6e5ae6f6cdd98ba7c1969ba8005681eb5d2e98fcfd0"
+  },
+  "results": {
+    "sample": "12CP periods ending 2016-2026 (eligible, interchange-adjusted); 4CP 2016-2026",
+    "4CP_summer": {
+      "n": 44,
+      "share_s_gross": 0.6363636363636364,
+      "share_s_net": 0.3181818181818182,
+      "share_s_adder": 0.6136363636363636,
+      "share_s_price": 0.11363636363636363,
+      "share_s_temp": 0.4318181818181818,
+      "median_demand_mw_top_pct": 0.034722222222222224,
+      "median_net_load_mw_top_pct": 4.351478494623656,
+      "median_price_top_pct": 8.34005376344086,
+      "median_adder_max_top_pct": 11.634184587813621,
+      "median_temp_abs_anomaly_top_pct": 1.2872516556291391,
+      "median_hours_gross_to_net_peak": -0.375,
+      "share_net_peak_same_day": 0.3181818181818182
+    },
+    "12CP_summer": {
+      "n": 39,
+      "share_s_gross": 0.6153846153846154,
+      "share_s_net": 0.358974358974359,
+      "share_s_adder": 0.6410256410256411,
+      "share_s_price": 0.10256410256410256,
+      "share_s_temp": 0.41025641025641024,
+      "median_demand_mw_top_pct": 0.034722222222222224,
+      "median_net_load_mw_top_pct": 5.208333333333334,
+      "median_price_top_pct": 9.206989247311828,
+      "median_adder_max_top_pct": 12.029569892473118,
+      "median_temp_abs_anomaly_top_pct": 1.1111111111111112,
+      "median_hours_gross_to_net_peak": 3.0,
+      "share_net_peak_same_day": 0.3333333333333333
+    },
+    "12CP_fall": {
+      "n": 21,
+      "share_s_gross": 0.0,
+      "share_s_net": 0.0,
+      "share_s_adder": 0.42857142857142855,
+      "share_s_price": 0.0,
+      "share_s_temp": 0.8571428571428571,
+      "median_demand_mw_top_pct": 0.03360215053763441,
+      "median_net_load_mw_top_pct": 4.099462365591398,
+      "median_price_top_pct": 9.396671289875174,
+      "median_adder_max_top_pct": 100.0,
+      "median_temp_abs_anomaly_top_pct": 2.912621359223301,
+      "median_hours_gross_to_net_peak": 23.25,
+      "share_net_peak_same_day": 0.23809523809523808
+    },
+    "12CP_winter": {
+      "n": 31,
+      "share_s_gross": 0.0,
+      "share_s_net": 0.16129032258064516,
+      "share_s_adder": 0.45161290322580644,
+      "share_s_price": 0.06451612903225806,
+      "share_s_temp": 0.45161290322580644,
+      "median_demand_mw_top_pct": 0.03360215053763441,
+      "median_net_load_mw_top_pct": 0.10080645161290322,
+      "median_price_top_pct": 4.603494623655914,
+      "median_adder_max_top_pct": 100.0,
+      "median_temp_abs_anomaly_top_pct": 1.1904761904761905,
+      "median_hours_gross_to_net_peak": 0.0,
+      "share_net_peak_same_day": 0.5806451612903226
+    },
+    "12CP_spring": {
+      "n": 32,
+      "share_s_gross": 0.0,
+      "share_s_net": 0.0,
+      "share_s_adder": 0.5625,
+      "share_s_price": 0.03125,
+      "share_s_temp": 0.75,
+      "median_demand_mw_top_pct": 0.033647375504710635,
+      "median_net_load_mw_top_pct": 3.90625,
+      "median_price_top_pct": 6.545138888888889,
+      "median_adder_max_top_pct": 18.24608381935098,
+      "median_temp_abs_anomaly_top_pct": 4.332443404564308,
+      "median_hours_gross_to_net_peak": 0.0,
+      "share_net_peak_same_day": 0.1875
+    },
+    "indicator_base_rates": {
+      "s_gross": 0.010017715208428049,
+      "s_net": 0.010017715208428049,
+      "s_adder": 0.14932509759041812,
+      "s_price": 0.0032268853110090354,
+      "s_temp": 0.03834637151770737
+    },
+    "notes": [
+      "Emergency-notice indicator (DS-09) not built.",
+      "From the real-time co-optimization launch in December 2025 the ORDC reserve adder is no longer published; s_adder then reflects the reliability deployment adder only.",
+      "Temperature is weighted by annual native-load shares of the eight weather zones (preregistered: population weights, which require county population data not in the acquired set)."
+    ]
+  }
+}
