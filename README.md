@@ -33,6 +33,12 @@ python -m cpflex.data.acquire R-01 R-03 R-04 R-06 R-15 DS-01 DS-02 DS-03 DS-04 D
     DS-07 DS-08 DS-11 DS-12 DS-14 --root .
 ```
 
+ERCOT's seven-day load forecast archive (DS-13) is served by the ERCOT Public API, which needs
+a registered account. It is downloaded by the manually triggered workflow
+`.github/workflows/ercot-forecast-archive.yml`, which reads the credentials from the repository
+secrets `ERCOT_API_USERNAME`, `ERCOT_API_PASSWORD` and `ERCOT_API_KEY` and publishes the files as a
+workflow artifact.
+
 Harmonized tables (UTC interval starts, average MW) are then built under `data/interim/`:
 
 ```bash

@@ -1,0 +1,53 @@
+name: ERCOT forecast archive
+
+on:
+  workflow_dispatch:
+    inputs:
+      emil_id:
+        description: "ERCOT report (EMIL id)"
+        default: "np3-565-cd"
+        required: true
+      start:
+        description: "First posting date (YYYY-MM-DD); the API archive begins 2023-12-11"
+        default: "2023-12-11"
+        required: true
+      end:
+        description: "Last posting date (YYYY-MM-DD); empty means today"
+        default: ""
+        required: false
+      cuts:
+        description: "Local cut times; the latest posting at or before each is kept"
+        default: "08:45,14:45"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install requests
+        run: python -m pip install --quiet "requests>=2.32"
+      - name: Download archived postings
+        env:
+          ERCOT_API_USERNAME: ${{ secrets.ERCOT_API_USERNAME }}
+          ERCOT_API_PASSWORD: ${{ secrets.ERCOT_API_PASSWORD }}
+          ERCOT_API_KEY: ${{ secrets.ERCOT_API_KEY }}
+        run: >
+          python packages/cpflex/src/cpflex/data/ercot_api.py
+          --emil-id "${{ inputs.emil_id }}"
+          --start "${{ inputs.start }}"
+          --end "${{ inputs.end }}"
+          --cuts "${{ inputs.cuts }}"
+          --out archive
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ercot-archive-${{ inputs.emil_id }}
+          path: archive/
+          retention-days: 30

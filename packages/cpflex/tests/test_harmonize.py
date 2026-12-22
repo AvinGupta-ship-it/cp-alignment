@@ -122,3 +122,14 @@ def test_system_demand_arithmetic_and_short_gap_interpolation():
     assert out["interchange_mw"].iloc[4] == pytest.approx(200.0)
     assert out["interchange_interpolated"].iloc[4:8].all()
     assert not out["interchange_interpolated"].iloc[:4].any()
+
+
+def test_ercot_api_posting_selection():
+    from cpflex.data.ercot_api import select_postings
+
+    archives = [
+        {"docId": h, "postDatetime": f"2024-07-01T{h:02d}:31:00", "friendlyName": "x"}
+        for h in range(24)
+    ]
+    chosen = {r["docId"]: r["cuts"] for r in select_postings(archives, ["08:45", "14:45"])}
+    assert chosen == {"8": ["2024-07-01T08:45"], "14": ["2024-07-01T14:45"]}
