@@ -41,6 +41,7 @@ Companion to `RESEARCH_MANUAL.md` §4 and §10.
 - **Procedure.** (a) 100 MW constant load: charges at R = $66.76 under 4CP and 12CP (fixed rate); per-interval values R/4 and R/12; (b) ρ_R(y) = ERCOT 4CP(y) / ERCOT 12CP(y), no response, no LLMBD; with proxy-error intervals; with response add-back bounds; (c) the same with illustrative LLMBD adjustments A ∈ {0, 1, 5, 10} GW.
 - **Decision.** H1a exact; H1b per manual §4.
 - **Outputs.** Table 1; Fig. 1 panel.
+- **Deviation recorded at execution.** Year-specific response add-back bounds are not yet compiled (Component F); the published 2025 peak-day estimates (1,501 MW of 4CP reduction; 4,652 MW including crypto-mining reduction) are applied to every year as a sensitivity, added to the four 4CP intervals and the four summer 12CP windows. Months without interchange data use the larger error scale observed for that series in E01.
 
 ### E05 — LLMBD regime analysis
 - **Question.** Verify P2 and P2′ on archetype profiles and quantify the remaining incentive for covered loads.
