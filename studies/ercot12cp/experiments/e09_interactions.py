@@ -47,6 +47,7 @@ from __future__ import annotations
 import argparse
 import copy
 import multiprocessing as mp
+import pickle
 from dataclasses import replace
 from pathlib import Path
 
@@ -68,7 +69,7 @@ from cpflex.decide.simulate import (
     run_lost,
 )
 from cpflex.events.proxy import composite_demand, system_demand
-from cpflex.provenance import write_sidecar
+from cpflex.provenance import code_version, write_sidecar
 
 TZ = "America/Chicago"
 DELTA_H = 0.25
@@ -116,6 +117,16 @@ def scaled_forecast(eia: pd.DataFrame, skill: float) -> pd.DataFrame:
     ok = (d > 0) & (f > 0)
     out.loc[ok, "demand_forecast_mw"] = d[ok] * (f[ok] / d[ok]) ** skill
     return out
+
+
+def cached(name: str, fn, arg):  # type: ignore[no-untyped-def]
+    """Return fn(arg), stored under the run's cache directory (local files, not results)."""
+    path = _C["cache_dir"] / f"{name}.pkl"
+    if path.exists():
+        return pickle.loads(path.read_bytes())
+    value = fn(arg)
+    path.write_bytes(pickle.dumps(value))
+    return value
 
 
 def info_level(skill: float) -> dict[str, np.ndarray]:
@@ -454,8 +465,20 @@ def main(argv: list[str] | None = None) -> int:
         for rname, (_, k, n) in RULES.items()
     }
     others = [s for s in SKILL_LEVELS if s != 1.0]
+    # work is cached per code version so an interrupted run resumes where it stopped
+    cache = root / "data/model/e09_cache" / code_version(root)["commit"][:12]
+    cache = cache / ("smoke" if args.smoke else "full")
+    cache.mkdir(parents=True, exist_ok=True)
+
+    _C["cache_dir"] = cache
     with mp.get_context("fork").Pool(2) as pool:
-        level_out = dict(zip(others, pool.map(info_level, others), strict=True))
+        level_out = dict(
+            zip(
+                others,
+                pool.starmap(cached, [(f"skill_{s}", info_level, s) for s in others]),
+                strict=True,
+            )
+        )
     level_out[1.0] = {
         r: (infos[r].pi_my * n * k * DELTA_H / RATE_2026).astype(np.float32)
         for r, (_, k, n) in RULES.items()
@@ -507,45 +530,49 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     # verification of the surrogate against E-RH (deferrable) and the P6 rule (interruptible)
-    rng = np.random.default_rng(SEED)
-    vi = list(TEST_YEARS).index(VERIFY_YEAR)
-    lo_v, hi_v = year_slices[vi]
-    ver = []
-    for rname, info in infos.items():
-        sub = copy.copy(info)
-        sub.blocks = [blk for blk in info.blocks if lo_v <= blk[0] < hi_v]
-        sub.month_slices = {k: v for k, v in info.month_slices.items() if k[0] == VERIFY_YEAR}
-        for aname in ("A2", "A3-24h", "A4"):
-            for _ in range(VERIFY_POINTS):
-                u = rng.random(len(FACTORS))
-                x = dict(zip(FACTORS, scale(u), strict=True))
-                x["skill"] = 1.0
-                x["phi_p"] = float(round(x["phi_p"]))
-                if aname == "A4":
-                    x["deadline_h"] = 0.0
-                elif x["deadline_h"] < 1.0:
-                    x["deadline_h"] = 1.0 + 71.0 * rng.random()
-                ux = (np.array([x[f] for f in FACTORS]) - scale(np.zeros(6))) / (
-                    scale(np.ones(6)) - scale(np.zeros(6))
-                )
-                arch = replace(
-                    base[aname],
-                    deadline_h=x["deadline_h"],
-                    kappa=x["kappa"],
-                    v=10.0 ** x["v_log10"],
-                    policy="rh" if aname != "A4" else "my",
-                )
-                l0 = profile(aname, x["load_factor"])
-                exposed = x["phi_p"] == 1.0
-                runner = run_deferral if aname != "A4" else run_lost
-                xx, yy, zz, _ = runner(arch, sub, l0, exposed, False, arch.v)
-                rows_l = month_ledgers(arch, sub, l0, xx, yy, zz, exposed, arch.v)
-                exact = float(sum(r["net"] for r in rows_l))
-                sur = year_output(base[aname], rname, ux, vi)[0]
-                ver.append(
-                    {"rule": rname, "archetype": aname, **x, "e_rh": exact, "surrogate": sur}
-                )
-                print("verify", rname, aname, round(exact), round(sur), flush=True)
+    def verification(_: object) -> list[dict]:
+        rng = np.random.default_rng(SEED)
+        vi = list(TEST_YEARS).index(VERIFY_YEAR)
+        lo_v, hi_v = year_slices[vi]
+        ver = []
+        for rname, info in infos.items():
+            sub = copy.copy(info)
+            sub.blocks = [blk for blk in info.blocks if lo_v <= blk[0] < hi_v]
+            sub.month_slices = {k: v for k, v in info.month_slices.items() if k[0] == VERIFY_YEAR}
+            for aname in ("A2", "A3-24h", "A4"):
+                for _ in range(VERIFY_POINTS):
+                    u = rng.random(len(FACTORS))
+                    x = dict(zip(FACTORS, scale(u), strict=True))
+                    x["skill"] = 1.0
+                    x["phi_p"] = float(round(x["phi_p"]))
+                    if aname == "A4":
+                        x["deadline_h"] = 0.0
+                    elif x["deadline_h"] < 1.0:
+                        x["deadline_h"] = 1.0 + 71.0 * rng.random()
+                    ux = (np.array([x[f] for f in FACTORS]) - scale(np.zeros(6))) / (
+                        scale(np.ones(6)) - scale(np.zeros(6))
+                    )
+                    arch = replace(
+                        base[aname],
+                        deadline_h=x["deadline_h"],
+                        kappa=x["kappa"],
+                        v=10.0 ** x["v_log10"],
+                        policy="rh" if aname != "A4" else "my",
+                    )
+                    l0 = profile(aname, x["load_factor"])
+                    exposed = x["phi_p"] == 1.0
+                    runner = run_deferral if aname != "A4" else run_lost
+                    xx, yy, zz, _ = runner(arch, sub, l0, exposed, False, arch.v)
+                    rows_l = month_ledgers(arch, sub, l0, xx, yy, zz, exposed, arch.v)
+                    exact = float(sum(r["net"] for r in rows_l))
+                    sur = year_output(base[aname], rname, ux, vi)[0]
+                    ver.append(
+                        {"rule": rname, "archetype": aname, **x, "e_rh": exact, "surrogate": sur}
+                    )
+                    print("verify", rname, aname, round(exact), round(sur), flush=True)
+        return ver
+
+    ver = cached("verification", verification, None)
     ver = pd.DataFrame(ver)
     rho = float(spearmanr(ver["e_rh"], ver["surrogate"]).statistic)
     rel = (ver["surrogate"] - ver["e_rh"]).abs() / np.maximum(ver["e_rh"].abs(), 1_000.0)
@@ -553,7 +580,7 @@ def main(argv: list[str] | None = None) -> int:
 
     tasks = [(a, r) for a in ARCHS for r in RULES]
     with mp.get_context("fork").Pool(2) as pool:
-        res = pool.map(task, tasks)
+        res = pool.starmap(cached, [(f"task_{a}_{r}", task, (a, r)) for a, r in tasks])
     surface = pd.DataFrame([row for r in res for row in r["rows"]])
     out = root / ("results/e09_smoke" if args.smoke else "results/e09")
     out.mkdir(parents=True, exist_ok=True)
