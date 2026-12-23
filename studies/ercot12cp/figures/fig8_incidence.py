@@ -24,6 +24,25 @@ import pandas as pd
 from common import FULL_WIDTH, OKABE_ITO, RULE_COLORS, panel_label, save
 
 H_GW = 10.0
+ACRONYMS = {
+    "Aep": "AEP",
+    "Cps": "CPS",
+    "Llc": "LLC",
+    "Co Op": "Co-op",
+    "Centerpoint": "CenterPoint",
+    "City Of": "City of",
+}
+
+
+def short_name(raw: str) -> str:
+    """Readable DSP name: drop the TDSP tag, any d/b/a clause, and corporate suffixes."""
+    name = raw.replace(" (TDSP)", "").split(" DBA ")[0].split(" ACTING ")[0]
+    name = name.title()
+    for k, v in ACRONYMS.items():
+        name = name.replace(k, v)
+    for suffix in (" Company LLC", " LLC", " Inc", " Company", " Services", " Electric"):
+        name = name.removesuffix(suffix)
+    return name
 
 
 def main(root: Path) -> list[Path]:
@@ -32,7 +51,7 @@ def main(root: Path) -> list[Path]:
     dsp = pd.read_csv(root / "results/e17/dsp_shares.csv")
 
     fig = plt.figure(figsize=(FULL_WIDTH, 4.8))
-    gs = fig.add_gridspec(2, 2, width_ratios=[1.0, 1.0], hspace=0.75, wspace=1.0)
+    gs = fig.add_gridspec(2, 2, width_ratios=[1.0, 1.0], hspace=0.75, wspace=0.85)
 
     ax = fig.add_subplot(gs[0, 0])
     flat = s17[s17["entity"] == "flat_100mw"]
@@ -52,9 +71,10 @@ def main(root: Path) -> list[Path]:
             )
     ax.set_xlabel("Period (year p)")
     ax.set_ylabel("Flat 100 MW charge (M USD/yr)")
-    ax.set_ylim(5.0, 10.2)
-    ax.set_title("A steady load pays more under 12CP")
-    ax.legend(loc="lower left", fontsize=5.3, ncol=2, columnspacing=0.8)
+    ax.set_ylim(3.4, 10.4)
+    ax.set_yticks([4, 6, 8, 10])
+    ax.set_title("Flat 100 MW load")
+    ax.legend(loc="lower left", fontsize=5.3, ncol=2, columnspacing=0.8, frameon=False)
     panel_label(ax, "a")
 
     ax = fig.add_subplot(gs[1, 0])
@@ -93,13 +113,23 @@ def main(root: Path) -> list[Path]:
         ax.bar(x, vals, bottom=bottom, color=colors[key], width=0.6, label=labels[key])
         bottom += vals
     for i, v in enumerate(parts["covered"]):
-        ax.text(i, 101, f"{v * 100:.1f} %", ha="center", fontsize=5.6, color=OKABE_ITO["green"])
+        ax.text(
+            i,
+            bottom[i] - v * 50,
+            f"{v * 100:.1f}",
+            ha="center",
+            va="center",
+            fontsize=5.6,
+            color="white",
+        )
     ax.set_xticks(x, [c[2] for c in cases], fontsize=6)
-    ax.set_ylim(60, 128)
-    ax.set_yticks([60, 70, 80, 90, 100])
+    ax.set_ylim(0, 132)
+    ax.set_yticks([0, 25, 50, 75, 100])
     ax.set_ylabel("Share of TCOS (%)")
     ax.set_title("Shares with 10 GW of new covered loads")
-    ax.legend(loc="upper center", ncol=2, fontsize=5.3, columnspacing=0.8, handlelength=1.0)
+    ax.legend(
+        loc="upper center", ncol=2, fontsize=5.3, columnspacing=0.8, handlelength=1.0, frameon=False
+    )
     panel_label(ax, "b")
 
     ax = fig.add_subplot(gs[:, 1])
@@ -117,14 +147,14 @@ def main(root: Path) -> list[Path]:
     )
     ax.axvline(0, color=OKABE_ITO["black"], lw=0.6)
     names = [
-        f"{n.replace(' (TDSP)', '').title()[:24]} ({s4 * 100:.1f} %)"
+        f"{short_name(n)} ({s4 * 100:.1f} %)"
         for n, s4 in zip(d["name"], d["share_4cp"], strict=True)
     ]
     ax.set_yticks(y, names, fontsize=5.6)
     ax.set_xlabel("12CP share minus 4CP share (pp)")
     ax.set_title(f"DSP shares, {latest}\n(published 4CP share in brackets)")
-    ax.legend(loc="lower left", fontsize=5.8)
-    panel_label(ax, "c", dx=-125)
+    ax.legend(loc="lower right", fontsize=5.8, frameon=False)
+    panel_label(ax, "c", dx=-118)
     return save(fig, root, "fig8_incidence")
 
 

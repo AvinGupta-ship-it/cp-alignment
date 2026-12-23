@@ -1,0 +1,337 @@
+key,value,source,field
+alignCoveredEmergencyHi,15,results/e14/table_s14.csv,"max A over covered A1,A2,A3,A5, s_emergency"
+alignCoveredEmergencyLo,11,results/e14/table_s14.csv,"min A over covered A1,A2,A3,A5, s_emergency"
+alignCoveredGrossHi,53,results/e14/table_s14.csv,"max A over covered A1,A2,A3,A5, s_gross"
+alignCoveredGrossLo,36,results/e14/table_s14.csv,"min A over covered A1,A2,A3,A5, s_gross"
+alignFourAdder,2.4,results/e14/table_s14.csv,"A[4CP/interruptible,s_adder]"
+alignFourEmergency,3.1,results/e14/table_s14.csv,"A[4CP/interruptible,s_emergency]"
+alignFourGross,16.5,results/e14/table_s14.csv,"A[4CP/interruptible,s_gross]"
+alignFourNet,8.9,results/e14/table_s14.csv,"A[4CP/interruptible,s_net]"
+alignFourPrice,3.2,results/e14/table_s14.csv,"A[4CP/interruptible,s_price]"
+alignFourTemp,2.7,results/e14/table_s14.csv,"A[4CP/interruptible,s_temp]"
+alignReboundAdder,1.2,results/e14/table_s14.csv,"A[12CP/deferrable_rebound,s_adder]"
+alignReboundEmergency,2.6,results/e14/table_s14.csv,"A[12CP/deferrable_rebound,s_emergency]"
+alignReboundGross,1.0,results/e14/table_s14.csv,"A[12CP/deferrable_rebound,s_gross]"
+alignReboundNet,1.9,results/e14/table_s14.csv,"A[12CP/deferrable_rebound,s_net]"
+alignReboundPrice,2.6,results/e14/table_s14.csv,"A[12CP/deferrable_rebound,s_price]"
+alignReboundTemp,1.1,results/e14/table_s14.csv,"A[12CP/deferrable_rebound,s_temp]"
+alignTwelveAdder,2.6,results/e14/table_s14.csv,"A[12CP/interruptible,s_adder]"
+alignTwelveEmergency,6.3,results/e14/table_s14.csv,"A[12CP/interruptible,s_emergency]"
+alignTwelveGross,15.5,results/e14/table_s14.csv,"A[12CP/interruptible,s_gross]"
+alignTwelveNet,7.2,results/e14/table_s14.csv,"A[12CP/interruptible,s_net]"
+alignTwelvePrice,5.9,results/e14/table_s14.csv,"A[12CP/interruptible,s_price]"
+alignTwelveTemp,7.0,results/e14/table_s14.csv,"A[12CP/interruptible,s_temp]"
+allocations,182,results/e17/summary.json,h7a/allocations
+alphaFourExposedFiveThousand,0.29,results/e07/table_s8.csv,"alpha_4 (eia930_full, common, even, exposed, v=5000)"
+alphaFourExposedFiveThousandHi,0.50,results/e07/table_s8.csv,"alpha_4_hi90 (eia930_full, common, even, exposed, v=5000)"
+alphaFourExposedFiveThousandLo,-0.03,results/e07/table_s8.csv,"alpha_4_lo90 (eia930_full, common, even, exposed, v=5000)"
+alphaFourExposedOne,0.81,results/e07/table_s8.csv,"alpha_4 (eia930_full, common, even, exposed, v=100)"
+alphaFourExposedOneHi,0.89,results/e07/table_s8.csv,"alpha_4_hi90 (eia930_full, common, even, exposed, v=100)"
+alphaFourExposedOneLo,0.63,results/e07/table_s8.csv,"alpha_4_lo90 (eia930_full, common, even, exposed, v=100)"
+alphaFourExposedThousand,0.59,results/e07/table_s8.csv,"alpha_4 (eia930_full, common, even, exposed, v=1000)"
+alphaFourExposedThousandHi,0.78,results/e07/table_s8.csv,"alpha_4_hi90 (eia930_full, common, even, exposed, v=1000)"
+alphaFourExposedThousandLo,0.19,results/e07/table_s8.csv,"alpha_4_lo90 (eia930_full, common, even, exposed, v=1000)"
+alphaFourFiveThousand,-0.00,results/e07/table_s8.csv,"alpha_4 (eia930_full, common, even, hedged, v=5000)"
+alphaFourFiveThousandHi,0.03,results/e07/table_s8.csv,"alpha_4_hi90 (eia930_full, common, even, hedged, v=5000)"
+alphaFourFiveThousandLo,-0.03,results/e07/table_s8.csv,"alpha_4_lo90 (eia930_full, common, even, hedged, v=5000)"
+alphaFourOne,0.65,results/e07/table_s8.csv,"alpha_4 (eia930_full, common, even, hedged, v=100)"
+alphaFourOneHi,0.74,results/e07/table_s8.csv,"alpha_4_hi90 (eia930_full, common, even, hedged, v=100)"
+alphaFourOneLo,0.56,results/e07/table_s8.csv,"alpha_4_lo90 (eia930_full, common, even, hedged, v=100)"
+alphaFourThousand,0.21,results/e07/table_s8.csv,"alpha_4 (eia930_full, common, even, hedged, v=1000)"
+alphaFourThousandHi,0.31,results/e07/table_s8.csv,"alpha_4_hi90 (eia930_full, common, even, hedged, v=1000)"
+alphaFourThousandLo,0.11,results/e07/table_s8.csv,"alpha_4_lo90 (eia930_full, common, even, hedged, v=1000)"
+alphaShoulderExposedFiveThousand,0.00,results/e07/table_s8.csv,"alpha_12_shoulder (eia930_full, common, even, exposed, v=5000)"
+alphaShoulderExposedFiveThousandHi,0.00,results/e07/table_s8.csv,"alpha_12_shoulder_hi90 (eia930_full, common, even, exposed, v=5000)"
+alphaShoulderExposedFiveThousandLo,0.00,results/e07/table_s8.csv,"alpha_12_shoulder_lo90 (eia930_full, common, even, exposed, v=5000)"
+alphaShoulderExposedOne,0.61,results/e07/table_s8.csv,"alpha_12_shoulder (eia930_full, common, even, exposed, v=100)"
+alphaShoulderExposedOneHi,0.67,results/e07/table_s8.csv,"alpha_12_shoulder_hi90 (eia930_full, common, even, exposed, v=100)"
+alphaShoulderExposedOneLo,0.53,results/e07/table_s8.csv,"alpha_12_shoulder_lo90 (eia930_full, common, even, exposed, v=100)"
+alphaShoulderExposedThousand,0.06,results/e07/table_s8.csv,"alpha_12_shoulder (eia930_full, common, even, exposed, v=1000)"
+alphaShoulderExposedThousandHi,0.12,results/e07/table_s8.csv,"alpha_12_shoulder_hi90 (eia930_full, common, even, exposed, v=1000)"
+alphaShoulderExposedThousandLo,0.01,results/e07/table_s8.csv,"alpha_12_shoulder_lo90 (eia930_full, common, even, exposed, v=1000)"
+alphaShoulderFiveThousand,0.00,results/e07/table_s8.csv,"alpha_12_shoulder (eia930_full, common, even, hedged, v=5000)"
+alphaShoulderFiveThousandHi,0.00,results/e07/table_s8.csv,"alpha_12_shoulder_hi90 (eia930_full, common, even, hedged, v=5000)"
+alphaShoulderFiveThousandLo,0.00,results/e07/table_s8.csv,"alpha_12_shoulder_lo90 (eia930_full, common, even, hedged, v=5000)"
+alphaShoulderOne,0.49,results/e07/table_s8.csv,"alpha_12_shoulder (eia930_full, common, even, hedged, v=100)"
+alphaShoulderOneHi,0.58,results/e07/table_s8.csv,"alpha_12_shoulder_hi90 (eia930_full, common, even, hedged, v=100)"
+alphaShoulderOneLo,0.39,results/e07/table_s8.csv,"alpha_12_shoulder_lo90 (eia930_full, common, even, hedged, v=100)"
+alphaShoulderThousand,0.01,results/e07/table_s8.csv,"alpha_12_shoulder (eia930_full, common, even, hedged, v=1000)"
+alphaShoulderThousandHi,0.03,results/e07/table_s8.csv,"alpha_12_shoulder_hi90 (eia930_full, common, even, hedged, v=1000)"
+alphaShoulderThousandLo,-0.01,results/e07/table_s8.csv,"alpha_12_shoulder_lo90 (eia930_full, common, even, hedged, v=1000)"
+alphaSummerExposedFiveThousand,-0.03,results/e07/table_s8.csv,"alpha_12_summer (eia930_full, common, even, exposed, v=5000)"
+alphaSummerExposedFiveThousandHi,0.00,results/e07/table_s8.csv,"alpha_12_summer_hi90 (eia930_full, common, even, exposed, v=5000)"
+alphaSummerExposedFiveThousandLo,-0.07,results/e07/table_s8.csv,"alpha_12_summer_lo90 (eia930_full, common, even, exposed, v=5000)"
+alphaSummerExposedOne,0.75,results/e07/table_s8.csv,"alpha_12_summer (eia930_full, common, even, exposed, v=100)"
+alphaSummerExposedOneHi,0.82,results/e07/table_s8.csv,"alpha_12_summer_hi90 (eia930_full, common, even, exposed, v=100)"
+alphaSummerExposedOneLo,0.65,results/e07/table_s8.csv,"alpha_12_summer_lo90 (eia930_full, common, even, exposed, v=100)"
+alphaSummerExposedThousand,0.20,results/e07/table_s8.csv,"alpha_12_summer (eia930_full, common, even, exposed, v=1000)"
+alphaSummerExposedThousandHi,0.28,results/e07/table_s8.csv,"alpha_12_summer_hi90 (eia930_full, common, even, exposed, v=1000)"
+alphaSummerExposedThousandLo,0.11,results/e07/table_s8.csv,"alpha_12_summer_lo90 (eia930_full, common, even, exposed, v=1000)"
+alphaSummerFiveThousand,0.00,results/e07/table_s8.csv,"alpha_12_summer (eia930_full, common, even, hedged, v=5000)"
+alphaSummerFiveThousandHi,0.00,results/e07/table_s8.csv,"alpha_12_summer_hi90 (eia930_full, common, even, hedged, v=5000)"
+alphaSummerFiveThousandLo,0.00,results/e07/table_s8.csv,"alpha_12_summer_lo90 (eia930_full, common, even, hedged, v=5000)"
+alphaSummerOne,0.52,results/e07/table_s8.csv,"alpha_12_summer (eia930_full, common, even, hedged, v=100)"
+alphaSummerOneHi,0.61,results/e07/table_s8.csv,"alpha_12_summer_hi90 (eia930_full, common, even, hedged, v=100)"
+alphaSummerOneLo,0.44,results/e07/table_s8.csv,"alpha_12_summer_lo90 (eia930_full, common, even, hedged, v=100)"
+alphaSummerThousand,-0.02,results/e07/table_s8.csv,"alpha_12_summer (eia930_full, common, even, hedged, v=1000)"
+alphaSummerThousandHi,0.01,results/e07/table_s8.csv,"alpha_12_summer_hi90 (eia930_full, common, even, hedged, v=1000)"
+alphaSummerThousandLo,-0.04,results/e07/table_s8.csv,"alpha_12_summer_lo90 (eia930_full, common, even, hedged, v=1000)"
+alphaTwelveExposedFiveThousand,0.38,results/e07/table_s8.csv,"alpha_12 (eia930_full, common, even, exposed, v=5000)"
+alphaTwelveExposedFiveThousandHi,0.58,results/e07/table_s8.csv,"alpha_12_hi90 (eia930_full, common, even, exposed, v=5000)"
+alphaTwelveExposedFiveThousandLo,-0.02,results/e07/table_s8.csv,"alpha_12_lo90 (eia930_full, common, even, exposed, v=5000)"
+alphaTwelveExposedOne,0.81,results/e07/table_s8.csv,"alpha_12 (eia930_full, common, even, exposed, v=100)"
+alphaTwelveExposedOneHi,0.89,results/e07/table_s8.csv,"alpha_12_hi90 (eia930_full, common, even, exposed, v=100)"
+alphaTwelveExposedOneLo,0.64,results/e07/table_s8.csv,"alpha_12_lo90 (eia930_full, common, even, exposed, v=100)"
+alphaTwelveExposedThousand,0.55,results/e07/table_s8.csv,"alpha_12 (eia930_full, common, even, exposed, v=1000)"
+alphaTwelveExposedThousandHi,0.76,results/e07/table_s8.csv,"alpha_12_hi90 (eia930_full, common, even, exposed, v=1000)"
+alphaTwelveExposedThousandLo,0.08,results/e07/table_s8.csv,"alpha_12_lo90 (eia930_full, common, even, exposed, v=1000)"
+alphaTwelveFiveThousand,0.00,results/e07/table_s8.csv,"alpha_12 (eia930_full, common, even, hedged, v=5000)"
+alphaTwelveFiveThousandHi,0.00,results/e07/table_s8.csv,"alpha_12_hi90 (eia930_full, common, even, hedged, v=5000)"
+alphaTwelveFiveThousandLo,0.00,results/e07/table_s8.csv,"alpha_12_lo90 (eia930_full, common, even, hedged, v=5000)"
+alphaTwelveOne,0.44,results/e07/table_s8.csv,"alpha_12 (eia930_full, common, even, hedged, v=100)"
+alphaTwelveOneHi,0.50,results/e07/table_s8.csv,"alpha_12_hi90 (eia930_full, common, even, hedged, v=100)"
+alphaTwelveOneLo,0.38,results/e07/table_s8.csv,"alpha_12_lo90 (eia930_full, common, even, hedged, v=100)"
+alphaTwelveThousand,-0.00,results/e07/table_s8.csv,"alpha_12 (eia930_full, common, even, hedged, v=1000)"
+alphaTwelveThousandHi,0.01,results/e07/table_s8.csv,"alpha_12_hi90 (eia930_full, common, even, hedged, v=1000)"
+alphaTwelveThousandLo,-0.01,results/e07/table_s8.csv,"alpha_12_lo90 (eia930_full, common, even, hedged, v=1000)"
+alphaWinterExposedFiveThousand,0.64,results/e07/table_s8.csv,"alpha_12_winter (eia930_full, common, even, exposed, v=5000)"
+alphaWinterExposedFiveThousandHi,0.74,results/e07/table_s8.csv,"alpha_12_winter_hi90 (eia930_full, common, even, exposed, v=5000)"
+alphaWinterExposedFiveThousandLo,0.00,results/e07/table_s8.csv,"alpha_12_winter_lo90 (eia930_full, common, even, exposed, v=5000)"
+alphaWinterExposedOne,0.91,results/e07/table_s8.csv,"alpha_12_winter (eia930_full, common, even, exposed, v=100)"
+alphaWinterExposedOneHi,0.96,results/e07/table_s8.csv,"alpha_12_winter_hi90 (eia930_full, common, even, exposed, v=100)"
+alphaWinterExposedOneLo,0.51,results/e07/table_s8.csv,"alpha_12_winter_lo90 (eia930_full, common, even, exposed, v=100)"
+alphaWinterExposedThousand,0.82,results/e07/table_s8.csv,"alpha_12_winter (eia930_full, common, even, exposed, v=1000)"
+alphaWinterExposedThousandHi,0.92,results/e07/table_s8.csv,"alpha_12_winter_hi90 (eia930_full, common, even, exposed, v=1000)"
+alphaWinterExposedThousandLo,-0.03,results/e07/table_s8.csv,"alpha_12_winter_lo90 (eia930_full, common, even, exposed, v=1000)"
+alphaWinterFiveThousand,0.00,results/e07/table_s8.csv,"alpha_12_winter (eia930_full, common, even, hedged, v=5000)"
+alphaWinterFiveThousandHi,0.00,results/e07/table_s8.csv,"alpha_12_winter_hi90 (eia930_full, common, even, hedged, v=5000)"
+alphaWinterFiveThousandLo,0.00,results/e07/table_s8.csv,"alpha_12_winter_lo90 (eia930_full, common, even, hedged, v=5000)"
+alphaWinterOne,0.23,results/e07/table_s8.csv,"alpha_12_winter (eia930_full, common, even, hedged, v=100)"
+alphaWinterOneHi,0.35,results/e07/table_s8.csv,"alpha_12_winter_hi90 (eia930_full, common, even, hedged, v=100)"
+alphaWinterOneLo,0.11,results/e07/table_s8.csv,"alpha_12_winter_lo90 (eia930_full, common, even, hedged, v=100)"
+alphaWinterThousand,0.00,results/e07/table_s8.csv,"alpha_12_winter (eia930_full, common, even, hedged, v=1000)"
+alphaWinterThousandHi,0.00,results/e07/table_s8.csv,"alpha_12_winter_hi90 (eia930_full, common, even, hedged, v=1000)"
+alphaWinterThousandLo,0.00,results/e07/table_s8.csv,"alpha_12_winter_lo90 (eia930_full, common, even, hedged, v=1000)"
+breakEvenFourPF,"74,667",results/e11/summary.json,"break_even[4CP,PF]/break_even_v"
+breakEvenFourPub,"2,308",results/e11/summary.json,"break_even[4CP,public_M2iso]/break_even_v"
+breakEvenFourPubHi,"4,774",results/e11/summary.json,"break_even[4CP,public_M2iso]/break_even_hi90"
+breakEvenFourPubLo,"1,436",results/e11/summary.json,"break_even[4CP,public_M2iso]/break_even_lo90"
+breakEvenTwelvePF,"12,322",results/e11/summary.json,"break_even[12CP,PF]/break_even_v"
+breakEvenTwelvePub,"1,266",results/e11/summary.json,"break_even[12CP,public_M2iso]/break_even_v"
+breakEvenTwelvePubHi,"2,308",results/e11/summary.json,"break_even[12CP,public_M2iso]/break_even_hi90"
+breakEvenTwelvePubLo,866,results/e11/summary.json,"break_even[12CP,public_M2iso]/break_even_lo90"
+bssErcotDayAhead,0.11,results/e06/summary.json,ercot_vs_eia930_matched 12CP day_ahead_1500 all bss_a_vs_b
+bssErcotDayAheadHi,0.16,results/e06/summary.json,... bss_hi90
+bssErcotDayAheadLo,0.06,results/e06/summary.json,... bss_lo90
+bssFourDayOf,0.06,results/e06/summary.json,pooled/eia930_full/4CP/day_of_0900/bss
+bssFourDayOfHi,0.10,results/e06/summary.json,pooled/eia930_full/4CP/day_of_0900/bss_90/1
+bssFourDayOfLo,0.02,results/e06/summary.json,pooled/eia930_full/4CP/day_of_0900/bss_90/0
+bssTwelveDayOf,0.10,results/e06/summary.json,pooled/eia930_full/12CP/day_of_0900/bss
+bssTwelveDayOfHi,0.14,results/e06/summary.json,pooled/eia930_full/12CP/day_of_0900/bss_90/1
+bssTwelveDayOfLo,0.07,results/e06/summary.json,pooled/eia930_full/12CP/day_of_0900/bss_90/0
+cappingRateRise,0.5,results/e17/summary.json,noncovered_rate_change_capping_vs_no_capping_covered_10gw median x 100
+centralFiveShoulder,3.7,results/e13/month_metrics.csv,"mean centralized_reduction_mw / 1000, shoulder, 5 GW"
+centralFiveSummer,3.9,results/e13/month_metrics.csv,"mean centralized_reduction_mw / 1000, summer, 5 GW"
+centralFiveWinter,2.9,results/e13/month_metrics.csv,"mean centralized_reduction_mw / 1000, winter, 5 GW"
+coveredDepthFlat,9.5,results/e11/summary.json,covered[A4]/deepest_depth x 100
+coveredDepthMedian,4.8,results/e11/summary.json,median over profiles of covered/capturable_depth_median x 100
+coveredShareHi,21.2,results/e17/summary.json,max covered_share_llmbd median
+coveredShareLo,6.3,results/e17/summary.json,min covered_share_llmbd median
+coveredShareTen,11.8,results/e17/summary.json,covered_share_llmbd_covered_10gw median x 100
+coveredVStarFlat,54,results/e11/summary.json,covered[A4]/v_star_deepest
+coveredVStarHi,856,results/e11/summary.json,max covered/v_star_deepest excluding A4
+coveredVStarLo,448,results/e11/summary.json,min covered/v_star_deepest excluding A4
+deferAllYears,all,results/e10/summary.json,deferral_minus_loss_public/*/years_defer_better == years
+deferGainThree,22.9,results/e10/summary.json,deferral_minus_loss_public/A3-24h/12CP/hedged/median / 1000
+deltaAlphaExposedFiveThousand,0.09,results/e07/table_s8.csv,"delta (eia930_full, common, even, exposed, v=5000)"
+deltaAlphaExposedFiveThousandHi,0.10,results/e07/table_s8.csv,"delta_hi90 (eia930_full, common, even, exposed, v=5000)"
+deltaAlphaExposedFiveThousandLo,-0.02,results/e07/table_s8.csv,"delta_lo90 (eia930_full, common, even, exposed, v=5000)"
+deltaAlphaExposedOne,0.00,results/e07/table_s8.csv,"delta (eia930_full, common, even, exposed, v=100)"
+deltaAlphaExposedOneHi,0.03,results/e07/table_s8.csv,"delta_hi90 (eia930_full, common, even, exposed, v=100)"
+deltaAlphaExposedOneLo,-0.03,results/e07/table_s8.csv,"delta_lo90 (eia930_full, common, even, exposed, v=100)"
+deltaAlphaExposedThousand,-0.04,results/e07/table_s8.csv,"delta (eia930_full, common, even, exposed, v=1000)"
+deltaAlphaExposedThousandHi,-0.00,results/e07/table_s8.csv,"delta_hi90 (eia930_full, common, even, exposed, v=1000)"
+deltaAlphaExposedThousandLo,-0.17,results/e07/table_s8.csv,"delta_lo90 (eia930_full, common, even, exposed, v=1000)"
+deltaAlphaFiveThousand,0.00,results/e07/table_s8.csv,"delta (eia930_full, common, even, hedged, v=5000)"
+deltaAlphaFiveThousandHi,0.03,results/e07/table_s8.csv,"delta_hi90 (eia930_full, common, even, hedged, v=5000)"
+deltaAlphaFiveThousandLo,-0.03,results/e07/table_s8.csv,"delta_lo90 (eia930_full, common, even, hedged, v=5000)"
+deltaAlphaOne,-0.21,results/e07/table_s8.csv,"delta (eia930_full, common, even, hedged, v=100)"
+deltaAlphaOneHi,-0.12,results/e07/table_s8.csv,"delta_hi90 (eia930_full, common, even, hedged, v=100)"
+deltaAlphaOneLo,-0.30,results/e07/table_s8.csv,"delta_lo90 (eia930_full, common, even, hedged, v=100)"
+deltaAlphaThousand,-0.21,results/e07/table_s8.csv,"delta (eia930_full, common, even, hedged, v=1000)"
+deltaAlphaThousandHi,-0.12,results/e07/table_s8.csv,"delta_hi90 (eia930_full, common, even, hedged, v=1000)"
+deltaAlphaThousandLo,-0.31,results/e07/table_s8.csv,"delta_lo90 (eia930_full, common, even, hedged, v=1000)"
+densityFour,"75,527",results/e04/summary.json,overview_arithmetic/rate_2026/interval_value_usd_per_mwh_4cp
+densityTwelve,"12,588",results/e04/summary.json,overview_arithmetic/rate_2026/interval_value_usd_per_mwh_12cp
+dspSigned,0,results/e17/summary.json,sum dsp/share_up + dsp/share_down
+dspYears,6,results/e17/summary.json,len dsp/years
+eEighteenChecks,39,results/validation/e18_report.json,len checks
+eEighteenPassed,39,results/validation/e18_report.json,sum checks/passed
+eFiveBreakHi,523,results/e05/summary.json,h2c/break_even_usd_mwh_range/1
+eFiveBreakLo,9,results/e05/summary.json,h2c/break_even_usd_mwh_range/0
+eFiveProfileYears,"6,336",results/e05/summary.json,n_profile_years
+eFiveSaving,1.13,results/e05/summary.json,h2c/annual_saving_usd_at_15_mw x 1e-06
+eFiveShareZero,66,results/e05/summary.json,h2b/share_zero_w250_lf_ge_0.8 x 100
+eFiveViolations,0,results/e05/summary.json,h2a/violations_15_and_30r
+eFiveWFifteen,15.0,results/e05/summary.json,h2b/max_w250_avg_cpd_by_resolution_lf_ge_0.8/15 x 100
+eFiveWThirty,14.75,results/e05/summary.json,h2b/max_w250_avg_cpd_by_resolution_lf_ge_0.8/30r x 100
+eNinePoints,36,results/e09/summary.json,surrogate_verification/points
+eNineRelErr,2.1,results/e09/summary.json,surrogate_verification/median_abs_relative_error x 100
+eNineRho,0.984,results/e09/summary.json,surrogate_verification/spearman
+eOneErrSD,0.13,results/validation/e01_summary.json,proxy_error_sd_pct_at_official
+eOneExact,85,results/validation/e01_summary.json,confirmatory_sample/exact_rate x 100
+eOneMAE,0.016,results/validation/e01_summary.json,confirmatory_sample/median_abs_pct_error_at_official
+eOneN,33,results/validation/e01_summary.json,confirmatory_sample/n
+eOneSameDay,97,results/validation/e01_summary.json,confirmatory_sample/same_day_rate x 100
+eOneWithin,91,results/validation/e01_summary.json,confirmatory_sample/within_1_rate x 100
+eThreeFourSummerAdder,61,results/e03/summary.json,4CP_summer/share_s_adder x 100
+eThreeFourSummerGross,64,results/e03/summary.json,4CP_summer/share_s_gross x 100
+eThreeFourSummerNet,32,results/e03/summary.json,4CP_summer/share_s_net x 100
+eThreeFourSummerPrice,11,results/e03/summary.json,4CP_summer/share_s_price x 100
+eThreeTwelveFallAdder,43,results/e03/summary.json,12CP_fall/share_s_adder x 100
+eThreeTwelveFallGross,0,results/e03/summary.json,12CP_fall/share_s_gross x 100
+eThreeTwelveFallNet,0,results/e03/summary.json,12CP_fall/share_s_net x 100
+eThreeTwelveFallPrice,0,results/e03/summary.json,12CP_fall/share_s_price x 100
+eThreeTwelveSpringAdder,56,results/e03/summary.json,12CP_spring/share_s_adder x 100
+eThreeTwelveSpringGross,0,results/e03/summary.json,12CP_spring/share_s_gross x 100
+eThreeTwelveSpringNet,0,results/e03/summary.json,12CP_spring/share_s_net x 100
+eThreeTwelveSpringPrice,3,results/e03/summary.json,12CP_spring/share_s_price x 100
+eThreeTwelveSummerAdder,64,results/e03/summary.json,12CP_summer/share_s_adder x 100
+eThreeTwelveSummerGross,62,results/e03/summary.json,12CP_summer/share_s_gross x 100
+eThreeTwelveSummerNet,36,results/e03/summary.json,12CP_summer/share_s_net x 100
+eThreeTwelveSummerPrice,10,results/e03/summary.json,12CP_summer/share_s_price x 100
+eThreeTwelveWinterAdder,45,results/e03/summary.json,12CP_winter/share_s_adder x 100
+eThreeTwelveWinterGross,0,results/e03/summary.json,12CP_winter/share_s_gross x 100
+eThreeTwelveWinterNet,16,results/e03/summary.json,12CP_winter/share_s_net x 100
+eThreeTwelveWinterPrice,6,results/e03/summary.json,12CP_winter/share_s_price x 100
+eTwoFourInWindow,87,results/e02/summary.json,summer_official_4cp_in_12cp_window x 100
+eTwoGapOther,2.2,results/e02/summary.json,median_g2_pct/non_summer
+eTwoGapSummer,0.37,results/e02/summary.json,median_g2_pct/summer
+eTwoIdent,64,results/e02/summary.json,share_identified_p_ge_0.9 x 100
+eTwoIdentOther,77,results/e02/summary.json,share_identified_non_summer x 100
+eTwoIdentSummer,36,results/e02/summary.json,share_identified_summer x 100
+eTwoMonths,123,results/e02/summary.json,n_months
+eTwoNearSummer,5,results/e02/summary.json,median_near_2pct_days/summer
+eTwoSummerN,39,results/e02/summary.json,sum window_start_hour_counts/summer
+eTwoSummerSixteen,33,results/e02/summary.json,window_start_hour_counts/summer/16
+eTwoWinterN,31,results/e02/summary.json,sum window_start_hour_counts/winter
+eTwoWinterSeven,23,results/e02/summary.json,window_start_hour_counts/winter/7
+fixedPointConverged,0,results/e13/summary.json,fixed_point_status_counts/converged
+fixedPointRuns,50,results/e13/summary.json,sum fixed_point_status_counts
+flatCharge,7.55,results/e04/summary.json,overview_arithmetic/rate_2026/annual_charge_usd_4cp x 1e-06
+flatRise,15.6,results/e17/summary.json,h7b/flat_share_ratio.../median x 100
+flatRiseHi,19.3,results/e17/summary.json,h7b/flat_share_ratio.../max x 100
+flatRiseLo,9.9,results/e17/summary.json,h7b/flat_share_ratio.../min x 100
+flipHi,3.8,results/e13/fixed_point_status.csv,max flip_share
+flipLo,0.9,results/e13/fixed_point_status.csv,min flip_share
+gammaDiff,0.13,results/e13/summary.json,h5/difference
+gammaDiffHi,0.19,results/e13/summary.json,h5/difference_hi90
+gammaDiffLo,0.07,results/e13/summary.json,h5/difference_lo90
+gammaShoulder,0.17,results/e13/summary.json,h5/mean_gamma_shoulder
+gammaSummer,0.044,results/e13/summary.json,h5/mean_gamma_summer
+hFourPsi,0.95,results/e13/summary.json,h4/median_psi
+hFourShare,44,results/e13/summary.json,h4/median_share_outside_summer x 100
+hSixAFour,4,results/e14/summary.json,h6a/4CP/positive_count
+hSixATwelve,4,results/e14/summary.json,h6a/12CP/positive_count
+hSixBAdder,0.19,results/e14/summary.json,h6b/s_adder/difference
+hSixBAdderHi,0.50,results/e14/summary.json,h6b/s_adder/hi90
+hSixBAdderLo,-0.10,results/e14/summary.json,h6b/s_adder/lo90
+hSixBEmergency,3.27,results/e14/summary.json,h6b/s_emergency/difference
+hSixBEmergencyHi,5.82,results/e14/summary.json,h6b/s_emergency/hi90
+hSixBEmergencyLo,0.54,results/e14/summary.json,h6b/s_emergency/lo90
+hSixBNet,-1.71,results/e14/summary.json,h6b/s_net/difference
+hSixBNetHi,0.06,results/e14/summary.json,h6b/s_net/hi90
+hSixBNetLo,-3.53,results/e14/summary.json,h6b/s_net/lo90
+hSixBPrice,2.69,results/e14/summary.json,h6b/s_price/difference
+hSixBPriceHi,4.43,results/e14/summary.json,h6b/s_price/hi90
+hSixBPriceLo,0.12,results/e14/summary.json,h6b/s_price/lo90
+hcCount,9,results/e15/summary.json,count verdicts
+llmbdPremiumHi,9.7,results/e17/summary.json,max ... / 1000
+llmbdPremiumLo,3.4,results/e17/summary.json,min covered_archetype_charges_10gw/*/llmbd_premium_over_ordinary/median / 1000
+llmbdRateHi,2.1,results/e17/summary.json,-min over C of noncovered_rate_change_llmbd_vs_12cp median x 100
+llmbdRateLo,0.7,results/e17/summary.json,-max over C of noncovered_rate_change_llmbd_vs_12cp median x 100
+massFour,1.76,results/validation/e18_report.json,incentive_mass_ratio_diagnostic/4CP/M2iso/decision/mean
+massTwelve,1.23,results/validation/e18_report.json,incentive_mass_ratio_diagnostic/12CP/M2iso/decision/mean
+maxResidual,9.5\times 10^{-7},results/e17/summary.json,h7a/max_residual_usd (LaTeX math)
+monthsNoCurtail,37,results/e13/summary.json,h5/months_without_curtailment_at_peak
+netAFiveFour,-8.7,results/e08/summary.json,net_median_central/A5/4CP/hedged/public / 1000
+netAFiveFourExposed,-8.1,results/e08/summary.json,net_median_central/A5/4CP/exposed/public / 1000
+netAFiveTwelve,-22.9,results/e08/summary.json,net_median_central/A5/12CP/hedged/public / 1000
+netAFiveTwelveExposed,-21.3,results/e08/summary.json,net_median_central/A5/12CP/exposed/public / 1000
+netAFourFour,39.7,results/e08/summary.json,net_median_central/A4/4CP/hedged/public / 1000
+netAFourFourExposed,62.4,results/e08/summary.json,net_median_central/A4/4CP/exposed/public / 1000
+netAFourTwelve,29.4,results/e08/summary.json,net_median_central/A4/12CP/hedged/public / 1000
+netAFourTwelveExposed,63.5,results/e08/summary.json,net_median_central/A4/12CP/exposed/public / 1000
+netAThreeFour,32.9,results/e08/summary.json,net_median_central/A3-24h/4CP/hedged/public / 1000
+netAThreeFourExposed,69.0,results/e08/summary.json,net_median_central/A3-24h/4CP/exposed/public / 1000
+netAThreeTwelve,25.6,results/e08/summary.json,net_median_central/A3-24h/12CP/hedged/public / 1000
+netAThreeTwelveExposed,63.8,results/e08/summary.json,net_median_central/A3-24h/12CP/exposed/public / 1000
+netATwoFour,41.8,results/e08/summary.json,net_median_central/A2/4CP/hedged/public / 1000
+netATwoFourExposed,71.8,results/e08/summary.json,net_median_central/A2/4CP/exposed/public / 1000
+netATwoTwelve,31.7,results/e08/summary.json,net_median_central/A2/12CP/hedged/public / 1000
+netATwoTwelveExposed,68.2,results/e08/summary.json,net_median_central/A2/12CP/exposed/public / 1000
+oFourAdopted,4.56,results/e16/summary.json,mean_over_periods/12CP+LLMBD/o4_residual_charge / 1e9
+oFourCarve,4.56,results/e16/summary.json,mean_over_periods/LLMBD-carve-out/o4_residual_charge / 1e9
+oFourFour,4.73,results/e16/summary.json,mean_over_periods/4CP/o4_residual_charge / 1e9
+oFourFull,4.48,results/e16/summary.json,mean_over_periods/LLMBD-100/o4_residual_charge / 1e9
+oFourNet,4.53,results/e16/summary.json,mean_over_periods/12CP-net/o4_residual_charge / 1e9
+oFourOne,4.77,results/e16/summary.json,mean_over_periods/1CP/o4_residual_charge / 1e9
+oFourStress,4.76,results/e16/summary.json,mean_over_periods/stress-weighted/o4_residual_charge / 1e9
+oFourTwelve,4.60,results/e16/summary.json,mean_over_periods/12CP/o4_residual_charge / 1e9
+oOneAdopted,3.0,results/e16/summary.json,mean_over_periods/12CP+LLMBD/o1_private_value / 1000
+oOneCarve,3.0,results/e16/summary.json,mean_over_periods/LLMBD-carve-out/o1_private_value / 1000
+oOneFour,15.4,results/e16/summary.json,mean_over_periods/4CP/o1_private_value / 1000
+oOneFull,0.0,results/e16/summary.json,mean_over_periods/LLMBD-100/o1_private_value / 1000
+oOneNet,-1.5,results/e16/summary.json,mean_over_periods/12CP-net/o1_private_value / 1000
+oOneOne,22.9,results/e16/summary.json,mean_over_periods/1CP/o1_private_value / 1000
+oOneStress,3.7,results/e16/summary.json,mean_over_periods/stress-weighted/o1_private_value / 1000
+oOneTwelve,12.3,results/e16/summary.json,mean_over_periods/12CP/o1_private_value / 1000
+oThreeAdopted,7.97,results/e16/summary.json,mean_over_periods/12CP+LLMBD/o3_flat_charge / 1e6
+oThreeCarve,7.98,results/e16/summary.json,mean_over_periods/LLMBD-carve-out/o3_flat_charge / 1e6
+oThreeFour,7.06,results/e16/summary.json,mean_over_periods/4CP/o3_flat_charge / 1e6
+oThreeFull,7.84,results/e16/summary.json,mean_over_periods/LLMBD-100/o3_flat_charge / 1e6
+oThreeNet,8.55,results/e16/summary.json,mean_over_periods/12CP-net/o3_flat_charge / 1e6
+oThreeOne,6.81,results/e16/summary.json,mean_over_periods/1CP/o3_flat_charge / 1e6
+oThreeStress,7.33,results/e16/summary.json,mean_over_periods/stress-weighted/o3_flat_charge / 1e6
+oThreeTwelve,8.09,results/e16/summary.json,mean_over_periods/12CP/o3_flat_charge / 1e6
+oTwoAdopted,38,results/e16/summary.json,mean_over_periods/12CP+LLMBD/o2_stress_reduction_mw
+oTwoCarve,43,results/e16/summary.json,mean_over_periods/LLMBD-carve-out/o2_stress_reduction_mw
+oTwoFour,378,results/e16/summary.json,mean_over_periods/4CP/o2_stress_reduction_mw
+oTwoFull,0,results/e16/summary.json,mean_over_periods/LLMBD-100/o2_stress_reduction_mw
+oTwoNet,268,results/e16/summary.json,mean_over_periods/12CP-net/o2_stress_reduction_mw
+oTwoOne,433,results/e16/summary.json,mean_over_periods/1CP/o2_stress_reduction_mw
+oTwoStress,708,results/e16/summary.json,mean_over_periods/stress-weighted/o2_stress_reduction_mw
+oTwoTwelve,208,results/e16/summary.json,mean_over_periods/12CP/o2_stress_reduction_mw
+oncorHi,3.2,results/e17/summary.json,dsp/largest_latest_year/ONCOR/change_hi
+oncorLo,-1.8,results/e17/summary.json,dsp/largest_latest_year/ONCOR/change_lo
+pSevenViolations,0,results/e13/summary.json,p7_violations
+proxyVsOfficialPct,0.42,results/e04/summary.json,proxy_vs_official_4cp_pct
+rankOneCPEqual,99,results/e16/summary.json,rankings/equal/share_of_draws_ranked_first/1CP x 100
+rateKw,75.53,results/e04/summary.json,overview_arithmetic/rate_2026/usd_per_kw_yr
+rateMw,"75,527",results/e04/summary.json,overview_arithmetic/rate_2026/usd_per_kw_yr x 1000
+reboundOffsetMax,8.3,results/e10/summary.json,max rebound_offset_share_public x 100
+reboundOffsetThree,7.3,results/e10/summary.json,rebound_offset_share_public/A3-24h/12CP/hedged x 100
+reduceFiveShoulder,545,results/e13/month_metrics.csv,"mean reduction_mw, open_loop interruptible B0, shoulder, 5 GW"
+reduceFiveSummer,248,results/e13/month_metrics.csv,"mean reduction_mw, open_loop interruptible B0, summer, 5 GW"
+reduceFiveWinter,224,results/e13/month_metrics.csv,"mean reduction_mw, open_loop interruptible B0, winter, 5 GW"
+responseRateHi,0.5,results/e17/summary.json,max rate_change_from_response median
+responseRateLo,0.3,results/e17/summary.json,min rate_change_from_response median
+rhoAddbackMax,19.9,results/e04/table1.csv,"median rho_R_addback_4652, 2019-2026, minus 1"
+rhoLlmbdTen,0.7,results/e04/table1.csv,"median rho_R_llmbd_10gw, 2019-2026, minus 1"
+rhoMaxPct,19.3,results/e04/summary.json,h1b/range_rho_R/1
+rhoMedianPct,15.6,results/e04/summary.json,h1b/median_rho_R
+rhoMinPct,9.9,results/e04/summary.json,h1b/range_rho_R/0
+rhoYearsAbove,8,results/e04/summary.json,h1b/years_lo95_above_1.05
+robustCount,3,results/e15/summary.json,count verdicts == robust
+robustDominancePairs,0,results/e16/summary.json,len robust_dominance_public
+skillMuMax,4.9,results/e09/table_s10.csv,"max mu_star, net, skill / 1000"
+sobolDeadlineHi,0.10,results/e09/table_s10.csv,"max total index, net, deadline_h"
+sobolDeadlineLo,0.05,results/e09/table_s10.csv,"min total index, net, deadline_h"
+sobolPhiHi,0.86,results/e09/table_s10.csv,"max total index, net, phi_p"
+sobolPhiLo,0.70,results/e09/table_s10.csv,"min total index, net, phi_p"
+sobolSkillHi,0.00,results/e09/table_s10.csv,"max total index, net, skill"
+sobolSkillLo,0.00,results/e09/table_s10.csv,"min total index, net, skill"
+sobolVHi,0.21,results/e09/table_s10.csv,"max total index, net, v_log10"
+sobolVLo,0.04,results/e09/table_s10.csv,"min total index, net, v_log10"
+solverTolChange,0.003,results/e15/summary.json,solver_tolerance_max_relative_change x 100
+unitTests,153,results/validation/e18_tests.csv,rows
