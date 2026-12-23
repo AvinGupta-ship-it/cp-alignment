@@ -21,6 +21,7 @@ Rule specifications are under `specs/rules/`.
 python -m venv .venv && . .venv/bin/activate
 pip install -e packages/cpalloc -e packages/cpflex
 pip install pytest hypothesis ruff mypy
+pip install matplotlib            # figures
 ```
 
 ## Data
@@ -73,6 +74,14 @@ python studies/ercot12cp/experiments/e16_design_comparison.py --root .
 python studies/ercot12cp/experiments/e17_incidence.py --root .
 python studies/ercot12cp/experiments/e18_limits_controls.py --root .
 ```
+
+## Figures
+
+```bash
+python studies/ercot12cp/figures/make_all.py --root .
+```
+
+Each figure script reads result files only and writes vector PDF and SVG to `paper/figures/`.
 
 Validation outputs are written to `results/validation/`; each experiment writes its tables and a `summary.json` run record (configuration, code version, input and output digests) to `results/<experiment>/`.
 
