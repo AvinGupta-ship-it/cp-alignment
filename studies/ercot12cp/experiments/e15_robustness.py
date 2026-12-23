@@ -161,7 +161,7 @@ def main(argv: list[str] | None = None) -> int:
     for b in ("B1", "B2"):
         extra = add_back(ax, months12, ADD_BACK_MW[b])
         dem_b = demand.copy()
-        vals = dem_b.to_numpy(dtype=float)
+        vals = dem_b.to_numpy(dtype=float).copy()
         vals[pos] += extra
         dem_b = pd.Series(vals, index=demand.index)
         base_infos[b] = {}
@@ -529,6 +529,11 @@ def main(argv: list[str] | None = None) -> int:
             "sign_flips": ge.loc[~ge["sign_same"], "ablation"].tolist(),
             "also_conditional_on": conditional_on.get(hc, []),
         }
+    verdicts["HC8"]["note"] = (
+        "The H2b category (contradicted at 0.15 CPD or more) holds at 15-minute NCP metering "
+        "only; at 30-minute and hourly metering the slice is 0.1475 CPD, which H2b's rule "
+        "classifies as inconclusive."
+    )
     out = root / "results/e15"
     out.mkdir(parents=True, exist_ok=True)
     files = {"s15": out / "table_s15.csv", "spot": out / "solver_tolerance.csv"}
