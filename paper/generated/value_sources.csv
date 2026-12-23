@@ -1,6 +1,8 @@
 key,value,source,field
 alignCoveredEmergencyHi,15,results/e14/table_s14.csv,"max A over covered A1,A2,A3,A5, s_emergency"
 alignCoveredEmergencyLo,11,results/e14/table_s14.csv,"min A over covered A1,A2,A3,A5, s_emergency"
+alignCoveredFlatEmergency,1.6,results/e14/table_s14.csv,"A[covered/A4,s_emergency]"
+alignCoveredFlatGross,4.3,results/e14/table_s14.csv,"A[covered/A4,s_gross]"
 alignCoveredGrossHi,53,results/e14/table_s14.csv,"max A over covered A1,A2,A3,A5, s_gross"
 alignCoveredGrossLo,36,results/e14/table_s14.csv,"min A over covered A1,A2,A3,A5, s_gross"
 alignFourAdder,2.4,results/e14/table_s14.csv,"A[4CP/interruptible,s_adder]"
@@ -135,6 +137,7 @@ centralFiveSummer,3.9,results/e13/month_metrics.csv,"mean centralized_reduction_
 centralFiveWinter,2.9,results/e13/month_metrics.csv,"mean centralized_reduction_mw / 1000, winter, 5 GW"
 coveredDepthFlat,9.5,results/e11/summary.json,covered[A4]/deepest_depth x 100
 coveredDepthMedian,4.8,results/e11/summary.json,median over profiles of covered/capturable_depth_median x 100
+coveredFlatMWh,"1,026",results/e14/table_s14.csv,curtailed_mwh[covered/A4]
 coveredShareHi,21.2,results/e17/summary.json,max covered_share_llmbd median
 coveredShareLo,6.3,results/e17/summary.json,min covered_share_llmbd median
 coveredShareTen,11.8,results/e17/summary.json,covered_share_llmbd_covered_10gw median x 100

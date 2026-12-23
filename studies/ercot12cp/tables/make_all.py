@@ -1,10 +1,11 @@
-"""Write the generated values file, its audit table and the main-paper tables."""
+"""Write the generated values file, its audit table, the main-paper tables and the SI tables."""
 
 from __future__ import annotations
 
 import argparse
 from pathlib import Path
 
+import si_tables
 import tables
 import values
 
@@ -15,7 +16,8 @@ def main() -> int:
     root = ap.parse_args().root.resolve()
     reg = values.write(root)
     tables.write(root)
-    print(f"{len(reg.entries)} values; tables 1-3")
+    si = si_tables.write(root)
+    print(f"{len(reg.entries)} values; tables 1-3; {len(si)} SI tables")
     return 0
 
 

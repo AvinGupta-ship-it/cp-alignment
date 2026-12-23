@@ -1,0 +1,322 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage{mathpazo}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage[authoryear,round]{natbib}
+\usepackage{microtype}
+\usepackage[section]{placeins}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Supplementary Information: When the coincident peak stops paying},pdfauthor={Avin Gupta}}
+
+\input{../generated/values.tex}
+\newcommand{\pct}{\,\%}
+\newcommand{\G}[1]{\input{../generated/si/table#1.tex}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{2.8em}}
+\makeatother
+
+\title{Supplementary Information\\[0.3em]\large When the coincident peak stops paying:
+transmission allocation, minimum billing demand, and the alignment of large computing-load
+flexibility with grid stress}
+\author{Avin Gupta}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\clearpage
+
+\section{Rule crosswalk and interpretations}
+
+Each element of the adopted rule (PUCT Project No.~58000, Item 89) is implemented as a field of
+a machine-readable rule specification read by the billing engine. Clause numbers refer to
+16~TAC as amended.
+
+\begin{description}\itemsep0.2em
+\item[\S25.192(b)(6)] Twelve 30-minute intervals of highest ERCOT demand, excluding exports and
+wholesale storage load, one per month, measured over every 30-minute period starting on the hour
+and at each 15-minute increment, October through September. Implemented as window selection with
+a 30-minute window, a 15-minute rolling step and an October start.
+\item[\S25.192(b)(3)] DSP 12CP demand value: the average of the twelve coincident DSP demands,
+including transmission-voltage load and excluding exports and wholesale storage load.
+\item[\S25.192(b)(4), (f)(2)(A)] DSP billing demand: the 12CP demand value plus, for each covered
+customer, the excess of its highest LLMBD in the period over its 12CP demand.
+\item[\S25.192(d)(1)--(2)] Rate: TCOS divided by the sum of DSP billing demands; the monthly
+charge applies the monthly rate to the previous year's billing demand.
+\item[\S25.192(f)(2)(B)--(C)] The adjustment begins at energization of the delivery facilities
+and ends after fifteen years or on termination of the interconnection agreement.
+\item[\S25.193(f)(2)(A)] New interconnections: the greatest of 85\pct{} of CPD, the highest NCP in
+the twelve months ending 30~September, and the 12CP demand.
+\item[\S25.193(f)(2)(B)] Expansions: 12CP demand plus 85\pct{} of contracted demand, capped at
+total interconnection capacity and not below total 12CP demand.
+\item[\S25.193(f)(3)] Billing for no less than fifteen years from energization of the delivery
+facilities, irrespective of customer energization.
+\item[\S25.193(c)--(d), (j)] Retail transmission cost recovery factors use class allocators
+coincident with the 12CP intervals, adjusted for the LLMBD; investor-owned DSPs apply for 12CP
+allocators and billing units by 1~June~2027.
+\item[\S25.252(a); \S25.194(b)(1)] Applicability: large load customers not energized as of
+8~October~2026 seeking a new single-site interconnection of 75~MW or more, a first-time expansion
+to 75~MW or more, or an expansion of 75~MW or more at a site already above 75~MW.
+\end{description}
+
+Where the text leaves a choice open, a default is used and the alternatives are evaluated:
+
+\begin{description}\itemsep0.2em
+\item[I-01] A window starting at 23:45 on a month's last day is assigned to the month of its
+start; excluding straddling windows changes no month in the replay.
+\item[I-02] Ties in window demand take the earliest window; no exact ties occur.
+\item[I-03] NCP metering resolution is not specified in \S25.193(f)(2)(A)(ii). The default is
+15 minutes; rolling 30-minute, clock-aligned 30-minute and hourly metering are evaluated
+(Table~S5a).
+\item[I-04] The expansion formula uses incremental contracted demand by default and total
+contracted demand as the alternative (Table~S5b).
+\item[I-06] ERCOT system demand for 12CP is settlement-based, by analogy with 4CP; the proxy is
+benchmarked against official 4CP values (Section~\ref{si:proxy}).
+\item[I-07] The first year in which 12CP determinants set charges follows the docket approving
+DSP billing demands after ERCOT's report due 1~December~2027; this is an inference from the rule,
+not a verified date.
+\end{description}
+
+\section{Propositions and proofs}\label{si:props}
+
+Let $\mathcal P$ be the set of measured 15-minute intervals of a rule with $N$ measured periods of
+$k$ intervals each, $R$ the rate per MW-year and $C_i=R\,b_i$ the charge of load $i$.
+
+\paragraph{Lemma (expected determinant).} For a fixed rate, a risk-neutral price-taking load and
+decisions $l_t$ known at decision time $s$,
+$\mathbb E\big[\tfrac1N\sum_m \bar l_{w_m}\mid\mathcal F_s\big]=\tfrac{1}{Nk}\sum_t
+\Pr(t\in\mathcal P\mid\mathcal F_s)\,l_t$. \emph{Proof.} The determinant equals
+$\tfrac{1}{Nk}\sum_t \mathbf 1\{t\in\mathcal P\}\,l_t$; take conditional expectations. Each
+receding-horizon problem is therefore a deterministic linear program with cost coefficients
+$\Pi_t+\phi_p p_t-v$.
+
+\paragraph{P1 (dilution).} $\partial C_i/\partial l_{i,t}=R/(Nk)$ for $t\in\mathcal P$; summing
+over the $Nk$ measured intervals gives $R$, independent of $N$ and $k$.
+
+\paragraph{P2 (non-binding 12CP term).} For 15-minute or rolling 30-minute NCP,
+$d^{12}_i=\tfrac1{12}\sum_m\bar l_{i,w_m}\le\max_w\bar l_{i,w}=\mathrm{NCP}^{(30r)}_i\le
+\max_t l_{i,t}=\mathrm{NCP}^{(15)}_i$, because a mean never exceeds its maximum. Hence
+$\mathrm{LLMBD}_i=\max\{0.85\,\mathrm{CPD}_i,\mathrm{NCP}_i\}$ and the incentive density is zero at
+every interval that does not attain the NCP. \emph{Coarser metering.} With clock-aligned blocks
+of $k$ intervals, a rolling window straddling two blocks can exceed both block means. Let $r$ be
+the difference between the window's larger interval and the smallest other interval in the blocks
+it touches; then the excess of the window over the NCP is at most $(1-1/k)\,r$, that is one half
+of $r$ for 30-minute and three quarters for hourly metering. Both bounds are attained by a
+two-interval pulse on zero load that straddles a block boundary. On the modeled facility
+profiles the largest excess is zero at every resolution (Table~S5a).
+
+\paragraph{P2$'$ (expansions).} If $d^{12}_i+0.85\,\mathrm{CPD}^{\mathrm{inc}}_i$ is below total
+interconnection capacity, $\partial b_i/\partial d^{12}_i=1$; if the cap binds, the derivative is
+zero.
+
+\paragraph{P3 (incentive mass).} $\sum_t\Pr(t\in\mathcal P\mid\mathcal F)=\mathbb E[|\mathcal P|
+\mid\mathcal F]=Nk$, since each month contributes exactly $k$ intervals and months are disjoint;
+multiplying by $R/(Nk)$ gives $\sum_t\Pi_t\Delta=R$.
+
+\paragraph{P4 (revenue-neutral rate).} Without response or floors, a constant load $l$ pays
+$\mathrm{TCOS}\cdot l/\sum_j b_j(r)$, so the ratio of charges between rules is the inverse ratio of
+their denominators. For every summer month the 30-minute window peak cannot exceed the 15-minute
+interval peak, so 12CP charges exceed 4CP charges whenever the eight non-summer window peaks
+average below the summer interval peaks.
+
+\paragraph{P5 (floors in the denominator).} With $\sum_j b_j=D+A$, where $A\ge0$ is the total
+LLMBD adjustment, $\partial R/\partial A=-\mathrm{TCOS}/(D+A)^2$. Each non-covered DSP's charge
+falls by $R\,b_j\,A/(D+A)$ relative to $A=0$, covered customers pay $R(\mathrm{LLMBD}-d^{12})$ more,
+and total charges are unchanged.
+
+\paragraph{P6 (myopic optimality).} If the expected objective is separable across intervals and
+$x_t\in[0,\bar x_t]$, then $x^*_t=\bar x_t\,\mathbf 1\{\Pi_t+\phi_p p_t-v>0\}$ by the lemma, and the
+expected net value is $\sum_t(\Pi_t+\phi_p p_t-v)^+\bar x_t\Delta$.
+
+\paragraph{P7 (aggregate bound).} For month $m$, capacity $D$ and energy $E$, let $\theta^{\mathrm
+{lb}}_E$ be the smallest $\theta$ such that, for both partitions of the month into non-overlapping
+windows, $\sum_w 2\Delta(\bar L_w-\theta)^+\le E$. No feasible curtailment brings the window
+maximum below $\theta^*=\max\{\bar L_{w_m}-D,\theta^{\mathrm{lb}}_E\}$: a window mean falls by at
+most $D$, and windows in one partition share no intervals, so their energy requirements add.
+Hence $\gamma_m(D)\le\gamma^*_m=(\bar L_{w_m}-\theta^*)/D$. Shaving every interval to the level
+$\theta_E$ with $\sum_t(L_t-\theta_E)^+\Delta=E$ is feasible, so the centralized optimum lies
+between $\theta^{\mathrm{lb}}_E$ and $\theta_E$.
+
+\paragraph{P8 (regimes).} For covered new interconnections the billing demand and the value of
+capping are piecewise linear in $\kappa=\mathrm{NCP}/\mathrm{CPD}$ and the cap $x$, with a kink at
+$\kappa=0.85$. Capping at $x$ saves $R(\mathrm{NCP}-x)$ and costs $(v-\bar p)\sum_t(l_t-x)^+\Delta$;
+the private optimum satisfies $H(x^*)=R/(v-\bar p)$, where $H(x)$ is the time the load spends
+above $x$.
+
+\paragraph{P9 (transfers).} If two rules produce identical load paths, every difference in
+charges is a transfer summing to zero and the resource cost inside the model boundary is
+unchanged.
+
+All propositions are checked in software (Table~S18): P1 and P3--P5 as exact identities on
+randomized inputs, P2 on random load paths with zero violations, P6 against linear-program
+solutions, and P7 on every simulated month.
+
+\section{System demand proxy and event catalog}\label{si:proxy}
+
+ERCOT does not publish historical 15-minute system demand excluding exports and wholesale
+storage load. The proxy sums 15-minute generation by fuel from ERCOT's fuel-mix reports, adjusts
+for net interchange from the EIA-930 hourly series, and is calibrated on alternating months
+against official 4CP values; months without interchange data use a larger error scale. The
+billing engine reproduces ERCOT's published 4CP calculations to rounding precision
+(Table~S4), and the proxy reproduces the official intervals and loads (Table~S1). Proxy error is
+propagated with Student-$t$ innovations fitted to the calibration residuals; the identification
+probability of each window is the share of Monte Carlo draws in which it remains the monthly
+maximum. Table~S2 summarizes the counterfactual 12CP catalog and Table~S3 its coincidence with
+stress.
+
+\G{S1}
+\G{S4}
+\G{S2}
+\G{S3}
+
+\section{Forecast evaluation}
+
+The scenario model (M2) perturbs the EIA-930 day-ahead demand forecast with relative errors drawn
+from the training years and, in each scenario, selects the month's running maximum; hour
+probabilities are spread evenly over the hour's intervals. Recalibration (M2iso) fits an isotonic
+map on earlier out-of-sample predictions only. Tables~S6a and S6b report skill and calibration;
+Table~S7 the alert trade-offs. Calibration slopes of M2 fall below the acceptance range, which
+is consistent with the incentive-mass diagnostic in the main text (\V{massFour}\,$R$ for 4CP and
+\V{massTwelve}\,$R$ for 12CP at decision time).
+
+\G{S6a}
+\G{S6b}
+\G{S7}
+
+\section{Decision problems and their verification}
+
+\paragraph{Perfect foresight.} For each month and load, the problem minimizes
+$\sum_t[\phi_p p_t l_t\Delta+v x_t\Delta]$ plus the determinant term, subject to
+$x_t\le\delta l^0_t$, workload constraints and, for deferrable loads, backlog dynamics
+$q_{t+1}=q_t+a_t-c_t$ with completion within the deadline $T_d$ and rebound capped at contracted
+demand. CP determinants enter as $\tfrac1N\sum_m\bar l_{w_m}$; NCP and LLMBD terms enter through
+epigraph variables optimized over the billing year.
+
+\paragraph{Receding horizon.} At each decision time the determinant term is replaced by its
+conditional expectation (Lemma, Section~\ref{si:props}), giving a linear program over the decision
+block and the deadline that is solved with HiGHS \citep{huangfu2018}; the training archetype's
+pause model with a minimum pause length is a mixed-integer program.
+
+\paragraph{Surrogate.} The interaction study evaluates 1,024 configurations per archetype and rule
+over all replay years, which is too many for the receding-horizon program. A greedy surrogate
+ranks intervals in each decision block by decision-time benefit and matches them to rebound slots
+ranked by planning cost, with chunks no longer than the deadline. The surrogate was developed on
+separately drawn points and accepted on a prespecified rule (Spearman correlation at least 0.9 and
+median absolute relative error at most 25\pct) using points from the run's own seed: the
+correlation is \V{eNineRho} and the median error \V{eNineRelErr}\pct{} (Table~S10b).
+
+\paragraph{Analytical checks.} Table~S18 lists the \V{eEighteenChecks} limits and negative
+controls; all pass. Re-solving receding-horizon points at a tolerance of $10^{-9}$ changes values by
+at most \V{solverTolChange}\pct.
+
+\G{S18}
+
+\section{Information attainability}
+
+Table~S8 reports attainability for every configuration: the confirmatory analysis (EIA-930,
+common 2026 rate, even spread of hour probabilities, fixed-price contract), the exposed contract,
+the 12CP rate scaled by the revenue-neutral ratio, learned within-hour weights and the matched
+ERCOT-forecast configuration on 2025--2026. Analyses added after the first full run are labeled
+exploratory.
+
+\G{S8}
+
+\section{Covered loads and break-even values}
+
+Table~S5a gives the binding term of the minimum bill across facility profiles and metering
+resolutions, Table~S5b the share of expansions that keep the 12CP incentive (P2$'$), Table~S11a
+the break-even values of computing for the interruptible load, and Table~S11b the capping
+economics of covered loads.
+
+\G{S5a}
+\G{S5b}
+\G{S11a}
+\G{S11b}
+
+\section{Archetypes, deferral and interactions}
+
+\G{S9a}
+\G{S9b}
+\G{S10a}
+\G{S10b}
+
+\section{Demand-management service scenario}
+
+Proposed 16~TAC \S25.521 (Project No.~58482) had not been adopted at the time of the analysis.
+The product is therefore hypothetical: commitment of the flexible share of the facility's peak in
+June--September and December--February, paid per MW-month, with 2, 6 or 12 four-hour deployments
+per billing year on the highest net-load days and at least 24 hours' notice. Table~S12 reports the
+break-even availability payment against the best non-participating alternative for existing and
+covered loads, under the two readings of whether coincident-peak response remains allowed.
+
+\G{S12}
+
+\section{Aggregation diagnostics}
+
+The centralized benchmark solves, for each month,
+\begin{equation}
+\min_{x,\theta}\ \theta\quad\text{s.t.}\quad \bar L_w-\bar x_w\le\theta\ \ \forall w,\qquad
+0\le x_t\le D,\qquad \sum_t x_t\Delta\le E,
+\end{equation}
+with the open-loop population's curtailed energy and no rebound, so it bounds attainable reduction
+from above. The fixed-point map averages the population's response to forecasts shifted by the
+expected aggregate change, with damping 0.5; threshold policies make the map discontinuous, so
+existence is not assumed and every run records its status (Table~S13b). Table~S13a gives
+efficiency by mix, capacity and month class, and Table~S13c the redistribution of a fixed
+curtailment budget (H4).
+
+\G{S13a}
+\G{S13b}
+\G{S13c}
+
+\section{Alignment with stress}
+
+\G{S14}
+
+\section{Incidence identities}
+
+With shares $s_k=b_k/\sum_j b_j$, charges are $s_k\,\mathrm{TCOS}$, and a change of rule without
+response changes the charge of entity $k$ by $\mathrm{TCOS}(s^1_k-s^0_k)$, with changes summing to
+zero. All \V{allocations} allocations in the replay reconcile to TCOS with a maximum residual of
+$\V{maxResidual}$~USD. DSP 12CP demands are not observable before the first 12CP period; each
+DSP's load is represented as a non-negative combination of the eight weather-zone load shapes and a
+flat load that reproduces its published 4CP demand, which bounds its 12CP-to-4CP ratio by the
+envelope of the shapes (Table~S17b). In every year with published DSP demands the envelope contains
+the ERCOT ratio, so no DSP's direction of change is identified.
+
+\G{S17a}
+\G{S17b}
+
+\section{Revenue-equivalent designs}
+
+\G{S16a}
+\G{S16b}
+
+\section{Robustness and ablations}
+
+A headline conclusion is robust if its sign is unchanged and its magnitude changes by less than a
+factor of two under every ablation; otherwise it is conditional on the listed ablations. The
+pass-through of wholesale charges through retail class allocators and the endogenous fixed point
+are not evaluable and are reported as conditions.
+
+\G{S15}
+
+\clearpage
+\section{Hypothesis outcomes}
+
+\G{S19}
+
+\bibliographystyle{plainnat}
+\bibliography{../references}
+
+\end{document}

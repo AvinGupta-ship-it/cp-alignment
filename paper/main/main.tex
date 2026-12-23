@@ -352,7 +352,7 @@ NCP/CPD, compared with an ordinary load billed on 12CP demand.}
 \end{figure}
 
 \subsection{When peaks occur and how they relate to stress}
-Across \V{eTwoMonths} replay months, \V{eTwoIdent}\pct{} of 12CP windows are identified with
+Across \V{eTwoMonths} months in 12CP periods ending 2016--2026, \V{eTwoIdent}\pct{} of 12CP windows are identified with
 probability of at least 0.9 (Fig.~\ref{fig:peaks}). Identification is weakest in summer
 (\V{eTwoIdentSummer}\pct) and strongest in the other months (\V{eTwoIdentOther}\pct), because summer
 peaks compete with many nearly equal days: the median separation is \V{eTwoGapSummer}\pct{} of
@@ -530,9 +530,12 @@ prespecified rule, two of four intervals excluding zero support no directional c
 energy from deferred work lands in stress intervals at \V{alignReboundGross} to
 \V{alignReboundEmergency} times the chance rate.
 
-Covered loads capping their own peak are the most aligned of all: \V{alignCoveredGrossLo}--\V{alignCoveredGrossHi}
-for gross load and \V{alignCoveredEmergencyLo}--\V{alignCoveredEmergencyHi} for emergency
-operations across profiles. In the facility model a data center's own peak is driven by cooling on
+Covered loads capping their own peak are the most aligned of all when their peaks are short:
+for the inference, training, batch and mixed profiles the index is
+\V{alignCoveredGrossLo}--\V{alignCoveredGrossHi} for gross load and
+\V{alignCoveredEmergencyLo}--\V{alignCoveredEmergencyHi} for emergency operations. The flatter
+mining profile must curtail \V{coveredFlatMWh}~MWh per MW-year to reach its capturable depth, and
+its index falls to \V{alignCoveredFlatGross} for gross load. In the facility model a data center's own peak is driven by cooling on
 the hottest afternoons, which are also the system's. The minimum bill thus keeps a small incentive whose
 timing is well placed and removes the large coincident-peak incentive, whose timing is placed
 less well.
@@ -613,7 +616,8 @@ information captures less of it: break-even values of computing fall to the low 
 dollars per MWh under either rule, and the shortfall in attainability appears only when the
 transmission charge is the load's main price signal. For new loads above 75~MW, the minimum bill
 removes the coincident-peak incentive entirely and leaves an incentive to cap the load's own
-annual peak, which is small in most configurations and well timed when it exists. The developer
+annual peak, which is small in most configurations and well timed when the load's own peak is
+short. The developer
 survey in ERCOT's data center report places the median voluntary curtailment price near
 1,500~\usdmwh{} \citep{ercot2026dc}, between our public-information break-even values for 12CP
 and 4CP. The two quantities are defined differently; even so, the comparison suggests that the

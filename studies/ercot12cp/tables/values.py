@@ -477,6 +477,21 @@ def build(root: Path) -> Registry:  # noqa: PLR0915
             "results/e14/table_s14.csv",
             f"max A over covered A1,A2,A3,A5, {ind}",
         )
+    for ind, ik in (("s_gross", "Gross"), ("s_emergency", "Emergency")):
+        r.add(
+            f"alignCoveredFlat{ik}",
+            float(s14.loc[("covered/A4", ind), "A"]),
+            ".1f",
+            "results/e14/table_s14.csv",
+            f"A[covered/A4,{ind}]",
+        )
+    r.add(
+        "coveredFlatMWh",
+        float(s14.loc[("covered/A4", "s_gross"), "curtailed_mwh"]),
+        ",.0f",
+        "results/e14/table_s14.csv",
+        "curtailed_mwh[covered/A4]",
+    )
     src14, d14 = r.summary("e14")
     for ind, ik in (
         ("s_net", "Net"),
