@@ -2,6 +2,10 @@
 
 ## Methods
 
+### EXPERIMENTS.md 1.7.0
+
+**E09.** The first full-configuration run estimated Shapley effects from 150 random permutations, which left Monte Carlo errors large enough to produce negative effects. The estimator now uses 600 permutations and reports a standard error for each effect. The Shapley effects are exploratory; the Sobol and Morris statistics and the surrogate verification are unchanged.
+
 ### EXPERIMENTS.md 1.6.0
 
 **E17.** The first full-configuration run compared each covered archetype's LLMBD charge with its charge as an ordinary 12CP load at the rate of the scenario without new covered loads, which mixes two rates. The comparison now bills the profile as an ordinary 12CP load in the same 10 GW scenario, at that scenario's rate. The covered-archetype comparison is exploratory; all other E17 results are unchanged.

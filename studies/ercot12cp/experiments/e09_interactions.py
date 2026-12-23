@@ -93,7 +93,7 @@ PLAYERS = (
 ARCHS = ("A1", "A2", "A3-24h", "A4", "A5")
 N_BASE = 128
 N_BOOT = 500
-SHAPLEY_PERMUTATIONS = 150
+SHAPLEY_PERMUTATIONS = 600
 SHAPLEY_NV = 1000
 SHAPLEY_NI = 3
 SEED = 58009
@@ -299,6 +299,7 @@ def shapley(arch, rname: str, rng: np.random.Generator) -> dict:
     var = base.var(axis=0, ddof=1)
     d = len(PLAYERS)
     sh = np.zeros((d, 2))
+    sh_sq = np.zeros((d, 2))
     col = {f: i for i, f in enumerate(FACTORS)}
     for _ in range(SHAPLEY_PERMUTATIONS):
         perm = rng.permutation(d)
@@ -322,11 +323,19 @@ def shapley(arch, rname: str, rng: np.random.Generator) -> dict:
                     vals.append(year_output(arch, rname, uu, yr))
                 cost = np.var(np.array(vals), axis=0, ddof=1)
             sh[perm[j]] += cost - prev
+            sh_sq[perm[j]] += (cost - prev) ** 2
             prev = cost
-    sh /= SHAPLEY_PERMUTATIONS
+    m = SHAPLEY_PERMUTATIONS
+    se = np.sqrt(np.maximum(sh_sq / m - (sh / m) ** 2, 0.0) / m)
+    sh /= m
     names = ["+".join(p) for p in PLAYERS]
     return {
-        dv: {names[i]: float(sh[i, k] / var[k]) if var[k] > 0 else np.nan for i in range(d)}
+        dv: {
+            names[i]: {"effect": float(sh[i, k] / var[k]), "se": float(se[i, k] / var[k])}
+            if var[k] > 0
+            else {"effect": np.nan, "se": np.nan}
+            for i in range(d)
+        }
         for k, dv in enumerate(("net", "summer_reduction"))
     }
 
@@ -566,7 +575,10 @@ def main(argv: list[str] | None = None) -> int:
         .head(2)[["key", "factor", "total", "first"]]
     )
     results = {
-        "status": {"all": "primary" if accepted else "exploratory (surrogate not verified)"},
+        "status": {
+            "sobol_morris": "primary" if accepted else "exploratory (surrogate not verified)",
+            "shapley": "exploratory",
+        },
         "surrogate_verification": {
             "points": int(len(ver)),
             "spearman": rho,
