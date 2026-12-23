@@ -1,0 +1,13 @@
+scenario,share_retaining_12cp_incentive
+s0.25_inc_tic1.0,0.6227
+s0.25_inc_tic1.2,0.9970
+s0.25_tot_tic1.0,0.0003
+s0.25_tot_tic1.2,0.0000
+s0.5_inc_tic1.0,0.1552
+s0.5_inc_tic1.2,0.5807
+s0.5_tot_tic1.0,0.0003
+s0.5_tot_tic1.2,0.0000
+s1.0_inc_tic1.0,0.0003
+s1.0_inc_tic1.2,0.0000
+s1.0_tot_tic1.0,0.0003
+s1.0_tot_tic1.2,0.0000

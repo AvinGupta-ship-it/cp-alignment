@@ -1,0 +1,96 @@
+hc,ablation,value,primary,sign_all_periods,note,ratio,sign_same,within_factor_2,consistent
+HC1,information=climatology,-0.535814,-0.113668,,,4.71383,True,False,False
+HC2,information=climatology,-35511.7,-8750.56,,,4.05822,True,False,False
+HC3,information=climatology,26143.4,22657.2,,,1.15387,True,True,True
+HC4a,information=climatology,9.79324,7.55085,,,1.29697,True,True,True
+HC4b,information=climatology,7.86151,8.27631,,,0.949881,True,True,True
+HC1,information=calibrated,-0.151235,-0.113668,,,1.3305,True,True,True
+HC2,information=calibrated,-11279.6,-8750.56,,,1.28902,True,True,True
+HC3,information=calibrated,22965.3,22657.2,,,1.0136,True,True,True
+HC4a,information=calibrated,8.94225,7.55085,,,1.18427,True,True,True
+HC4b,information=calibrated,8.08176,8.27631,,,0.976494,True,True,True
+HC2,information=perfect,-2924.2,-8750.56,,,0.334172,True,False,False
+HC3,information=perfect,1316.99,22657.2,,,0.058127,True,False,False
+HC4a,information=perfect,33.4722,7.55085,,,4.4329,True,False,False
+HC4b,information=perfect,6.63236,8.27631,,,0.801367,True,True,True
+HC1,peak=12CP-15min,-0.1257,-0.113668,,,1.10584,True,True,True
+HC2,peak=12CP-15min,-9394.69,-8750.56,,,1.07361,True,True,True
+HC3,peak=12CP-15min,21351.8,22657.2,,,0.942383,True,True,True
+HC4a,peak=12CP-15min,7.55085,7.55085,,,1,True,True,True
+HC4b,peak=12CP-15min,6.84736,8.27631,,,0.827344,True,True,True
+HC1,peak=12CP-60min,-0.143166,-0.113668,,,1.25951,True,True,True
+HC2,peak=12CP-60min,-10809.6,-8750.56,,,1.2353,True,True,True
+HC3,peak=12CP-60min,23271.4,22657.2,,,1.02711,True,True,True
+HC4a,peak=12CP-60min,7.55085,7.55085,,,1,True,True,True
+HC4b,peak=12CP-60min,11.1402,8.27631,,,1.34604,True,True,True
+HC1,exposure=0.5,-0.0278365,-0.113668,,,0.244892,True,False,False
+HC2,exposure=0.5,-5523.89,-8750.56,,,0.631261,True,True,True
+HC3,exposure=0.5,45642.9,22657.2,,,2.0145,True,False,False
+HC4a,exposure=0.5,1.24213,7.55085,,,0.164503,True,False,False
+HC4b,exposure=0.5,-0.243174,8.27631,,,-0.029382,False,False,False
+HC1,exposure=1,0.00510455,-0.113668,,,-0.0449074,False,False,False
+HC2,exposure=1,-1405.7,-8750.56,,,0.160641,True,False,False
+HC3,exposure=1,66354.2,22657.2,,,2.92861,True,False,False
+HC4a,exposure=1,-0.353582,7.55085,,,-0.0468268,False,False,False
+HC4b,exposure=1,-1.45514,8.27631,,,-0.17582,False,False,False
+HC1,workload=deferrable,-0.0405492,-0.113668,,,0.356733,True,False,False
+HC2,workload=deferrable,-5461.86,-8750.56,,,0.624173,True,True,True
+HC3,workload=deferrable,22657.2,22657.2,,,1,True,True,True
+HC4a,workload=deferrable,3.35139,7.55085,,,0.443842,True,False,False
+HC4b,workload=deferrable,1.89102,8.27631,,,0.228485,True,False,False
+HC1,demand=no-interchange,-0.172496,-0.113668,,,1.51754,True,True,True
+HC2,demand=no-interchange,-12440.6,-8750.56,,,1.42169,True,True,True
+HC3,demand=no-interchange,21198.3,22657.2,,,0.935609,True,True,True
+HC4a,demand=no-interchange,6.95951,7.55085,,,0.921685,True,True,True
+HC4b,demand=no-interchange,8.57462,8.27631,,,1.03604,True,True,True
+HC1,baseline=B1,-0.113782,-0.113668,,,1.001,True,True,True
+HC2,baseline=B1,-8740.38,-8750.56,,,0.998837,True,True,True
+HC3,baseline=B1,22518.1,22657.2,,,0.993858,True,True,True
+HC4a,baseline=B1,7.55085,7.55085,,,1,True,True,True
+HC4b,baseline=B1,8.27631,8.27631,,,1,True,True,True
+HC1,baseline=B2,-0.113782,-0.113668,,,1.001,True,True,True
+HC2,baseline=B2,-8740.38,-8750.56,,,0.998837,True,True,True
+HC3,baseline=B2,22518.1,22657.2,,,0.993858,True,True,True
+HC4a,baseline=B2,7.55085,7.55085,,,1,True,True,True
+HC4b,baseline=B2,8.27631,8.27631,,,1,True,True,True
+HC2,risk=worst-year,-1254.44,-8750.56,,,0.143355,True,False,False
+HC3,risk=worst-year,21267.5,22657.2,,,0.938665,True,True,True
+HC5,demand=no-interchange,0.155883,0.156111,True,,0.998539,True,True,True
+HC5,peak=12CP-15min,0.155396,0.156111,True,,0.995421,True,True,True
+HC5,peak=12CP-60min,0.157794,0.156111,True,,1.01078,True,True,True
+HC5,baseline=B1,0.169983,0.156111,True,,1.08886,True,True,True
+HC5,baseline=B2,0.198685,0.156111,True,,1.27272,True,True,True
+HC6,"baseline=B0, participation=1 GW",0.399753,0.12996,,,3.07597,True,False,False
+HC6,"baseline=B0, participation=2 GW",0.280037,0.12996,,,2.15479,True,False,False
+HC6,"baseline=B0, participation=10 GW",0.0649833,0.12996,,,0.500026,True,True,True
+HC6,"baseline=B0, participation=20 GW",0.0324833,0.12996,,,0.249949,True,False,False
+HC6,"baseline=B1, participation=1 GW",0.402197,0.12996,,,3.09477,True,False,False
+HC6,"baseline=B1, participation=2 GW",0.28126,0.12996,,,2.1642,True,False,False
+HC6,"baseline=B1, participation=5 GW",0.130447,0.12996,,,1.00374,True,True,True
+HC6,"baseline=B1, participation=10 GW",0.0652267,0.12996,,,0.501898,True,True,True
+HC6,"baseline=B1, participation=20 GW",0.0326067,0.12996,,,0.250898,True,False,False
+HC6,"baseline=B2, participation=1 GW",0.402197,0.12996,,,3.09477,True,False,False
+HC6,"baseline=B2, participation=2 GW",0.28126,0.12996,,,2.1642,True,False,False
+HC6,"baseline=B2, participation=5 GW",0.130447,0.12996,,,1.00374,True,True,True
+HC6,"baseline=B2, participation=10 GW",0.0652267,0.12996,,,0.501898,True,True,True
+HC6,"baseline=B2, participation=20 GW",0.0326067,0.12996,,,0.250898,True,False,False
+HC6,endogeneity=fixed point,,0.12996,,not evaluable: the fixed point did not converge (E13),,False,False,False
+HC7,floor=LLMBD-100,-0.0255427,-0.0129098,,,1.97855,True,True,True
+HC7,floor=LLMBD-carve-out,-0.0129098,-0.0129098,,,1,True,True,True
+HC7,covered=5 GW (E17),-0.00725887,-0.0129098,,,0.562274,True,True,True
+HC7,covered=10 GW (E17),-0.0129098,-0.0129098,,,1,True,True,True
+HC7,covered=20 GW (E17),-0.0213277,-0.0129098,,,1.65205,True,True,True
+HC8,ncp_resolution=30c,0.1475,0.15,,H2b contradicted only at >= 0.15 CPD,0.983333,True,True,True
+HC8,ncp_resolution=30r,0.1475,0.15,,H2b contradicted only at >= 0.15 CPD,0.983333,True,True,True
+HC8,ncp_resolution=60,0.1475,0.15,,H2b contradicted only at >= 0.15 CPD,0.983333,True,True,True
+HC1,exposure=1 & information=climatology,-0.0472559,-0.113668,,,0.415735,True,False,False
+HC1,information=climatology & exposure=0.5,-0.134001,-0.113668,,,1.17888,True,True,True
+HC2,risk=worst-year & exposure=1,11473.1,-8750.56,,,-1.31113,False,False,False
+HC2,risk=worst-year & information=climatology,-25252.2,-8750.56,,,2.88578,True,False,False
+HC2,exposure=1 & information=climatology,-11336.1,-8750.56,,,1.29547,True,True,True
+HC3,information=perfect & exposure=1,44289.8,22657.2,,,1.95478,True,True,True
+HC3,information=perfect & exposure=0.5,21602.4,22657.2,,,0.953444,True,True,True
+HC4a,exposure=1 & information=perfect,-5.59597,7.55085,,,-0.741105,False,False,False
+HC4a,exposure=0.5 & information=perfect,-8.91012,7.55085,,,-1.18002,False,False,False
+HC4b,exposure=1 & workload=deferrable,0.173725,8.27631,,,0.0209907,True,False,False
+HC4b,exposure=0.5 & workload=deferrable,0.188219,8.27631,,,0.022742,True,False,False

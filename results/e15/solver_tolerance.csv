@@ -1,0 +1,5 @@
+deadline_h,exposed,net_default,net_tight,relative_change
+6,False,27833,27833,0
+24,False,24521.9,24521.9,0
+24,True,149868,149869,3.9351e-07
+72,True,149639,149644,2.94524e-05

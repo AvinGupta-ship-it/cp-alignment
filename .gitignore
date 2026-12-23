@@ -18,3 +18,15 @@ results/*
 !results/e*/
 results/e*/*
 !results/e*/summary.json
+!results/e*/*.csv
+
+# LaTeX build files
+paper/**/*.aux
+paper/**/*.log
+paper/**/*.bbl
+paper/**/*.blg
+paper/**/*.fls
+paper/**/*.fdb_latexmk
+paper/**/*.out
+paper/**/*.toc
+paper/**/*.synctex.gz
