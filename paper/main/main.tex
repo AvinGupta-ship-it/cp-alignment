@@ -18,7 +18,7 @@
 
 \input{../generated/values.tex}
 \newcommand{\pct}{\,\%}
-\newcommand{\ci}[2]{[#1,\,#2]}
+\newcommand{\ci}[2]{[#1, #2]}
 \newcommand{\usdmwh}{USD/MWh}
 \newcommand{\kusd}{thousand USD per MW-year}
 \graphicspath{{../figures/}}
@@ -28,6 +28,7 @@ demand, and the alignment of large computing-load flexibility with grid stress}
 \author{Avin Gupta}
 \date{December 2026}
 
+\hyphenation{ERCOT}
 \begin{document}
 \maketitle
 
@@ -301,7 +302,11 @@ better on one in at least 80\pct{} of 2,000 bootstrap draws.
 Eight hypotheses with estimands, predictions and decision rules were fixed before the
 experiments (Table~\ref{tab:hypotheses}). Changes made after an experiment's first full run are
 versioned in the repository's changelog, the affected analyses are labeled exploratory, and no
-change altered a decision rule.
+change altered a decision rule. Results reported here that are exploratory under this rule are the
+break-even values and covered-load capping results, the capturable slice $W_{250}$ (whose H2b
+verdict could not change), attainability under real-time exposure, the comparison of ERCOT and
+EIA-930 forecasts, the alignment of covered loads, their premium over ordinary billing, and the
+Shapley effects; each is marked where it appears.
 
 \section{Validation}\label{sec:validation}
 
@@ -385,7 +390,7 @@ in stress by indicator, with Wilson intervals \citep{wilson1927}.}
 Public forecasts carry modest skill. At the 09:00 decision the scenario model's Brier skill
 against climatology is \V{bssTwelveDayOf} \ci{\V{bssTwelveDayOfLo}}{\V{bssTwelveDayOfHi}} for
 12CP windows and \V{bssFourDayOf} \ci{\V{bssFourDayOfLo}}{\V{bssFourDayOfHi}} for 4CP intervals.
-On matched days in 2025--2026, ERCOT's own load forecast improves day-ahead skill by
+On matched days in 2025--2026, ERCOT's own load forecast improves day-ahead skill (exploratory) by
 \V{bssErcotDayAhead} \ci{\V{bssErcotDayAheadLo}}{\V{bssErcotDayAheadHi}} relative to the
 federal series.
 
@@ -400,7 +405,7 @@ attainability falls to \V{alphaTwelveThousand} while 4CP keeps \V{alphaFourThous
 prediction, that the shortfall concentrates in shoulder months, is not borne out: 12CP
 attainability at 100~\usdmwh{} is \V{alphaSummerOne} in summer, \V{alphaShoulderOne} in
 shoulder months and lowest in winter at \V{alphaWinterOne} \ci{\V{alphaWinterOneLo}}{\V{alphaWinterOneHi}}.
-Under real-time exposure the contrast vanishes: both rules attain \V{alphaTwelveExposedOne}
+Under real-time exposure (exploratory) the contrast vanishes: both rules attain \V{alphaTwelveExposedOne}
 and the difference is \V{deltaAlphaExposedOne} \ci{\V{deltaAlphaExposedOneLo}}{\V{deltaAlphaExposedOneHi}},
 because energy arbitrage common to both rules dominates the value.
 
@@ -417,14 +422,14 @@ on the fixed-price contract, with 90\pct{} block-bootstrap intervals.}
 \subsection{Which values of computing make curtailment worthwhile}
 With perfect foresight the break-even value of computing is \V{breakEvenFourPF}~\usdmwh{} under
 4CP and \V{breakEvenTwelvePF}~\usdmwh{} under 12CP, within one step of the threshold grid of the
-analytical values (Fig.~\ref{fig:breakeven}). Public information lowers them to
+analytical values (Fig.~\ref{fig:breakeven}). Public information lowers them (exploratory) to
 \V{breakEvenFourPub} \ci{\V{breakEvenFourPubLo}}{\V{breakEvenFourPubHi}} and
 \V{breakEvenTwelvePub} \ci{\V{breakEvenTwelvePubLo}}{\V{breakEvenTwelvePubHi}}~\usdmwh. The
 information penalty is far larger than the dilution penalty: realistic forecasts compress the
 two rules into overlapping intervals, while perfect foresight separates them by the full ratio of
 interval counts and lengths.
 
-For covered loads the incentive is of a different kind. The median capturable depth
+For covered loads the incentive is of a different kind (exploratory results). The median capturable depth
 $\mathrm{NCP}-0.85\,\mathrm{CPD}$ across facility profiles is \V{coveredDepthMedian}\pct{} of CPD.
 Capping the full depth breaks even at \V{coveredVStarLo}--\V{coveredVStarHi}~\usdmwh{} for the
 inference, training, batch and mixed profiles and at \V{coveredVStarFlat}~\usdmwh{} for the
@@ -530,7 +535,8 @@ prespecified rule, two of four intervals excluding zero support no directional c
 energy from deferred work lands in stress intervals at \V{alignReboundGross} to
 \V{alignReboundEmergency} times the chance rate.
 
-Covered loads capping their own peak are the most aligned of all when their peaks are short:
+Covered loads capping their own peak (exploratory) are the most aligned of all when their peaks
+are short:
 for the inference, training, batch and mixed profiles the index is
 \V{alignCoveredGrossLo}--\V{alignCoveredGrossHi} for gross load and
 \V{alignCoveredEmergencyLo}--\V{alignCoveredEmergencyHi} for emergency operations. The flatter
@@ -556,7 +562,8 @@ A flat load's share of TCOS rises under 12CP in every period, by \V{flatRise}\pc
 bear \V{coveredShareLo}--\V{coveredShareHi}\pct{} of TCOS under the minimum bill
 (\V{coveredShareTen}\pct{} at 10~GW), which lowers the rate paid by everyone else by
 \V{llmbdRateLo}--\V{llmbdRateHi}\pct{} relative to billing the same loads on ordinary 12CP
-demand. Their premium over ordinary billing is \V{llmbdPremiumLo}--\V{llmbdPremiumHi}~\kusd.
+demand. Their premium over ordinary billing is \V{llmbdPremiumLo}--\V{llmbdPremiumHi}~\kusd{}
+(exploratory).
 When covered loads cap their peaks, other customers' rate rises by \V{cappingRateRise}\pct{}, and
 when 1 to 5~GW of existing flexible load responds to the coincident-peak incentive, the rate
 rises by \V{responseRateLo}--\V{responseRateHi}\pct: both are transfers, since TCOS is fixed.

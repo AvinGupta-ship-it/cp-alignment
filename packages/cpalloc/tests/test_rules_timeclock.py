@@ -85,3 +85,15 @@ def test_validate_index_rejects_naive_and_offgrid():
         validate_index(pd.date_range("2024-01-01", periods=4, freq="15min"))
     with pytest.raises(DataCompletenessError):
         validate_index(pd.date_range("2024-01-01 00:05", periods=4, freq="15min", tz="UTC"))
+
+
+def test_bundled_specs_match_repository() -> None:
+    """The package's bundled rule specifications are byte-identical to specs/rules."""
+    from conftest import SPECS
+
+    if SPECS is None or SPECS == rules.BUNDLED_DIR:
+        pytest.skip("repository rule specifications not available")
+    repo = {p.name: p.read_bytes() for p in SPECS.glob("*.yaml")}
+    pkg = {p.name: p.read_bytes() for p in rules.BUNDLED_DIR.glob("*.yaml")}
+    assert repo == pkg
+    assert rules.bundled("ercot_12cp_2026") == rules.BUNDLED_DIR / "ercot_12cp_2026.yaml"

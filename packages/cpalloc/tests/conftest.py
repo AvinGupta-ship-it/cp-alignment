@@ -26,7 +26,7 @@ def _find_specs() -> Path | None:
         candidate = parent / "specs" / "rules"
         if candidate.is_dir():
             return candidate
-    return None
+    return rules.BUNDLED_DIR if rules.BUNDLED_DIR.is_dir() else None
 
 
 SPECS = _find_specs()

@@ -26,12 +26,13 @@ from cpalloc.rules import (
     CoincidentPeakRule,
     MinimumBillingDemandRule,
     RuleSpec,
+    bundled,
     load,
     load_cp,
     load_floor,
 )
 
-__version__ = "0.1.0.dev0"
+__version__ = "0.1.0"
 
 __all__ = [
     "Allocation",
@@ -46,6 +47,7 @@ __all__ = [
     "RuleSpec",
     "RuleSpecError",
     "allocate",
+    "bundled",
     "candidate_windows",
     "coincident_demand",
     "coincident_demand_range",

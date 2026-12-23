@@ -1,0 +1,228 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage{mathpazo}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[authoryear,round]{natbib}
+\usepackage{microtype}
+\usepackage[section]{placeins}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={ERCOT's 12CP rule and large-load minimum bill: what changes for flexible computing loads},pdfauthor={Avin Gupta}}
+
+\input{../generated/values.tex}
+\newcommand{\pct}{\,\%}
+\newcommand{\ci}[2]{[#1, #2]}
+\newcommand{\usdmwh}{USD/MWh}
+\newcommand{\kusd}{thousand USD per MW-year}
+\graphicspath{{../figures/}}
+
+\title{ERCOT's 12CP rule and large-load minimum bill:\\ what changes for flexible computing
+loads\\[0.4em]\large Technical note}
+\author{Avin Gupta}
+\date{December 2026}
+
+\hyphenation{ERCOT}
+\begin{document}
+\maketitle
+
+\section*{Key points}
+\begin{itemize}[leftmargin=1.2em,itemsep=0.3em]
+\item ERCOT's transmission charges move from four summer 15-minute peaks (4CP) to the highest
+30-minute window of every month (12CP), and new loads of 75~MW or more pay a minimum bill for at
+least fifteen years \citep{puct2026}.
+\item For a new covered interconnection metered at 15 minutes, the 12CP term of the minimum bill
+can never bind. Coincident-peak curtailment saves such a load nothing; only capping its own
+annual peak above 85\pct{} of contracted demand reduces its bill.
+\item Under revenue recovery a flat load pays \V{flatRise}\pct{} more under 12CP (range
+\V{flatRiseLo}--\V{flatRiseHi}\pct{} over 2019--2026), because shoulder-month peaks lower the
+denominator.
+\item With public forecasts and a fixed-price energy contract, a flexible load captures
+\V{alphaTwelveOne} of the value it could capture with perfect foresight under 12CP and
+\V{alphaFourOne} under 4CP. Under real-time price exposure the two rules perform alike.
+\item Curtailment induced by either rule lands on gross-load peaks far more often than on net-load,
+scarcity-price or emergency intervals.
+\item Aggregate curtailment by many loads following the same public forecast moves the peak; in
+summer it lowers the recomputed peak by only \V{gammaSummer}~MW per MW curtailed.
+\end{itemize}
+
+\section{The rules}
+
+Table~\ref{tab:rules} summarizes the rules with the clauses that set them. Three features matter
+for flexible loads. First, the reward for being absent at a measured period falls from one quarter
+to one twelfth of the annual rate, but there are three times as many periods and each is twice as
+long, so at a fixed rate a load that avoids every measured period still avoids the whole charge. Second, the rate
+is TCOS divided by the sum of billing demands, and the 12CP denominator is smaller because it
+includes lower shoulder-month peaks. Third, for covered loads the billing demand is at least the
+greatest of 85\pct{} of contracted peak demand (CPD), the customer's highest non-coincident peak
+(NCP) of the year and its 12CP demand. The rule is effective 6~January~2027; the first 12CP
+measurement period runs from October~2026 to September~2027 \citep{puct2026tr}.
+
+\input{../generated/table1.tex}
+
+\section{How the analysis works}
+
+The analysis replays ERCOT billing periods 2019--2026 with public data. A 15-minute system demand
+series excluding exports and wholesale storage load is built from ERCOT generation by fuel and
+federal interchange data \citep{eia930}; it reproduces the official 4CP interval exactly in
+\V{eOneExact}\pct{} of \V{eOneN} months and within one interval in \V{eOneWithin}\pct. Five
+computing archetypes (inference, training, batch analytics, interruptible mining and a mixed site)
+decide twice a day whether to curtail or defer work, using peak probabilities from the EIA-930
+day-ahead demand forecast. Their response is aggregated, monthly peaks are recomputed, the
+resulting reductions are compared with independent stress indicators, and transmission costs are
+reallocated so that they always sum to TCOS. Every number in this note is generated from the
+result files of the open repository listed at the end, and \V{eEighteenPassed} of
+\V{eEighteenChecks} analytical checks pass. Analyses added after an experiment's first run, including the
+break-even values, covered-load capping and results under real-time exposure, are labeled
+exploratory in the companion article.
+
+\section{Results}
+
+\subsection{Rates and the flat load}
+Holding load fixed, a constant load pays the same under either rule at a fixed rate,
+\V{flatCharge}~million USD a year for 100~MW at the 2026 rate. Under revenue recovery its charge
+rises by \V{rhoMedianPct}\pct{} at the median of 2019--2026, with every year's lower bound above
+5\pct. If the 4CP denominator is corrected for the response that historical 4CP intervals already
+contain, the rise is \V{rhoAddbackMax}\pct. If 10~GW of new covered load billed at its minimum
+joins the 12CP denominator, the ratio returns to within \V{rhoLlmbdTen}\pct{} of parity.
+
+\subsection{New covered loads}
+A covered load's 12CP demand is an average of window means, each of which is bounded by the
+load's own 15-minute peak. The 12CP term therefore never sets its bill
+(\V{eFiveViolations} violations in \V{eFiveProfileYears} profile-years), and its bill depends
+only on whether its own annual peak exceeds 85\pct{} of CPD. The median capturable depth is
+\V{coveredDepthMedian}\pct{} of CPD (Fig.~\ref{fig:breakeven}b). Capping the full depth breaks
+even at \V{coveredVStarLo}--\V{coveredVStarHi}~\usdmwh{} of computing value for most profiles. At
+250~\usdmwh{} the slice worth capping is zero in \V{eFiveShareZero}\pct{} of high-load-factor
+configurations and reaches \V{eFiveWFifteen}\pct{} of CPD where short, cooling-driven peaks make
+the top megawatts cheap to shave. Expanded interconnections keep the 12CP incentive unless their
+interconnection-capacity cap binds (SI Table~S5b).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig4_break_even.pdf}
+\caption{Break-even values of computing. (a) Net value of an interruptible load under 4CP and
+12CP with perfect foresight and public information. (b) Covered loads capping their own NCP.
+(c) Slice worth capping at 250~\usdmwh{} by NCP/CPD and load factor.}
+\label{fig:breakeven}
+\end{figure}
+
+\subsection{Existing flexible loads}
+With perfect foresight, curtailment pays if computing is worth less than
+\V{breakEvenFourPF}~\usdmwh{} under 4CP or \V{breakEvenTwelvePF}~\usdmwh{} under 12CP. With
+public forecasts the thresholds fall to \V{breakEvenFourPub}
+\ci{\V{breakEvenFourPubLo}}{\V{breakEvenFourPubHi}} and \V{breakEvenTwelvePub}
+\ci{\V{breakEvenTwelvePubLo}}{\V{breakEvenTwelvePubHi}}~\usdmwh{} (Fig.~\ref{fig:breakeven}a),
+because catching each measured period takes many alerted hours. The developer survey in ERCOT's
+data center report places the median voluntary curtailment price near 1,500~\usdmwh{}
+\citep{ercot2026dc}, between the two public-information thresholds.
+
+On a fixed-price contract the share of perfect-foresight value attained at 100~\usdmwh{} falls
+from \V{alphaFourOne} \ci{\V{alphaFourOneLo}}{\V{alphaFourOneHi}} under 4CP to
+\V{alphaTwelveOne} \ci{\V{alphaTwelveOneLo}}{\V{alphaTwelveOneHi}} under 12CP, and winter months
+yield the least (\V{alphaWinterOne}). Median net value per MW-year falls from
+\V{netATwoFour} to \V{netATwoTwelve} thousand USD for a training archetype and from
+\V{netAFourFour} to \V{netAFourTwelve} for interruptible mining. Under real-time price exposure
+the values are higher and nearly equal across rules (\V{netAFourFourExposed} and
+\V{netAFourTwelveExposed} for mining), because energy arbitrage dominates. Deferring work instead
+of discarding it adds \V{deferGainThree}~\kusd{} for batch analytics under 12CP, and rebound that
+lands inside a measured window gives back at most \V{reboundOffsetMax}\pct{} of the saving.
+
+\subsection{Aggregate response}
+When 5~GW of interruptible load follows the same public 12CP schedule, the recomputed peak falls
+by \V{reduceFiveSummer}~MW in summer months, \V{reduceFiveShoulder}~MW in shoulder months and
+\V{reduceFiveWinter}~MW in winter, against \V{centralFiveSummer}, \V{centralFiveShoulder} and
+\V{centralFiveWinter}~GW for a central planner using the same energy. Summer peaks are flat-topped,
+so curtailment in the forecast window shifts the peak to a nearly equal interval. When agents
+anticipate each other's response, decisions keep switching: none of \V{fixedPointRuns} fixed-point
+runs converged.
+
+\subsection{Alignment with stress}
+The alignment index measures how much more often curtailed energy falls in stress intervals than
+chance would place it (Fig.~\ref{fig:alignment}). Under 12CP it is \V{alignTwelveGross} for top
+gross-load intervals, \V{alignTwelveNet} for net load, \V{alignTwelveEmergency} for ERCOT
+emergency operations and \V{alignTwelvePrice} for prices of 1,000~\usdmwh{} or more. Moving from 4CP
+to 12CP raises alignment with scarcity prices and emergency operations, while the changes for net
+load and price adders are not distinguishable from zero; by the prespecified rule this supports no
+directional claim. Covered loads that
+cap short, cooling-driven peaks align closely with gross-load peaks
+(\V{alignCoveredGrossLo}--\V{alignCoveredGrossHi}); a flat profile does not
+(\V{alignCoveredFlatGross}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig7_alignment.pdf}
+\caption{Alignment of induced curtailment with stress, for existing loads responding to the
+transmission incentive (a) and covered loads capping their own peak (b). $A=1$ is chance.}
+\label{fig:alignment}
+\end{figure}
+
+\subsection{Who pays}
+New covered loads of 5--20~GW bear \V{coveredShareLo}--\V{coveredShareHi}\pct{} of TCOS under the
+minimum bill, which lowers the rate for everyone else by \V{llmbdRateLo}--\V{llmbdRateHi}\pct{}
+relative to billing the same loads on ordinary 12CP demand (Fig.~\ref{fig:incidence}). Their
+premium over ordinary billing is \V{llmbdPremiumLo}--\V{llmbdPremiumHi}~\kusd. Response by
+existing flexible loads raises everyone else's rate by \V{responseRateLo}--\V{responseRateHi}\pct;
+with TCOS fixed, these are transfers. DSP-level 12CP shares cannot be identified from public data.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig8_incidence.pdf}
+\caption{Incidence under revenue recovery: (a) flat 100~MW charge by period; (b) shares of TCOS
+with 10~GW of new covered loads; (c) bounds on DSP share changes.}
+\label{fig:incidence}
+\end{figure}
+
+\subsection{Alternative designs}
+Among eight revenue-equivalent designs with 10~GW of new large loads, none robustly dominates
+another. A single annual peak gives flexible loads the most private value (\V{oOneOne}~\kusd)
+and the flat load the lowest charge; stress-weighted allocation gives the largest stress relief
+(\V{oTwoStress}~MW); the adopted design gives \V{oTwoAdopted}~MW because its floor removes the
+incentive from the new loads.
+
+\section{Sensitivity}
+Of \V{hcCount} headline conclusions, \V{robustCount} survive every ablation with an unchanged sign
+and less than a twofold change in magnitude: the higher flat-load charge, the rate relief from the
+minimum bill, and the size class of the capping slice. The attainability and private-value
+contrasts between rules depend on the energy contract; the gross-load alignment of existing loads
+reverses under real-time exposure; the shoulder-summer contrast in aggregate efficiency depends on
+participating capacity.
+
+\section{Implications for practitioners}
+\begin{itemize}[leftmargin=1.2em,itemsep=0.3em]
+\item \textbf{New large loads.} Under 15-minute metering, coincident-peak forecasting has no
+transmission value for a covered new interconnection. What matters is the shape of the facility's
+own annual peak relative to 85\pct{} of contracted demand, and the contracted demand itself.
+\item \textbf{Existing flexible loads.} The coincident-peak incentive survives under 12CP but is
+spread over twelve months, and winter months yield the lowest share of attainable value. Loads exposed to
+real-time prices lose little; loads on fixed-price contracts lose more.
+\item \textbf{Analysts and utilities.} Public forecasts overstate peak probability on average, and
+a population acting on the same forecast changes the peak it targets. Estimates of aggregate
+response that ignore this overstate peak relief.
+\item \textbf{Cost allocation.} The move to 12CP raises the share of high-load-factor customers;
+the minimum bill offsets part of the rate effect as new covered load grows.
+\end{itemize}
+
+\section{Limitations}
+The archetypes are scenario points, and no facility's behavior is identified. Wholesale prices are
+taken as given. Stress indicators are proxies; avoided outages, congestion relief and avoided
+transmission investment are not estimated. Public forecasts understate what sophisticated
+operators know. Retail pass-through through class allocators is not modeled. All results are
+historical replays and model-conditioned counterfactuals made before any 12CP period has ended.
+
+\section*{Data and code}
+Code, data acquisition, prespecified experiments and result files:
+\url{https://github.com/AvinGupta-ship-it/cp-alignment}. The full analysis is in the companion
+article and its Supplementary Information.
+
+\bibliographystyle{plainnat}
+\bibliography{../references}
+
+\end{document}

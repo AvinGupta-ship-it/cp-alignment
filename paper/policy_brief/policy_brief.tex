@@ -1,0 +1,110 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage{mathpazo}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Policy brief: ERCOT's 12CP rule, the large-load minimum bill and flexible computing},pdfauthor={Avin Gupta}}
+\titleformat{\section}{\normalfont\bfseries\large}{}{0em}{}
+\titlespacing*{\section}{0pt}{0.8em}{0.3em}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\columnsep}{1.6em}
+
+\input{../generated/values.tex}
+\newcommand{\pct}{\,\%}
+\newcommand{\usdmwh}{USD/MWh}
+
+\hyphenation{ERCOT}
+\begin{document}
+\pagestyle{empty}
+{\Large\bfseries ERCOT's 12CP rule, the large-load minimum bill and flexible computing\par}
+\vspace{0.2em}
+{\large Policy brief \quad\textbar\quad Avin Gupta \quad\textbar\quad December 2026\par}
+\vspace{0.6em}
+\hrule
+\vspace{0.6em}
+
+\begin{multicols}{2}
+
+\section{What changed}
+On 17 December 2026 the Public Utility Commission of Texas replaced ERCOT's four summer
+coincident peaks (4CP) with the highest 30-minute window of every month (12CP) as the basis for
+allocating transmission costs, effective 6 January 2027 (Project No.~58000). It also created a
+minimum billing demand for new or expanded loads of 75~MW or more that were not energized by
+8~October~2026: for at least fifteen years they pay on the greatest of 85\pct{} of contracted
+demand, their own highest annual demand and their 12CP demand.
+
+\section{What this brief reports}
+These findings come from a replay of ERCOT billing periods 2019--2026 with public data and
+modeled computing loads. They are counterfactuals: no 12CP period has ended, and no observed
+post-reform behavior is reported. Every figure below comes from the open analysis at
+\url{https://github.com/AvinGupta-ship-it/cp-alignment}. Figures for covered loads' capping and for loads
+exposed to real-time prices come from analyses labeled exploratory.
+
+\section{Incentives to curtail}
+\begin{itemize}[leftmargin=1em,itemsep=0.2em,topsep=0.2em]
+\item \textbf{New covered loads lose the coincident-peak incentive.} A load's 12CP demand can
+never exceed its own 15-minute peak, so the 12CP term of the minimum bill never binds. Curtailing at
+system peaks saves a covered new load nothing; only capping its own annual peak above 85\pct{} of
+contracted demand does.
+\item \textbf{That remaining incentive is usually small.} The median room to cap is
+\V{coveredDepthMedian}\pct{} of contracted demand, and in \V{eFiveShareZero}\pct{} of
+high-load-factor cases capping is not worth it at a computing value of 250~\usdmwh.
+\item \textbf{Existing flexible loads keep a weaker incentive.} With public forecasts and a
+fixed-price energy contract, a flexible load attains \V{alphaTwelveOne} of its perfect-foresight
+value under 12CP against \V{alphaFourOne} under 4CP. Loads exposed to real-time prices see little
+difference between the rules.
+\item \textbf{Expansions differ.} Expanded sites keep the 12CP incentive unless their
+interconnection-capacity cap binds.
+\end{itemize}
+
+\section{Alignment with grid stress}
+\begin{itemize}[leftmargin=1em,itemsep=0.2em,topsep=0.2em]
+\item Curtailment induced by either rule falls on the highest gross-demand intervals far more often
+than on high net-load, scarcity-price or emergency intervals. Under 12CP, curtailed energy is
+\V{alignTwelveGross} times as likely as chance to fall in top gross-load intervals, against
+\V{alignTwelveNet} for net load and \V{alignTwelveEmergency} for emergency operations.
+\item 12CP raises overlap with scarcity prices and emergency operations relative to 4CP; other
+changes are not distinguishable from zero.
+\item When many loads act on the same forecast, the peak moves. With 5~GW following a public
+schedule, summer peaks fall by \V{reduceFiveSummer}~MW on average, against \V{centralFiveSummer}~GW
+if the same energy were placed optimally.
+\end{itemize}
+
+\section{Who pays}
+\begin{itemize}[leftmargin=1em,itemsep=0.2em,topsep=0.2em]
+\item Holding total transmission cost fixed, a steady load pays \V{flatRise}\pct{} more under 12CP
+(range \V{flatRiseLo}--\V{flatRiseHi}\pct{} over 2019--2026), because shoulder-month peaks are lower
+and the rate rises.
+\item New covered loads of 5--20~GW would bear \V{coveredShareLo}--\V{coveredShareHi}\pct{} of
+transmission cost under the minimum bill and lower everyone else's rate by
+\V{llmbdRateLo}--\V{llmbdRateHi}\pct.
+\item Charge reductions from curtailment are transfers to other customers, since total cost is
+fixed; their social value depends on whether they coincide with stress.
+\item Effects for individual distribution utilities cannot be determined from public data.
+\end{itemize}
+
+\section{Trade-offs among designs}
+Eight designs that recover the same revenue were compared with 10~GW of new large loads. None is
+better than another on every outcome in at least 80\pct{} of uncertainty draws. Designs that pay
+flexible loads most (a single annual peak, \V{oOneOne} thousand USD per MW-year) differ from those
+that relieve the most stress (stress-weighted allocation, \V{oTwoStress}~MW) and from those that
+protect steady or summer-peaking customers. The adopted design delivers little induced relief from
+new loads (\V{oTwoAdopted}~MW) because its floor removes their incentive, and the same floor
+shifts transmission cost toward those loads.
+
+\section{What is not known}
+The analysis does not estimate avoided outages, congestion relief or avoided transmission
+investment, and the modeled facilities are scenarios. Of \V{hcCount} headline conclusions,
+\V{robustCount} hold under every sensitivity test; others depend on energy contracts or the amount
+of flexible capacity. Observed 12CP outcomes, available after September 2027, will test these
+results.
+
+\end{multicols}
+\end{document}

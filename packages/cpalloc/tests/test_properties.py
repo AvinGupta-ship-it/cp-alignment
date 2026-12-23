@@ -64,6 +64,8 @@ def test_new_interconnection_floor_dominance(seed, cpd):
 
     from cpalloc import rules
 
+    if SPECS is None:
+        pytest.skip("repository rule specifications not available")
     rule = rules.load_floor(SPECS / "ercot_llmbd_2026.yaml")
     res = llmbd_new_interconnection(rule, contracted_peak_demand=cpd, ncp=ncp_v, cp12=cp12)
     assert all(res.value >= v for v in res.terms.values())

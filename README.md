@@ -85,6 +85,34 @@ Each figure script reads result files only and writes vector PDF and SVG to `pap
 
 Validation outputs are written to `results/validation/`; each experiment writes its tables and a `summary.json` run record (configuration, code version, input and output digests) to `results/<experiment>/`.
 
+## Manuscripts
+
+```bash
+python studies/ercot12cp/tables/make_all.py --root .   # values, Tables 1-3, Tables S1-S19
+cd paper/main && latexmk -pdf main.tex                 # article
+cd paper/si && latexmk -pdf si.tex                     # Supplementary Information
+cd paper/technical_note && latexmk -pdf technical_note.tex
+cd paper/policy_brief && latexmk -pdf policy_brief.tex
+cd paper/outreach && latexmk -pdf outreach_summary.tex
+```
+
+Every number in the documents is a `\V{key}` macro defined in `paper/generated/values.tex`, which
+is written from result files; `paper/generated/value_sources.csv` lists the source file and field
+of each value, and an undefined key stops the build. `paper/CITATION_CHECK.md` records how each
+reference was confirmed.
+
+## Release
+
+```bash
+pip install build
+python tools/build_release.py --root . --out dist
+```
+
+builds the sdists and wheels of both packages and writes `dist/SHA256SUMS` (artifacts and
+compiled documents) and `dist/environment.txt`. Citation metadata are in `CITATION.cff` and
+`.zenodo.json`.
+
 ## License
 
-Code: BSD-3-Clause (`LICENSE`).
+Code: BSD-3-Clause (`LICENSE`). Documentation, manuscripts, figures and derived result tables:
+CC BY 4.0 (`LICENSE-docs`). Third-party software and data: `THIRD_PARTY_NOTICES.md`.

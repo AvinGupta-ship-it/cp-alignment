@@ -1,0 +1,11 @@
+Documentation, manuscripts, figures and derived result tables
+
+Copyright (c) 2026, Avin Gupta
+
+The documentation (docs/, RESEARCH_MANUAL.md, package README files), the manuscript sources and
+compiled documents under paper/, the figures under paper/figures/ and the derived result tables
+under results/ are licensed under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0). The legal code is at https://creativecommons.org/licenses/by/4.0/legalcode.
+
+Source code is licensed separately under the BSD 3-Clause License (LICENSE). Third-party data
+and software remain under their own terms (THIRD_PARTY_NOTICES.md).

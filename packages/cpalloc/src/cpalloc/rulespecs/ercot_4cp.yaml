@@ -1,0 +1,40 @@
+rule_id: ercot_4cp
+status: superseded
+jurisdiction: ERCOT
+title: "Four coincident peak (4CP) wholesale transmission allocation (pre-reform)"
+citations:
+  - {register_id: R-06, clause: "16 TAC 25.192(b)(1), effective 12/20/22", status: verified-primary}
+  - {register_id: R-06, clause: "16 TAC 25.192(d), effective 12/20/22", status: verified-primary}
+  - {register_id: R-15, clause: "ERCOT Nodal Protocols 9.17.1", status: verified-primary}
+  - {register_id: R-09, clause: "ERCOT annual 4CP report under 25.192(d)", status: verified-primary}
+vintage:
+  superseded_by: ercot_12cp_2026
+  last_measurement_period: {months: [6, 7, 8, 9], year: 2026}
+billing_period:
+  months: [6, 7, 8, 9]
+  local_timezone: America/Chicago
+interval:
+  length_min: 15
+  rolling_step_min: 15
+  alignment: "15-minute settlement intervals"
+  citation: "R-15 Protocols 9.17.1; 25.192(d): measurement in accordance with ERCOT protocols"
+peak_selection:
+  months: [6, 7, 8, 9]
+  peaks_per_month: 1
+  quantity: "ERCOT coincident peak demand"
+  exclusions: [export_out_of_ercot, wholesale_storage_load]
+  measurement_basis: {value: settlement, citation: "R-15 Protocols 9.17.1"}
+  tie_rule: {value: earliest, interpretation: I-02}
+  straddle_rule: {value: month_of_window_start, interpretation: I-01}
+determinant:
+  level: dsp
+  aggregation: mean
+  includes: [transmission_voltage_load]
+  citation: "R-06 16 TAC 25.192(d)"
+rate:
+  numerator: tcos
+  denominator: ercot_4cp
+  conversion: "annual rate converted to monthly; monthly charge = TSP monthly rate x DSP previous-year average 4CP demand"
+  lag_years: 1
+  citation: "R-06 16 TAC 25.192(b)(1)"
+interpretations: [I-01, I-02]

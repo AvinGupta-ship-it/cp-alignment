@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "cpalloc"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Rule-specified coincident-peak and non-coincident-peak billing determinants, minimum billing demands, and transmission revenue-requirement allocation"
 readme = "README.md"
 requires-python = ">=3.11"

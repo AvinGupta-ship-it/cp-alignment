@@ -226,17 +226,18 @@ def s5(root: Path) -> tuple[str, str]:
     a = table(
         "S5a",
         "LLMBD regimes of new covered interconnections, by NCP metering resolution, over facility "
-        "profile-years crossed with the grid of contracted-to-peak ratios $\\kappa$ (cases): share of profile-years in which each term of the minimum bill binds, the "
+        "profile-years crossed with the grid of contracted-to-peak ratios $\\kappa$ (cases): share of cases (\\%) in which each term of the minimum bill binds, the "
         "largest excess $\\omega$ of 12CP demand over NCP, and the largest capturable slice "
-        "$W_{250}$ for load factors of at least 0.8 (all as \\% of CPD where applicable).",
+        "$W_{250}$ for load factors of at least 0.8 (all as \\% of CPD where applicable). The "
+        "$W_{250}$ column is exploratory (changelog 1.5.0).",
         [
             "NCP metering",
             "Cases",
-            "0.85 CPD binds (\\%)",
-            "NCP binds (\\%)",
-            "12CP binds (\\%)",
-            "Max $\\omega$ (\\% CPD)",
-            "Max $W_{250}$ (\\% CPD)",
+            "0.85 CPD binds",
+            "NCP binds",
+            "12CP binds",
+            "Max $\\omega$",
+            "Max $W_{250}$",
         ],
         rows,
         "lrrrrrr",
@@ -327,7 +328,7 @@ def s6(root: Path) -> tuple[str, str]:
         "S6b",
         "ERCOT's seven-day load forecast against the EIA-930 forecast on matched days, 2025--2026: "
         "Brier skill of the ERCOT-based scenario model relative to the EIA-930-based model, with "
-        "90\\,\\% intervals.",
+        "90\\,\\% intervals. Exploratory (changelog 1.1.0).",
         ["Rule", "Decision", "Months", "Days", "BSS (ERCOT vs EIA-930)"],
         rows_b,
         "lllrl",
@@ -563,7 +564,7 @@ def s11(root: Path) -> tuple[str, str]:
         "Break-even values of computing (USD/MWh) for the interruptible load at full depth under the "
         "P6 rule, with 90\\,\\% intervals; curtailment hours per MW of determinant $H$ and share of "
         "the determinant captured at the break-even point; analytical perfect-foresight value "
-        "$R/H$.",
+        "$R/H$. Exploratory (changelog 1.3.0).",
         ["Rule", "Information", "Break-even $v$", "$H$ (h)", "Captured", "$R/H$ analytical"],
         rows,
         "lllrrr",
@@ -586,7 +587,8 @@ def s11(root: Path) -> tuple[str, str]:
         "Covered loads capping their own NCP (15-minute metering, billing years 2019--2026): median "
         "capturable depth $\\mathrm{NCP}-0.85\\,\\mathrm{CPD}$, deepest modeled depth, curtailment "
         "hours per MW of NCP removed at that depth and its break-even value (USD/MWh), and the "
-        "depth whose average break-even value is at least 250 and 1,000~USD/MWh (\\% of CPD).",
+        "depth whose average break-even value is at least 250 and 1,000~USD/MWh (\\% of CPD). "
+        "Exploratory (changelog 1.5.0).",
         [
             "Profile",
             "Capturable (\\%)",
@@ -762,7 +764,7 @@ def s14(root: Path) -> str:
         "Alignment index $A$ of incentive-induced curtailment with each stress indicator, with "
         "90\\,\\% intervals: share of curtailed MWh in stress intervals, share of all intervals in "
         "stress, and curtailed MWh per MW-year (summed over test years for existing loads; covered "
-        "loads cap their own NCP).",
+        "loads cap their own NCP; their rows are exploratory, changelog 1.5.0).",
         ["Schedule", "Indicator", "$A$", "Curtailed in stress (\\%)", "Stress share (\\%)", "MWh"],
         rows,
         "llrrrr",

@@ -1,0 +1,86 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage{mathpazo}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Research summary: coincident-peak allocation and large computing-load flexibility in ERCOT},pdfauthor={Avin Gupta}}
+\titleformat{\section}{\normalfont\bfseries}{}{0em}{}
+\titlespacing*{\section}{0pt}{0.7em}{0.2em}
+\setlength{\parskip}{0.3em}
+\setlength{\parindent}{0pt}
+
+\input{../generated/values.tex}
+\newcommand{\pct}{\,\%}
+
+\hyphenation{ERCOT}
+\begin{document}
+\pagestyle{empty}
+{\raggedright\large\bfseries Coincident-peak transmission allocation and the flexibility of large computing
+loads: ERCOT's 4CP-to-12CP reform\par}
+\vspace{0.2em}
+Research summary \textbar\ Avin Gupta \textbar\ December 2026
+\vspace{0.4em}\hrule
+
+\section{Question}
+How do ERCOT's adopted 12CP rule and large-load minimum billing demand change the private value of
+curtailment by large computing loads, the share of that value attainable with realistic
+information, the alignment of the resulting reductions with grid stress, and the allocation of
+transmission costs, relative to 4CP and to alternative designs that recover the same revenue?
+
+\section{Contribution}
+\begin{itemize}[leftmargin=1.1em,itemsep=0.1em,topsep=0.1em]
+\item A representation of coincident-peak, own-peak and minimum-bill rules as temporal incentive
+densities, with propositions on dilution, incentive mass, revenue-neutral rates and the
+non-binding 12CP term of the minimum bill under 15-minute metering.
+\item A clause-level implementation of the adopted rule and a replay of 2019--2026 with public
+data: peak catalog with identification uncertainty, out-of-sample forecast attainability,
+archetype decisions with deferral, recomputed peaks under aggregate response, alignment with
+independent stress indicators, and revenue-reconciled incidence.
+\end{itemize}
+
+\section{Validated findings}
+\begin{itemize}[leftmargin=1.1em,itemsep=0.1em,topsep=0.1em]
+\item The minimum bill's 12CP term never binds for new covered loads (\V{eFiveViolations}
+violations in \V{eFiveProfileYears} profile-years); their remaining incentive is to cap their own
+peak.
+\item A flat load pays \V{flatRise}\pct{} more under a revenue-neutral 12CP rate (range
+\V{flatRiseLo}--\V{flatRiseHi}\pct), a result robust to every sensitivity test at the wholesale level.
+\item Public-information attainability falls from \V{alphaFourOne} to \V{alphaTwelveOne} on a
+fixed-price contract; the gap closes under real-time price exposure.
+\item Induced curtailment aligns with gross-load peaks more than with net-load or scarcity
+intervals; decentralized response recovers a small share of the centrally achievable peak
+reduction and does not reach a fixed point.
+\item No revenue-equivalent design robustly dominates another.
+\end{itemize}
+
+\section{Reproducibility}
+Two open-source packages (\texttt{cpalloc}, a rule-specified billing engine, and \texttt{cpflex},
+decisions, aggregation and incidence), prespecified experiments with versioned deviations, and
+every result file are public at \url{https://github.com/AvinGupta-ship-it/cp-alignment}.
+\V{eEighteenPassed} of \V{eEighteenChecks} analytical checks and \V{unitTests} mapped unit and
+property tests pass, and every number in the manuscripts is generated from result files with a
+source audit.
+
+\section{Limitations}
+Archetypes are scenario points; no facility is identified. Prices are exogenous, stress
+indicators are proxies, and avoided outages or investment are not estimated. DSP-level 12CP
+incidence is not identified from public data. Results are counterfactuals made before the first
+12CP period ends.
+
+\section{Relationship to publicly documented work}
+The Kleinman Center's funded project \emph{Data Centers and the Challenge of Peak Electricity
+Demand}, as described on its public page, estimates how data center electricity demand changes
+around 4CP events and combines those estimates with generator bid and dispatch data to quantify
+effects on peak-time wholesale prices
+(\url{https://kleinmanenergy.upenn.edu/research/funded-projects/data-centers-and-the-challenge-of-peak-electricity-demand/}).
+That work observes realized behavior under 4CP. This analysis is independent of it and
+complementary: a mechanism and counterfactual study of the post-reform tariff using public data
+only. Published estimates of observed response would be natural external checks on the modeled
+behavior of existing loads.
+
+\end{document}

@@ -227,3 +227,19 @@ def load_floor(path: str | Path) -> MinimumBillingDemandRule:
     if not isinstance(rule, MinimumBillingDemandRule):
         raise RuleSpecError(f"{path} is not a minimum billing demand rule")
     return rule
+
+
+BUNDLED_DIR = Path(__file__).resolve().parent / "rulespecs"
+
+
+def bundled(name: str) -> Path:
+    """Path of a rule specification shipped with the package, such as ``ercot_12cp_2026``.
+
+    The bundled files are copies of the repository's ``specs/rules`` documents; the test suite
+    checks that the two are identical.
+    """
+    path = BUNDLED_DIR / (name if name.endswith(".yaml") else f"{name}.yaml")
+    if not path.is_file():
+        available = sorted(p.stem for p in BUNDLED_DIR.glob("*.yaml"))
+        raise RuleSpecError(f"no bundled rule specification {name!r}; available: {available}")
+    return path

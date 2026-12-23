@@ -1,5 +1,27 @@
 # Changelog
 
+Release notes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions
+follow semantic versioning; the public APIs of `cpalloc` and `cpflex` will be frozen at 1.0.0.
+The "Methods" section records changes to the prespecified experiments.
+
+## [0.1.0] - 2026-12-23
+
+### Added
+
+- `cpalloc`: rule specifications for ERCOT 4CP, 12CP (PUCT Project No. 58000) and the large
+  load minimum billing demand, shipped with the package (`cpalloc.bundled`); peak selection with
+  ties; coincident and non-coincident determinants at four metering resolutions; minimum billing
+  demands for new and expanded interconnections; revenue allocation with reconciliation;
+  incentive densities.
+- `cpflex`: public data acquisition with digests; system demand proxy; peak catalog with
+  identification probabilities; stress indicators; forecast models and metrics; staged
+  information sets; myopic, receding-horizon and mixed-integer decision models; facility and
+  minimum-bill models; aggregate response with the load-duration bound, centralized benchmark and
+  response-aware fixed point; run records.
+- Study workflow: experiments E01-E18 with result tables, figures 1-9, main manuscript,
+  Supplementary Information, technical note, policy brief and research summary, all numbers
+  generated from result files.
+
 ## Methods
 
 ### EXPERIMENTS.md 1.7.0

@@ -1,0 +1,20 @@
+{
+  "title": "cp-alignment: coincident-peak transmission allocation and large-load flexibility in ERCOT (cpalloc and cpflex)",
+  "upload_type": "software",
+  "description": "Two Python packages and a study workflow for ERCOT's change from four to twelve coincident peaks (PUCT Project No. 58000). cpalloc implements rule-specified coincident-peak and non-coincident-peak billing determinants, large-load minimum billing demands and revenue-reconciled allocation of transmission cost. cpflex implements information-constrained curtailment decisions by large flexible loads, recomputation of system peaks under aggregate response, alignment of induced reductions with grid stress, and cost incidence. The archive includes the prespecified experiments, result tables, figures and manuscript sources.",
+  "creators": [
+    {
+      "name": "Gupta, Avin"
+    }
+  ],
+  "license": "BSD-3-Clause",
+  "keywords": [
+    "transmission cost allocation",
+    "coincident peak",
+    "ERCOT",
+    "12CP",
+    "demand response",
+    "data centers",
+    "minimum billing demand"
+  ]
+}
