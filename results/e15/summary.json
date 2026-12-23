@@ -1,0 +1,231 @@
+{
+  "experiment": "E15",
+  "created_utc": "2026-12-23T01:11:36+00:00",
+  "code": {
+    "commit": "c1e2f2792afae079e8a52cc7d195f1acab6d4a82",
+    "dirty": false
+  },
+  "config": {
+    "periods": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "v_interruptible": 100.0,
+    "v_deferrable": 500.0,
+    "rule_variants": {
+      "12CP-15min": [
+        15,
+        1
+      ],
+      "12CP-60min": [
+        60,
+        4
+      ]
+    },
+    "ablations": {
+      "primary": {},
+      "information=climatology": {
+        "information": "climatology"
+      },
+      "information=calibrated": {
+        "information": "calibrated"
+      },
+      "information=perfect": {
+        "information": "perfect"
+      },
+      "peak=12CP-15min": {
+        "rule12": "12CP-15min"
+      },
+      "peak=12CP-60min": {
+        "rule12": "12CP-60min"
+      },
+      "exposure=0.5": {
+        "phi_p": 0.5
+      },
+      "exposure=1": {
+        "phi_p": 1.0
+      },
+      "workload=deferrable": {
+        "workload": "deferrable"
+      },
+      "demand=no-interchange": {
+        "demand": "alt"
+      },
+      "baseline=B1": {
+        "baseline": "B1"
+      },
+      "baseline=B2": {
+        "baseline": "B2"
+      },
+      "risk=worst-year": {
+        "risk": "worst_year"
+      }
+    },
+    "tol_spot": 1e-09,
+    "model": "M2iso",
+    "rate_2026": 75527.27,
+    "facility_seed": 58008
+  },
+  "inputs": {
+    "data/interim/ercot/fuel_mix_15min.parquet": "1f2318da9a0cb231fa87616ce008fceaf932fa0dce2f874ca72eb77c75cbd913",
+    "data/interim/eia/eia930_ercot_hourly.parquet": "9af56836ed9568df0ede6f4ddad243b2b79f69663d5397d1b5e281070b89dc57",
+    "data/interim/ercot/rt_hub_prices_15min.parquet": "763c6a45cae572c1e30f1940fd3c30b3a2dd12015a87652d529458a8b4306a8e",
+    "data/interim/ercot/dam_hub_prices_hourly.parquet": "bd088a255a24d2ab79849d561f158f5484737a1e81f57f7afecf5a733c99a9cc",
+    "data/interim/noaa/zone_temperature_hourly.parquet": "5eaad43235f18e6de8cbb6591ddf26eb400b52e6a53d27239bd90d044b2174e2",
+    "results/e13/month_metrics.csv": "d1900cebe0b0243b36e861a44258dcaba3a5d038c06fe4788142c1f2041fd0d6",
+    "results/e16/table_s16.csv": "8d93ac2cbdc8e32b7fa73f5ea4975e30bbcc5e0fb2ce205c4aa072c6efdf2747",
+    "results/e17/summary.json": "74abe0a57e3a9b73562dd14b06b0ddfe74650e3e5c80597a95db15fbc7505dc6",
+    "results/e05/summary.json": "c97bd4718533dbc46449610ee6065b81162c2a1542938e36037f4c1d01bb68dd"
+  },
+  "outputs": {
+    "results/e15/table_s15.csv": "a228067daacdc779d41e47894ef1478e54b49571ed2d2bc0d262fa3ad658e315",
+    "results/e15/solver_tolerance.csv": "0777fee2573c35a4eda0615a325d338b765c2b1c47fb64135d3afb8dd932285c"
+  },
+  "results": {
+    "status": {
+      "all": "primary"
+    },
+    "verdicts": {
+      "HC1": {
+        "primary": -0.113668388929073,
+        "ablations_evaluated": 12,
+        "verdict": "conditional",
+        "breaking_ablations": [
+          "information=climatology",
+          "exposure=0.5",
+          "exposure=1",
+          "workload=deferrable",
+          "exposure=1 & information=climatology"
+        ],
+        "sign_flips": [
+          "exposure=1"
+        ],
+        "also_conditional_on": []
+      },
+      "HC2": {
+        "primary": -8750.560465791656,
+        "ablations_evaluated": 15,
+        "verdict": "conditional",
+        "breaking_ablations": [
+          "information=climatology",
+          "information=perfect",
+          "exposure=1",
+          "risk=worst-year",
+          "risk=worst-year & exposure=1",
+          "risk=worst-year & information=climatology"
+        ],
+        "sign_flips": [
+          "risk=worst-year & exposure=1"
+        ],
+        "also_conditional_on": []
+      },
+      "HC3": {
+        "primary": 22657.21136656359,
+        "ablations_evaluated": 14,
+        "verdict": "conditional",
+        "breaking_ablations": [
+          "information=perfect",
+          "exposure=0.5",
+          "exposure=1"
+        ],
+        "sign_flips": [],
+        "also_conditional_on": []
+      },
+      "HC4a": {
+        "primary": 7.550850855206912,
+        "ablations_evaluated": 13,
+        "verdict": "conditional",
+        "breaking_ablations": [
+          "information=perfect",
+          "exposure=0.5",
+          "exposure=1",
+          "workload=deferrable",
+          "exposure=1 & information=perfect",
+          "exposure=0.5 & information=perfect"
+        ],
+        "sign_flips": [
+          "exposure=1",
+          "exposure=1 & information=perfect",
+          "exposure=0.5 & information=perfect"
+        ],
+        "also_conditional_on": []
+      },
+      "HC4b": {
+        "primary": 8.276309663879928,
+        "ablations_evaluated": 13,
+        "verdict": "conditional",
+        "breaking_ablations": [
+          "exposure=0.5",
+          "exposure=1",
+          "workload=deferrable",
+          "exposure=1 & workload=deferrable",
+          "exposure=0.5 & workload=deferrable"
+        ],
+        "sign_flips": [
+          "exposure=0.5",
+          "exposure=1"
+        ],
+        "also_conditional_on": []
+      },
+      "HC5": {
+        "primary": 0.15611075430703536,
+        "ablations_evaluated": 5,
+        "verdict": "robust",
+        "breaking_ablations": [],
+        "sign_flips": [],
+        "also_conditional_on": [
+          "wholesale-level incidence (TCRF pass-through not evaluable)"
+        ]
+      },
+      "HC6": {
+        "primary": 0.12996000000000005,
+        "ablations_evaluated": 14,
+        "verdict": "conditional",
+        "breaking_ablations": [
+          "baseline=B0, participation=1 GW",
+          "baseline=B0, participation=2 GW",
+          "baseline=B0, participation=20 GW",
+          "baseline=B1, participation=1 GW",
+          "baseline=B1, participation=2 GW",
+          "baseline=B1, participation=20 GW",
+          "baseline=B2, participation=1 GW",
+          "baseline=B2, participation=2 GW",
+          "baseline=B2, participation=20 GW"
+        ],
+        "sign_flips": [],
+        "also_conditional_on": [
+          "open-loop response (fixed point not evaluable)"
+        ]
+      },
+      "HC7": {
+        "primary": -0.012909842706838925,
+        "ablations_evaluated": 5,
+        "verdict": "robust",
+        "breaking_ablations": [],
+        "sign_flips": [],
+        "also_conditional_on": []
+      },
+      "HC8": {
+        "primary": 0.15,
+        "ablations_evaluated": 3,
+        "verdict": "robust",
+        "breaking_ablations": [],
+        "sign_flips": [],
+        "also_conditional_on": [],
+        "note": "The H2b category (contradicted at 0.15 CPD or more) holds at 15-minute NCP metering only; at 30-minute and hourly metering the slice is 0.1475 CPD, which H2b's rule classifies as inconclusive."
+      }
+    },
+    "solver_tolerance_max_relative_change": 2.9452394007398985e-05,
+    "notes": [
+      "HC1-HC4 use E09's surrogate (verified against E-RH) at the common 2026 rate.",
+      "HC1 is not defined under perfect foresight (alpha = 1 for both rules) or under the worst-year evaluation; HC4 is not evaluated under the worst-year evaluation.",
+      "Combinations of the demand-source ablation with window-length or baseline ablations are not run (information would have to be rebuilt for each)."
+    ]
+  }
+}
