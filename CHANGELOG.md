@@ -46,6 +46,13 @@ The "Methods" section records changes to the prespecified experiments.
   share for nine public-record campus twins (E24, H11).
 - `studies/txdc/acquire_tabs.py`: TABS acquisition for the census (483 project registrations,
   including 84 registered to CyrusOne).
+- `dcatlas.sources.tceq_fop` and `studies/txdc/acquire_tceq_fop.py`: TCEQ Title V statements of
+  basis and draft permits for data centers, with site, permit, NAICS and emergency generator
+  counts.
+- `cpflex.emergency`: deployment allocation across sites by damage-weighted ordering, pro rata and
+  linear programming, with Proposition P14 tests.
+- `studies/txdc/e29_reconcile.py`: reconciliation of host-generator SCED output against EIA-923
+  net generation (within 1 % in the two months tested).
 
 ## [0.1.0] - 2026-12-25
 
