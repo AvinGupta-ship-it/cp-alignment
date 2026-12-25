@@ -11,6 +11,16 @@ The "Methods" section records changes to the prespecified experiments.
 - Zenodo DOIs (concept 10.5281/zenodo.25623599; version 0.1.0 10.5281/zenodo.25623600) in
   `CITATION.cff`, the README and the manuscripts.
 - Author ORCID iD in `CITATION.cff`, `.zenodo.json` and the manuscripts.
+- `EXTENSION_MANUAL.md`: specification of the extension to facility-side flexibility,
+  emergency curtailment and air-quality effects of colocation data centers in Texas
+  (Components I–P, hypotheses H9–H16, experiments E19–E36, release 1.0.0).
+- `docs/specs/LARGE_LOAD_REGISTER.md` (instrument register LL-01 to LL-38) and
+  `docs/specs/PUBLIC_RECORD_REGISTER.md` (public facts PR-01 to PR-15, including EIA-860
+  generator data for Thad Hill Energy Center).
+- `cpflex.facility`: operator-controlled resources (UPS and battery storage, thermal coast,
+  engine fleets with Tier 2 emission ceilings), response attribution with the substitution
+  share σ, and Proposition P10, verified by property tests and a time-indexed linear program.
+- `paper/comments/tceq_2026_021_113`: comment on TCEQ Rule Project No. 2026-021-113-AI.
 
 ## [0.1.0] - 2026-12-25
 
