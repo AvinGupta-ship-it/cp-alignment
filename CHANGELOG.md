@@ -38,6 +38,10 @@ The "Methods" section records changes to the prespecified experiments.
   reconstructed 12CP windows from ERCOT 60-day SCED disclosures (E29, H14).
 - `cpflex.externality`: Gaussian plume screening with Briggs dispersion and buoyant rise,
   damage tables; `studies/txdc/e28_nearfield_screening.py` (E28, H13 screening).
+- `cpflex.facility.selfgen`: transmission value of self-generation under the LLMBD with
+  Proposition P11 property tests against the bundled rule.
+- `dcatlas.estimate` and `studies/txdc/e21_mse.py`: log-linear capture-recapture with bootstrap
+  intervals; diagnostic estimates on census version 0.
 - `studies/txdc/acquire_tabs.py`: TABS acquisition for the census (483 project registrations,
   including 84 registered to CyrusOne).
 

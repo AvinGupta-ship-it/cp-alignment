@@ -224,7 +224,7 @@ With D_W(L) the mean demand over 12CP windows, a co-located load L metered gross
 | ID | Statement | Use |
 |---|---|---|
 | P10 | **Ride-through bound.** If the operator reduces grid demand by ΔP for duration d without tenant curtailment, then σ(d) ≥ 1 − (E_UPS + E_BESS + E_th + ∫ΔP_cool dt)/(ΔP·d). Hence σ(d) → 1 as d grows, at a rate set by stored energy | H11 |
-| P11 | **LLMBD and self-generation.** For a covered new interconnection, self-generation during coincident-peak windows has zero transmission value under both gross and net NCP metering (from P2). Under net metering, self-generation has positive transmission value only in intervals that set the annual NCP, and only when NCP > 0.85·CPD. Under gross metering it has none | H16 |
+| P11 | **LLMBD and self-generation.** For a covered new interconnection under gross metering, self-generation has no transmission value. Under net metering, self-generation in coincident-peak windows acts only through the NCP term, because the 12CP term never binds (P2); its value is positive only if it lowers the load in every interval attaining the annual NCP and NCP > 0.85·CPD | H16 |
 | P12 | **Dilution of CP self-generation value.** For a non-covered site, the expected transmission value per hour of CP-window self-generation equals the incentive density π of the parent program. Moving from 4 to 12 windows changes it by the parent program's dilution and attainability factors. Emissions per dollar of transmission avoided rise as π falls | H16 |
 | P13 | **Netting cost shift.** Under net metering, the shifted determinant equals D_W(min(L, G_c)). It is bounded by min(L, mean G_c over W) and attains the bound when G_c ≥ L in every window | H14 |
 | P14 | **Damage-weighted deployment.** With linear damages, independent sites and a required aggregate reduction, ordering sites by damage per MWh minimizes total damages (fractional knapsack). With near-field constraints (nonlinear in co-located engine count), the ordering is a heuristic whose optimality gap is computed by MILP | H15 |
@@ -283,7 +283,7 @@ Hypotheses continue the parent program's numbering. Each has an estimand, a deci
 ### H16 — The LLMBD and 12CP weaken the incentive to self-generate at coincident peaks (Q16)
 
 - **Estimand.** Private transmission value per MWh of CP-window self-generation for covered and non-covered sites under 4CP, 12CP and 12CP with LLMBD, using the parent program's attainability results. The induced self-generation hours of an optimizing site holding a non-emergency authorization, and the implied NOₓ per GW of such capacity.
-- **Hypothesis.** The value is exactly zero for covered new interconnections (P11). For non-covered sites, attainable value per self-generation hour falls by ≥ 50 % from 4CP to 12CP.
+- **Hypothesis.** For covered new interconnections, CP-window self-generation has zero value through the 12CP term and value through the NCP term only in the case stated in P11. For non-covered sites, attainable value per self-generation hour falls by ≥ 50 % from 4CP to 12CP.
 - **Decision.** The first part is a proposition tested by property tests. The second is decided on out-of-sample attainability with bootstrap intervals.
 
 ### Interpretation rules
