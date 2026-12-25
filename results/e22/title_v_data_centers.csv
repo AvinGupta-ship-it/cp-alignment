@@ -1,0 +1,14 @@
+project,permit_number,site_name,owner_stated,physical_location,nearest_city,county,naics_code,generators,rating_floor_kw,backup_mw_floor,match,lat,lon,census_facility,nearest_census_m
+37072,O4679,Red Oak Datacenter,,300 Houston School Rd,Red Oak,Ellis,518210,390.0,560.0,218.4,Match,32.538207786015,-96.805260888915,278.0,0.0
+37459,O4709,Alamo Mission,,156 N. Austin Blvd.,Red Oak,Ellis,518210,,2237.0,,No_Match,,,,
+37589,O4721,Longhorn Data Center,,"From Abilene, travel North on Treadway Boulevard and travel for 2.2 miles. Continue to Pine Street",Abilene,Taylor,518210,59.0,2237.0,131.983,No_Match,,,,
+38315,O4771,QTS Irving,,6431 Longhorn Dr,Irving,Dallas,541519,124.0,368.0,45.632,Match,32.89597434044,-96.981239345421,211.0,56.453567756834104
+38509,O4780,Microsoft SN Campus – SN1 2 4 7,,5150 Rogers Rd,San Antonio,Bexar,518210,193.0,2237.0,431.741,Match,29.47877847672,-98.695054144473,432.0,69.21066350505193
+38510,O4781,Microsoft SAT15 SAT16 SAT17,,3555 Westover Link,San Antonio,Bexar,541513,265.0,2237.0,592.805,No_Match,,,,
+38511,O4782,Microsoft SAT Campus - SAT09-13 40 46,,15434 Lambda Dr,San Antonio,Bexar,541513,513.0,2237.0,1147.581,Match,29.41686701775,-98.801569595136,,416.38808852011914
+38600,O4790,Vantage Data Center TX2,Vantage Data Centers,5207 Rogers Road,San Antonio,Bexar,518210,65.0,2237.0,145.405,Match,29.483018531245,-98.700438890366,354.0,0.0
+38602,O4791,Vantage TX 11,,14720 Omicron Dr,San Antonio,Bexar,518210,86.0,2237.0,192.382,Match,29.416683531254,-98.788564103486,282.0,27.36603205720244
+38609,O4793,SAT1,CyrusOne,9999 Westover Hills Blvd,San Antonio,Bexar,518210,2.0,2237.0,4.474,Match,29.465683444679,-98.68797947135,105.0,0.0
+38610,O4794,SAT2 SAT3 SAT4,CyrusOne,9554 Westover Hills Blvd,San Antonio,Bexar,518210,,2237.0,,Match,29.472579931714,-98.672340939281,150.0,2.275456007507594
+39571,O4262,Sharka Data Center,,3441 Railport Pkwy,Midlothian,Ellis,518210,,2237.0,,Match,32.448927903309,-97.056812958302,242.0,77.33412743549476
+39681,O4280,Alliance Site,,4500 Like Way,Fort Worth,Tarrant,518210,94.0,2237.0,210.278,No_Match,,,,

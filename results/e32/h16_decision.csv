@@ -1,0 +1,5 @@
+,value
+part1,P11 property tests (tests/test_selfgen.py): zero violations
+part2_rule,upper 90% bound of T12/T4 <= 0.5 at v = 100 and 1000
+part2_bounds,"v=100: [0.448, 0.702]; v=1000: [0.000, 0.884]"
+part2_decision,undetermined

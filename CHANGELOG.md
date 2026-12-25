@@ -66,6 +66,14 @@ The "Methods" section records changes to the prespecified experiments.
 - `dcatlas.geocode.county_url` and `parse_county`: county lookup for coordinates.
 - Registers: LL-40 (EEA trigger schedule), LL-41 (declared events), PR-17 (InMAP grid check),
   PR-18 (EPA engine benefit-per-ton values).
+- `cpflex.emergency.replay`: cost curves for pro rata, damage-weighted and cleanest-technology
+  rules and a fuel-limited stepper, tested against the allocation module.
+- `studies/txdc/e22_backup_ratios.py`: 13 Title V data center permits with generator counts and
+  rating floors, geocoded and linked to the census (E22, H10 undetermined); register PR-19.
+- `studies/txdc/e26_e31_replay.py`: deployment replay over 639 catalog episodes and February
+  2021, and the deployment-rule comparison (E26, E31, H15).
+- `studies/txdc/e30_cost_shift.py` (E30) and `studies/txdc/e32_selfgen_value.py` (E32, H16).
+- `dcatlas.sources.tceq_fop.rating_floor_kw`.
 
 ## [0.1.0] - 2026-12-25
 

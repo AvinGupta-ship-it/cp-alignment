@@ -144,3 +144,17 @@ def narrative_generator_count(text: str) -> int | None:
         if value is not None and value > 1 and (best is None or value > best):
             best = value
     return best
+
+
+_RATING = re.compile(r"Power rating is greater than\s+([\d,]+)\s*KW", re.IGNORECASE)
+
+
+def rating_floor_kw(text: str) -> float | None:
+    """Largest engine power-rating floor stated in an applicability attribute, in kW.
+
+    Statements of basis and permits describe compression-ignition engine groups with attributes
+    such as "Kilowatts = Power rating is greater than 2237 KW" (the 40 CFR 60 Subpart IIII
+    breakpoint). The floor bounds each unit's rating from below.
+    """
+    floors = [float(m.group(1).replace(",", "")) for m in _RATING.finditer(text)]
+    return max(floors) if floors else None

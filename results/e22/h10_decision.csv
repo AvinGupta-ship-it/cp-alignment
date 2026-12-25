@@ -1,0 +1,9 @@
+,value
+sites_with_both_quantities,1
+title_v_data_center_permits,13
+title_v_with_generator_count,10
+title_v_with_rating_floor,13
+title_v_linked_to_census,8
+planned_fleet_fraction_ercot,0.48559670781893005
+decision,undetermined
+reason,public records give both permitted backup and demand capacity for 1 site(s); a bootstrap bound on a fraction needs a larger sample

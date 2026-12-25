@@ -71,3 +71,14 @@ def test_words_to_int() -> None:
     assert tceq_fop.words_to_int("two hundred fifty") == 250
     assert tceq_fop.words_to_int("forty-seven") == 47
     assert tceq_fop.words_to_int("several") is None
+
+
+def test_rating_floor_kw() -> None:
+    from dcatlas.sources.tceq_fop import rating_floor_kw
+
+    text = (
+        "Kilowatts = Power rating is greater than 2237 KW.\n"
+        "Kilowatts = Power rating is greater than 560 KW\n"
+    )
+    assert rating_floor_kw(text) == 2237.0
+    assert rating_floor_kw("no engines here") is None
