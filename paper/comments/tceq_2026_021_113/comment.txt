@@ -1,42 +1,59 @@
-Comments on Rule Project No. 2026-021-113-AI
-Proposed amendments to 30 TAC Chapter 113, Subchapter C, Section 113.1090 (Stationary Reciprocating Internal Combustion Engines, 40 CFR Part 63, Subpart ZZZZ)
-Submitted by Avin Gupta, as an individual
+To: Office of Legal Services, MC 205, Texas Commission on Environmental Quality
+Re: Rule Project No. 2026-021-113-AI. Proposed amendments to 30 TAC Chapter 113, Subchapter C, Section 113.1090 (Stationary Reciprocating Internal Combustion Engines, 40 CFR Part 63, Subpart ZZZZ)
+From: Avin Gupta, as an individual
 
-I am an undergraduate researcher who studies how Texas's rules for large electric loads affect the flexibility of data centers and the reliability of the ERCOT grid. I submit these comments as an individual. They do not represent any university, company or other organization.
+I am an undergraduate researcher who studies how Texas rules for large electric loads, data centers in particular, affect the reliability of the ERCOT grid. I submit these comments as an individual; they do not represent any university, company or other organization. They concern how the engine provisions the commission proposes to incorporate will apply when state and federal grid authorities direct backup generators to run. I raise no objection to the incorporation itself.
 
-The proposal. The commission proposes to incorporate Subpart ZZZZ, as amended through August 30, 2024, into Section 113.1090 [1]. The incorporated changes include the August 10, 2022 amendments that removed 40 CFR 63.6640(f)(2)(ii) and (iii) on emergency demand response, following the 2015 court decision that vacated those provisions. Under the subpart as incorporated, an emergency engine has no time limit in emergency situations. It may run up to 100 hours a year for maintenance and readiness testing, and up to 50 of those hours may be non-emergency use. The 50 hours may not be used for peak shaving, non-emergency demand response, or supplying power under a financial arrangement, except in the narrow circumstances of 63.6640(f)(4)(ii) [2].
+SUMMARY OF REQUESTS
 
-Why these limits matter now. The same engines are now the object of new state and federal grid instruments.
+1. State, in the response to comments, how the incorporated limits on emergency engines apply to operation directed by ERCOT under PURA 37.0561(e), operation authorized by a U.S. Department of Energy emergency order, and operation during an ERCOT energy emergency alert without a direction.
+2. Consider how summaries of the emergency-hour records that the subpart already requires could be made available for operation during grid emergencies.
+3. Consider publishing engine-level information from data center air authorizations in machine-readable form.
 
-- Senate Bill 6 (89th Legislature) added PURA 37.0561. After ERCOT has deployed all available market services, it may direct large loads whose on-site backup generation can serve at least half of their demand to deploy that generation or curtail load [3]. On December 22, 2026, ERCOT issued an interim plan describing how it would carry out such curtailments [4].
-- During Winter Storm Fern in January 2026, the U.S. Department of Energy issued orders under Federal Power Act section 202(c) that let ERCOT direct certain customer-owned backup generators to operate, including operation beyond federal environmental permit limits [5].
-- Developers of 429 proposed Texas data center facilities told ERCOT they plan about 93 GW of on-site backup generation, including 71 GW of diesel. ERCOT found that 118 of 243 planned large loads would have enough backup to meet the SB 6 threshold. These figures are self-reported and were not independently verified by ERCOT [6].
-- The Dallas-Fort Worth, Houston-Galveston-Brazoria and San Antonio areas are classified Serious for the 2015 ozone standard, with attainment dates of August 3 and September 24, 2027 [7]. Permitted data centers operate in at least the Dallas-Fort Worth and San Antonio areas [8], and summer grid emergencies fall in ozone season.
+THE INCORPORATED LIMITS
 
-Federal rules require diesel emergency engines of model year 2007 and later to meet EPA's Tier 2 or Tier 3 nonroad emission standards. For engines above 560 kW, the Tier 2 limit for nitrogen oxides plus non-methane hydrocarbons is 6.4 grams per kilowatt-hour [9]. At that limit, each gigawatt-hour of output can emit up to 6.4 metric tons. If 5 GW of such engines ran for four hours during a summer emergency, emissions could reach about 128 metric tons. This figure is an upper bound at the certification limit, offered only to show scale; it does not estimate any actual event.
+The proposal incorporates Subpart ZZZZ as amended through August 30, 2024, including the August 10, 2022 amendments that removed 40 CFR 63.6640(f)(2)(ii) and (iii) [1]. Those paragraphs had allowed emergency engines to run up to 100 hours a year for emergency demand response; the D.C. Circuit vacated them in Delaware Department of Natural Resources and Environmental Control v. EPA, 785 F.3d 1 (D.C. Cir. 2015) [2]. Under the subpart as it now stands, an emergency engine has no time limit in emergency situations. It may run up to 100 hours a year for maintenance and readiness testing, and up to 50 of those hours may be non-emergency use. Those 50 hours may not be used for peak shaving, non-emergency demand response, or supplying power under a financial arrangement, apart from a narrow exception for area sources in 63.6640(f)(4)(ii) [3].
 
-Requests.
+NEW GRID AUTHORITY OVER THE SAME ENGINES
 
-1. I ask the commission to explain, in its response to comments, how the incorporated 63.6640(f) applies to engine operation (a) at ERCOT's direction under PURA 37.0561(e) or 39.169, (b) under a DOE section 202(c) order, and (c) during an ERCOT energy emergency alert without a direction. In particular, it would help to know whether each counts as operation in an emergency situation, with no time limit, or as non-emergency operation within the 50-hour and 100-hour limits. It would also help to know whether the commission follows EPA's interpretive letters on engine operation during energy emergency alerts. ERCOT's December 2026 report identifies this question, whether a directive issued before firm load shed counts as an emergency for permitting purposes, as one for TCEQ and federal regulators (report section B.4) [6].
+- Senate Bill 6 (89th Legislature) added PURA 37.0561(e). After ERCOT has deployed all available market services except frequency-responsive services, it may direct a large load whose on-site backup generation can serve at least half of its demand to deploy that generation or curtail. The same subsection provides that it does not "authorize or require a violation of any emissions limitation in state or federal law" [4]. ERCOT published an interim plan for these curtailments on December 22, 2026 [5].
+- During Winter Storm Fern in January 2026, the Department of Energy issued orders under Federal Power Act section 202(c) that allowed ERCOT to direct certain customer-owned backup generators to run, including beyond federal environmental permit limits [6].
 
-2. Subpart ZZZZ already requires owners of certain emergency engines to keep hour-meter records that separate emergency hours from other hours and state what classified the operation as an emergency [10]. I ask the commission to consider how summaries of such records for operation during grid emergencies could be made available to the commission, ERCOT and the public, so that the air-quality effects of grid-directed deployment can be evaluated.
+Because SB 6 does not override emissions limits, whether an ERCOT direction counts as an emergency situation under 63.6640(f) may determine whether an owner can follow it and keep the engine's emergency status. ERCOT's December 2026 data center report identifies this question, for directions issued before firm load shed, as one for TCEQ and federal regulators [7].
 
-3. I ask the commission to consider publishing, in machine-readable form and subject to valid confidentiality claims, the engine-level information already contained in data center authorizations under Permit by Rule 106.511, the standard permits and federal operating permits: site location, number of engines, rated power, fuel and certification tier.
+SCALE AND LOCATION
 
-I recognize that requests 2 and 3 may reach beyond the scope of this rulemaking. I raise them because the incorporated subpart will govern these engines at a time when state and federal grid instruments are, for the first time, directing their operation.
+Developers of 429 proposed Texas data center facilities told ERCOT they plan about 93 GW of on-site backup generation, including 71 GW of diesel. ERCOT counted 118 of 243 planned large loads with enough backup to meet the SB 6 threshold. Of the diesel systems whose developers reported expected run time, 159 of 182 plan 100 hours a year or less, in line with the federal limit on maintenance and testing. ERCOT notes that the figures are self-reported and unverified [7].
+
+Existing data centers already hold large engine fleets. A TCEQ permit document for one San Antonio campus lists 73 Tier 2-certified diesel emergency generators [8]. For engines above 560 kW, the Tier 2 standard limits nitrogen oxides plus non-methane hydrocarbons to 6.4 grams per kilowatt-hour [9]. At that limit, a gigawatt-hour of output can emit up to 6.4 metric tons. If 5 GW of such engines ran for four hours, emissions could reach 128 metric tons. That figure is an upper bound offered to show scale; it does not estimate any actual event.
+
+The Dallas-Fort Worth, Houston-Galveston-Brazoria and San Antonio areas are classified Serious for the 2015 ozone standard [10]. Permitted data centers operate in at least the Dallas-Fort Worth and San Antonio areas [8, 11]. The hot weather that drives ERCOT's summer peaks is also the weather in which ground-level ozone forms most readily.
+
+REQUESTS
+
+1. Classification of grid-directed operation. I ask the commission to state, in its response to comments, whether each of the following is operation in an emergency situation under 63.6640(f)(1) or non-emergency operation counted against the 50-hour and 100-hour limits: (a) operation at ERCOT's direction under PURA 37.0561(e), including a direction issued at an ERCOT threshold before firm load shed; (b) operation authorized by a Department of Energy section 202(c) order; and (c) operation during an ERCOT energy emergency alert without a direction. I also ask whether the commission will apply EPA's interpretive letters on engine operation during energy emergency alerts.
+
+2. Records of emergency operation. Subpart ZZZZ requires owners of certain emergency engines to keep hour-meter records that separate emergency from non-emergency hours and state what classified each operation as an emergency [12]. I ask the commission to consider how summaries of those records for operation during grid emergencies could be made available to the commission, ERCOT and the public, so that the air-quality effects of grid-directed operation can be evaluated.
+
+3. Machine-readable authorization data. I ask the commission to consider publishing, subject to valid confidentiality claims, the engine-level information already contained in data center authorizations under Permit by Rule 106.511, the standard permits and federal operating permits: location, number of engines, rated power, fuel and certification tier.
+
+Requests 2 and 3 may fall outside the scope of this rulemaking. I include them because the incorporated subpart will govern these engines at a time when state and federal grid authorities have begun to direct their operation.
 
 Thank you for considering these comments.
 
 Avin Gupta
 
-Notes
-[1] Proposal text, Rule Project No. 2026-021-113-AI: https://www.tceq.texas.gov/downloads/rules/current/26021113_pro.pdf
-[2] 40 CFR 63.6640(f): https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-ZZZZ/subject-group-ECFR3fe8c2a4b7a8b5f/section-63.6640
-[3] SB 6 (enrolled), PURA 37.0561(e): https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00006F.htm
-[4] ERCOT Market Notice M-A122226-01: https://www.ercot.com/services/comm/mkt_notices/M-A122226-01
-[5] ERCOT, January 24 and 25, 2026, DOE 202(c) Orders: https://www.ercot.com/about/legal/doe202c
-[6] ERCOT, Data Center State and Community Impact Report, December 10, 2026: https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf (executive summary and section B.4)
-[7] EPA, June 26, 2024: https://www.epa.gov/node/290422
-[8] For example, TCEQ permit documents for a data center in Midlothian, Ellis County: https://www.tceq.texas.gov/assets/public/permitting/air/reports/applications/39571-ac.pdf ; and in San Antonio, Bexar County: https://www.tceq.texas.gov/assets/public/permitting/air/publicnotice/38610sob.pdf
-[9] 40 CFR 60.4205(b) and 60.4202; 40 CFR part 1039, appendix I, table 2: https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1039/appendix-Appendix%20I%20to%20Part%201039
-[10] 40 CFR 63.6655(f): https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-ZZZZ/subject-group-ECFR6f2ba8ea9e2d6e2/section-63.6655
+SOURCES
+
+[1] TCEQ, proposal for Rule Project No. 2026-021-113-AI. https://www.tceq.texas.gov/downloads/rules/current/26021113_pro.pdf
+[2] Delaware Dep't of Natural Res. & Envtl. Control v. EPA, 785 F.3d 1 (D.C. Cir. 2015), as amended on rehearing (July 21, 2015). https://media.cadc.uscourts.gov/opinions/docs/2015/07/13-1093-1563453.pdf
+[3] 40 CFR 63.6640(f). https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-ZZZZ/subject-group-ECFR3fe8c2a4b7a8b5f/section-63.6640
+[4] SB 6, 89th Legislature (enrolled), PURA 37.0561(e). https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00006F.htm
+[5] ERCOT Market Notice M-A122226-01, December 22, 2026. https://www.ercot.com/services/comm/mkt_notices/M-A122226-01
+[6] ERCOT, January 24 and 25, 2026, DOE 202(c) Orders. https://www.ercot.com/about/legal/doe202c
+[7] ERCOT, Data Center State and Community Impact Report, December 10, 2026, executive summary and section B.4. https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf
+[8] TCEQ, statement of basis, federal operating permit 38509 (San Antonio, Bexar County). https://www.tceq.texas.gov/assets/public/permitting/air/publicnotice/38509sob.pdf
+[9] 40 CFR 60.4205(b) and 60.4202; 40 CFR part 1039, appendix I, table 2. https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1039/appendix-Appendix%20I%20to%20Part%201039
+[10] EPA, reclassification of the Dallas-Fort Worth, Houston-Galveston-Brazoria and San Antonio areas, June 26, 2024. https://www.epa.gov/node/290422
+[11] TCEQ, federal operating permit application 39571 (Midlothian, Ellis County). https://www.tceq.texas.gov/assets/public/permitting/air/reports/applications/39571-ac.pdf
+[12] 40 CFR 63.6655(f). https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-ZZZZ/subject-group-ECFR6f2ba8ea9e2d6e2/section-63.6655

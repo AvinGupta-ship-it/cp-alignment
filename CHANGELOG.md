@@ -24,6 +24,9 @@ The "Methods" section records changes to the prespecified experiments.
 - `dcatlas` (new package): raw store with manifest; TABS source (search API, code tables, detail
   pages parsed to entity-level fields only, keyword classifier), with tests on a synthetic
   fixture.
+- `dcatlas.sources.cyrusone` and `studies/txdc/acquire_cyrusone.py`: the census known population
+  from CyrusOne's public Texas facility pages, with published capacity, generator, UPS and
+  cooling specifications.
 - `studies/txdc/acquire_tabs.py`: TABS acquisition for the census (483 project registrations,
   including 84 registered to CyrusOne).
 
