@@ -17,6 +17,11 @@ The research design is in `RESEARCH_MANUAL.md`; rule texts and interpretations a
 in `docs/specs/REGULATORY_REGISTER.md`, and data sources in `docs/specs/DATA_CONTRACTS.md`.
 Rule specifications are under `specs/rules/`.
 
+`EXTENSION_MANUAL.md` specifies the program's extension to facility-side flexibility, emergency
+curtailment and air-quality effects of colocation data centers in Texas. Its instrument register
+is `docs/specs/LARGE_LOAD_REGISTER.md` and its public-record register is
+`docs/specs/PUBLIC_RECORD_REGISTER.md`.
+
 ## Setup
 
 ```bash
