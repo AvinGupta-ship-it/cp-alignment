@@ -1,0 +1,14 @@
+slug,place,tabs,tceq_psei,icis_air,any_source
+allen-texas,Allen,True,False,False,True
+austin-texas,Austin,True,False,False,True
+bosque-county-tx,Bosque,True,False,False,True
+carrollton-texas,Carrollton,True,False,False,True
+freestone-county-texas,Freestone,False,False,False,False
+houston-tx,Houston,True,False,False,True
+lewisville-texas,Lewisville,True,False,False,True
+medina-county,Medina,True,False,False,True
+richardson-texas,Richardson,True,False,False,True
+san-antonio-texas-sat1,San Antonio,True,False,False,True
+san-antonio-sat2-sat4,San Antonio,True,False,False,True
+san-antonio-sat5-sat6,San Antonio,True,False,False,True
+sulphur-springs-texas,Sulphur Springs,False,False,False,False

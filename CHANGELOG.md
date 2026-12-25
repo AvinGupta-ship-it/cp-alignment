@@ -27,6 +27,11 @@ The "Methods" section records changes to the prespecified experiments.
 - `dcatlas.sources.cyrusone` and `studies/txdc/acquire_cyrusone.py`: the census known population
   from CyrusOne's public Texas facility pages, with published capacity, generator, UPS and
   cooling specifications.
+- `dcatlas.sources.tceq_psei` and `dcatlas.sources.icis_air`: TCEQ point source emissions
+  inventory site summaries (2010–2023) and EPA ICIS-Air facilities with engine-rule subparts,
+  with Texas data center candidate selection (7 and 12 sites).
+- `studies/txdc/known_population.py`: preliminary place-level coverage of the known population
+  by source (`results/e21/known_population_place_level.csv`).
 - `studies/txdc/acquire_tabs.py`: TABS acquisition for the census (483 project registrations,
   including 84 registered to CyrusOne).
 

@@ -489,6 +489,7 @@ The parent program's layers, time and money conventions, missingness rules and r
 | DS-45 | Texas Register, PUCT Interchange | Rules, orders, filings | Public | Verified |
 | DS-46 | DOE 202(c) documents | Applications, orders, reports | Public (www.energy.gov) | Verified |
 | DS-47 | Local tax-abatement agreements | Facility commitments | Varies | Conditional |
+| DS-48 | EPA ECHO ICIS-Air | Clean Air Act facilities with NAICS, emissions class and regulatory subparts (including 40 CFR 60 IIII and 63 ZZZZ) | Public bulk download (echo.epa.gov) | Verified; acquired |
 
 **New provenance classes.** `permit_record`, `company_disclosure`, `modeled_concentration`, `modeled_damage`. Figures display them. A test fails if a modeled concentration or damage is plotted without a "modeled" label.
 
