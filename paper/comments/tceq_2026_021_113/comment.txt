@@ -32,7 +32,7 @@ Avin Gupta
 Notes
 [1] Proposal text, Rule Project No. 2026-021-113-AI: https://www.tceq.texas.gov/downloads/rules/current/26021113_pro.pdf
 [2] 40 CFR 63.6640(f): https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-ZZZZ/subject-group-ECFR3fe8c2a4b7a8b5f/section-63.6640
-[3] House committee bill analysis of SB 6: https://capitol.texas.gov/tlodocs/89R/analysis/html/SB00006H.htm
+[3] SB 6 (enrolled), PURA 37.0561(e): https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00006F.htm
 [4] ERCOT Market Notice M-A122226-01: https://www.ercot.com/services/comm/mkt_notices/M-A122226-01
 [5] ERCOT, January 24 and 25, 2026, DOE 202(c) Orders: https://www.ercot.com/about/legal/doe202c
 [6] ERCOT, Data Center State and Community Impact Report, December 10, 2026: https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf (executive summary and section B.4)

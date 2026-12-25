@@ -96,12 +96,11 @@ CyrusOne is a Dallas-headquartered data center developer and operator. Its Texas
 
 Results for named facilities are modeled scenarios built from public inputs. They do not describe how any facility is operated, contracted or permitted, and they make no compliance determination.
 
-### 1.7 Independence, public-record use and competing interests
+### 1.7 Independence and public-record use
 
 - The program uses only information that anyone can obtain from public sources. No information obtained through any professional, educational or personal relationship with a company named in this program is used, cited or relied on, even if it is also public, unless it is independently retrieved from a public source and recorded in a register.
 - The program implies no affiliation with, endorsement by, data access from or collaboration with CyrusOne, Calpine, Constellation, ERCOT, the PUCT, TCEQ, any university or any other organization. No correspondence is sent to any of them.
-- The researcher's own relationships with any company named in this program are declared in each venue's competing-interest statement. These statements are prepared as items for his confirmation and attested only by him.
-- Before any public release, comment or submission that names CyrusOne, the researcher checks whether any agreement he is party to, now or prospectively, imposes confidentiality, outside-activity or publication obligations. Any such obligation governs over this manual.
+- Competing-interest and other venue declarations are prepared from each venue's current rules and the researcher's circumstances, as items for his confirmation, and are attested only by him.
 - Statements about named companies are limited to verifiable public facts with sources. Counterfactuals are labeled as model scenarios. Language implying wrongdoing, non-compliance or intent is excluded, and a text check enforces this in all documents (§13).
 
 ### 1.8 Relationship to existing research and verified knowledge gap
@@ -124,9 +123,9 @@ Status labels: **primary** (read in the issuing body's own document), **secondar
 
 | Element | Provision or fact | Source and status |
 |---|---|---|
-| Backup-generation disclosure | Large load customers subject to the interconnection standards must disclose on-site backup generating facilities. These are defined as generation not capable of exporting energy to the ERCOT grid that, in aggregate, can serve at least 50 % of on-site demand | SB 6 enrolled text and House bill analysis, PURA §37.0561(d)–(e) as added; primary (bill text) |
-| Deploy-or-curtail | ERCOT sets a threshold before or during an energy emergency alert at which it may give notice. After deploying all available market services, it may direct the utility to require such customers to deploy backup or curtail. The deployment is treated as firm load shed when calculating price adjustments | SB 6 bill analysis; primary text to read in Component I (secondary) |
-| Applicability date | §37.0561 curtailment applies to large loads interconnected after 31 December 2025 | Law-firm analysis (Baker Botts, Nov 2025); secondary |
+| Backup-generation disclosure | Large load customers subject to the interconnection standards must disclose on-site backup generating facilities. These are defined as generation not capable of exporting energy to the ERCOT grid that, in aggregate, can serve at least 50 % of on-site demand | SB 6 enrolled text, PURA §37.0561(c), (e); primary |
+| Deploy-or-curtail | ERCOT sets a threshold before or during an energy emergency alert at which it may give notice. After deploying all available market services except frequency-responsive services, it may direct the utility to require such customers to deploy backup or curtail. The deployment is treated as firm load shed when calculating price adjustments. The subsection does not authorize or require a violation of any emissions limitation in state or federal law | SB 6 enrolled text, PURA §37.0561(e); primary |
+| Applicability | §37.0561(e) reaches interconnected large loads subject to the §37.0561(c) standards (new or expanded single-site interconnections above 75 MW); §25.194 applies to customers not energized as of 8 October 2026. The 31 December 2025 date in SB 6 belongs to §39.170(a), firm-load-shed curtailment protocols for new transmission-voltage load | SB 6 enrolled text; primary |
 | Interim BSCL plan | ERCOT Market Notice M-A122226-01 (22 December 2026), *Interim Backup-Supported Curtailable Loads (BSCL) Curtailment Plan*. ERCOT states it has not yet identified any large load customer that meets the backup criteria under §37.0561(e) | ERCOT notice; primary |
 | Curtailment implementation | ERCOT workshop on 6 October 2026 on deployment mechanics, registration and draft revision requests (NPRR, NOGRR, PGRR) for curtailment under PURA §39.169 (net metering) and §37.0561(e) (backup generation). A Large Load Curtailment Manager went live in a first version for co-located net-metered loads | ERCOT Market Notice M-A090226-01; *ERCOT Monthly*, June 2026; primary |
 | Net metering with existing generation | 16 TAC §25.205, *Net Metering Arrangements Involving a Large Load Customer Co-Located with an Existing Generation Resource*, adopted under Project No. 58479 (Texas Register, 10 April 2026) | Texas Register; primary |
@@ -247,7 +246,7 @@ Hypotheses continue the parent program's numbering. Each has an estimand, a deci
 
 - **Estimand.** β_j = permitted backup generating capacity (MW electrical) / site demand capacity (MW) for each existing site j where both are public. The fraction of existing sites with β_j ≥ 0.5 and the median of β_j. The comparison value for the planned fleet is ERCOT's tabulation: 118 of 243 planned large loads, a fraction of 0.49.
 - **Hypothesis.** β ≥ 0.5 for ≥ 90 % of existing permitted sites, median β ≥ 1.0, and the existing-fleet fraction exceeds the planned-fleet fraction by ≥ 0.3.
-- **Decision.** Supported if the lower 95 % bootstrap bound of the existing-fleet fraction is ≥ 0.85, the median's lower bound is ≥ 1.0, and the lower bound of the difference is ≥ 0.3. Sites with both quantities public are a selected subset, so their size distribution is compared with the full census. Most existing sites were energized before the SB6 applicability date (LL-03), so the result describes the fleet that emergency orders of the DOE 202(c) type can reach, while the SB6 instrument reaches the planned fleet.
+- **Decision.** Supported if the lower 95 % bootstrap bound of the existing-fleet fraction is ≥ 0.85, the median's lower bound is ≥ 1.0, and the lower bound of the difference is ≥ 0.3. Sites with both quantities public are a selected subset, so their size distribution is compared with the full census. Most existing sites are not new or expanded interconnections subject to the §37.0561(c) standards (LL-03), so the result describes the fleet that emergency orders of the DOE 202(c) type can reach, while the SB6 instrument reaches the planned fleet.
 - **Why it matters.** If the planned fleet is much less diesel-backed than the existing one, directed curtailment of new loads will more often mean real reductions in computing or the use of on-site gas, and less often engine substitution. H11 is evaluated separately for the two designs.
 
 ### H11 — Operator-only curtailment longer than ride-through is combustion (Q11)
@@ -759,7 +758,6 @@ Repository deposit, DOI registration, dataset deposit and enabling a documentati
 | Instruments amended after cutoff | Register monitoring | Version specs; rerun affected experiments |
 | Hypotheses contradicted | Decision rules | Report as prespecified |
 | A finding could be read as an allegation about a named company | Language check (§13) | Revise wording; keep the scientific content |
-| An obligation of the researcher restricts naming a company | His check (§1.7) | Replace named-company analyses with archetype analyses; the science is unchanged |
 
 ---
 
@@ -785,7 +783,7 @@ The acceptance criteria in §5 apply. A component is complete only when its code
 | Portability | One non-ERCOT coincident-peak rule encoded with verified clauses and tested |
 | Manuscripts | M3–M5 complete with SI, compiled PDFs, citation and numerical audits |
 | Public materials | Every claim traceable to a result or register entry; language check passed |
-| Independence | No non-public information used; competing-interest items prepared for confirmation |
+| Independence | No non-public information used; no affiliation implied |
 
 ---
 
@@ -832,8 +830,6 @@ Environments without them run every target except data acquisition, on previousl
 - Repository, release and dataset deposits, and DOI registration.
 - Enabling the documentation site on his repository.
 - Preprint and journal submissions, and venue declarations.
-- Confirming competing-interest statements.
-- Checking any obligations under agreements he is party to before naming a company in public outputs (§1.7).
 
 All technical and editorial preparation is part of the program; the actions themselves are not taken on his behalf.
 

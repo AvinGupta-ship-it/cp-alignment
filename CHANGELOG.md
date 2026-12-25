@@ -21,6 +21,11 @@ The "Methods" section records changes to the prespecified experiments.
   engine fleets with Tier 2 emission ceilings), response attribution with the substitution
   share σ, and Proposition P10, verified by property tests and a time-indexed linear program.
 - `paper/comments/tceq_2026_021_113`: comment on TCEQ Rule Project No. 2026-021-113-AI.
+- `dcatlas` (new package): raw store with manifest; TABS source (search API, code tables, detail
+  pages parsed to entity-level fields only, keyword classifier), with tests on a synthetic
+  fixture.
+- `studies/txdc/acquire_tabs.py`: TABS acquisition for the census (483 project registrations,
+  including 84 registered to CyrusOne).
 
 ## [0.1.0] - 2026-12-25
 

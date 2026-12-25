@@ -12,8 +12,8 @@ strict = true
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
-testpaths = ["packages/cpalloc/tests", "packages/cpflex/tests"]
+testpaths = ["packages/cpalloc/tests", "packages/cpflex/tests", "packages/dcatlas/tests"]
 addopts = "-ra"
 
 [tool.ruff.lint.isort]
-known-first-party = ["cpalloc", "cpflex"]
+known-first-party = ["cpalloc", "cpflex", "dcatlas"]
