@@ -77,3 +77,23 @@ def batch(
         raws.append(resp.content)
         frames.append(parse_result(resp.text))
     return pd.concat(frames, ignore_index=True), raws
+
+
+COORDINATES_URL = "https://geocoding.geo.census.gov/geocoder/geographies/coordinates"
+
+
+def county_url(lat: float, lon: float) -> str:
+    return (
+        f"{COORDINATES_URL}?x={lon}&y={lat}&benchmark=Public_AR_Current"
+        "&vintage=Current_Current&layers=Counties&format=json"
+    )
+
+
+def parse_county(payload: dict[str, object]) -> str | None:
+    """Five-digit county FIPS code from a coordinates response, or None outside any county."""
+    try:
+        result = payload["result"]
+        counties = result["geographies"]["Counties"]  # type: ignore[index]
+        return str(counties[0]["GEOID"]) if counties else None
+    except (KeyError, IndexError, TypeError):
+        return None

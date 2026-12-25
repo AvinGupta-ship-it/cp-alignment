@@ -51,3 +51,15 @@ def test_cluster_by_address_and_distance() -> None:
     labels = link.cluster(rec, radius_m=150.0)
     assert labels.tolist() == [0, 0, 0, 3, 0]
     assert link.cluster(rec, radius_m=10.0).tolist() == [0, 0, 2, 3, 4]
+
+
+def test_parse_county() -> None:
+    from dcatlas.geocode import county_url, parse_county
+
+    payload = {
+        "result": {"geographies": {"Counties": [{"GEOID": "48439", "NAME": "Tarrant County"}]}}
+    }
+    assert parse_county(payload) == "48439"
+    assert parse_county({"result": {"geographies": {"Counties": []}}}) is None
+    assert parse_county({}) is None
+    assert "x=-97.25&y=32.98" in county_url(32.98, -97.25)

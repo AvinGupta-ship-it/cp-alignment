@@ -1,0 +1,6 @@
+first_local_date,last_local_date,max_declared_level,max_load_shed_mw,load_shed_request_hours,source
+2011-02-02,2011-02-02,3,4000,7.5,https://www.ercot.com/files/docs/2023/06/20/2026-Energy-Emergency-Alert-Overview.pdf (load shed MW); https://www.spglobal.com/commodity-insights/en/news-research/latest-news/electric-power/022421-ercot-lost-almost-half-of-generation-capacity-in-storm-causing-20-gw-load-shed (duration as tabulated from ERCOT's 24 February 2021 board presentation)
+2019-08-13,2019-08-13,1,0,0,https://www.ercot.com/files/docs/2019/09/20/ERCOT_Monthly_Operational_Overview_201908.pdf
+2019-08-15,2019-08-15,1,0,0,https://www.ercot.com/files/docs/2019/09/20/ERCOT_Monthly_Operational_Overview_201908.pdf
+2021-02-15,2021-02-19,3,20000,70.5,https://www.ercot.com/files/docs/2021/03/18/Available_Generation_and_Estimated_Load_without_Load_Shed_Data.xlsx (minute load shed series); https://www.spglobal.com/commodity-insights/en/news-research/latest-news/electric-power/022421-ercot-lost-almost-half-of-generation-capacity-in-storm-causing-20-gw-load-shed (duration)
+2023-09-06,2023-09-06,2,0,0,https://www.energy.gov/sites/default/files/2023-09/ERCOT%20202(c)%20Order.pdf

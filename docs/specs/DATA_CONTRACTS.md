@@ -92,3 +92,15 @@ Each record type in `specs/schemas/records.yaml` defines fields, types, units, a
 Every acquired file is recorded as one JSON line in `data/raw/MANIFEST.jsonl` with source identifier, requested and final URL, repository-relative path, byte count, SHA-256 digest, content type, HTTP status and UTC retrieval time. Files live under `data/raw/<source key>/` as listed in `packages/cpflex/src/cpflex/data/registry.py`. Re-acquisition is idempotent; a refreshed file whose digest changed is stored under a `__vintage_<timestamp>` name rather than overwritten.
 
 DS-13 needs account credentials and is retrieved by the `ercot-forecast-archive` workflow, which holds them as repository secrets. Its records carry a `via` field naming the workflow run; their retrieval time is that run's completion time, and the SHA-256 of each file is checked against the run's own `manifest.jsonl` before the file is stored.
+
+## 7. Extension sources acquired for Component M
+
+| ID | Source | Retrieved file(s) | Units and resolution | Use |
+|---|---|---|---|---|
+| DS-38 | EASIUR county marginal social costs (Heo, Adams and Gao 2016), as distributed by the authors and redistributed in EPA ScienceHub dataset doi:10.23719/1503444 | `EASIUR-input.zip` (member `Marginal-Social-Cost.xlsx`, version 20160122) | 2010 USD per metric ton; county; annual and four seasons; area, 150 m and 300 m releases; VSL $8.8 million (2010 USD), 2005 population and income | Regional damages, H12, H15 |
+| DS-39 | InMAP source-receptor matrix marginal values (Goodkind et al. 2019), Zenodo record 3590127, CC BY 4.0 | `marginal_values_updated_110819.zip` | 2011 USD per metric ton; variable-resolution grid (1 to 48 km); ground, low-stack and high-stack layers | Regional damages, H12, H15 |
+| DS-49 | EPA sector-based benefit-per-ton estimates, 2024 release | `2025_BPT_PM_results_newHIF.xlsx`, `2025_BPT_O3_results_newHIF.xlsx`, technical support document | 2019 USD per short ton of inventoried emissions, converted to metric tons; state level for internal combustion engines; 2%, 3% and 7% discount rates | Regional damages with ozone pathways, H12 |
+| DS-40 | EPA AP-42 section 3.4 (large stationary diesel engines) | `c03s04.pdf` | lb/hp-hr and lb/MMBtu | Emission factor splits |
+| DS-17 | CPI-U (CUUR0000SA0) via FRED series CPIAUCNS | `fred_cpiaucns.csv` | monthly index; annual averages of complete years | Dollar-year conversion |
+| DS-08 | Historical real-time price adders and reserves by SCED interval (NP6-792-ER, report type 13231) | annual workbooks 2015 to 2025 | MW and $/MWh per SCED run; PRC present through 4 December 2025 | Event catalog (E25) |
+| DS-36 | ERCOT event records: February 2021 available generation, estimated load and load shed by minute; EEA overviews; conservation history; DOE 202(c) order of September 2023; Winter Storm Fern report | files under `data/raw/ercot/events/` | MW by minute; documents | Event catalog validation and load-shed hours |

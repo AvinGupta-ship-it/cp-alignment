@@ -1,0 +1,4 @@
+part,criterion,value,decision
+a,D/VOLL < 0.1 for every model and site in load-shed hours,0.015828373696543815,supported
+b,D > real-time price in >= 50% of pre-EEA2 site-intervals,EASIUR=0.385;EPA-BPT-ICE=0.727;InMAP-ISRM=0.672,models disagree
+c,summer D >= 1.5 x winter D in nonattainment areas (EASIUR only),0.4119018867828437,not supported

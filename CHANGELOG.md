@@ -53,6 +53,19 @@ The "Methods" section records changes to the prespecified experiments.
   linear programming, with Proposition P14 tests.
 - `studies/txdc/e29_reconcile.py`: reconciliation of host-generator SCED output against EIA-923
   net generation (within 1 % in the two months tested).
+- `cpflex.externality.models`: regional damage ensemble (EASIUR county values by season, InMAP
+  source-receptor matrix marginal values by grid cell, EPA benefit-per-ton values for engines in
+  Texas with ozone pathways), Tier 2 and AP-42 emission scenarios, CPI conversion and a common-VSL
+  variant; `studies/txdc/acquire_damages.py`.
+- `cpflex.emergency.catalog` and `studies/txdc/e25_event_catalog.py`: event catalog from ERCOT
+  physical responsive capability by SCED run (2015 to December 2025) with the EEA trigger schedule,
+  validated against declared events (E25); `studies/txdc/acquire_reserves.py` and
+  `acquire_events.py`.
+- `studies/txdc/e27_site_damages.py` and `e27_h12.py`: damages per MWh of backup generation at
+  203 census sites by model, and the H12 decision (E27).
+- `dcatlas.geocode.county_url` and `parse_county`: county lookup for coordinates.
+- Registers: LL-40 (EEA trigger schedule), LL-41 (declared events), PR-17 (InMAP grid check),
+  PR-18 (EPA engine benefit-per-ton values).
 
 ## [0.1.0] - 2026-12-25
 

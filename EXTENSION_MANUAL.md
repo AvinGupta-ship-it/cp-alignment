@@ -479,9 +479,9 @@ The parent program's layers, time and money conventions, missingness rules and r
 | DS-35 | EIA-860, EIA-923 | Plant and generator capacity, monthly generation | Public (www.eia.gov) | Verified host |
 | DS-36 | ERCOT notices and event reports | EEA, Watch, conservation, 202(c), BSCL | Public (www.ercot.com) | Verified |
 | DS-37 | ERCOT data center report, large-load reports | Aggregates by fuel, zone, status | Public | Verified |
-| DS-38 | EASIUR | Marginal social costs by cell and season | Public website (barney.ce.cmu.edu) | Verified existence; terms to check |
-| DS-39 | InMAP source–receptor matrix; AP-family model | Marginal damages | Public repositories | To verify access and terms |
-| DS-40 | eCFR; EPA AP-42; engine certification data | Rule text, emission factors | Public | To acquire |
+| DS-38 | EASIUR | County marginal social costs, annual and by season, ground level and 150 m and 300 m stacks (2010 USD) | The authors' host (barney.ce.cmu.edu) was unreachable; the county files as distributed by the authors are redistributed in EPA ScienceHub dataset doi:10.23719/1503444 | Acquired; values used at run time and not redistributed |
+| DS-39 | InMAP source–receptor matrix marginal values; AP-family model | Marginal damages by grid cell and release layer (2011 USD) | Zenodo record 3590127 (CC BY 4.0); AP-family data sit behind a CAPTCHA-gated download and are not used | InMAP acquired; AP-family omitted |
+| DS-40 | eCFR; EPA AP-42; engine certification data | Rule text, emission factors | Public | AP-42 §3.4 acquired; certification data not used |
 | DS-41 | EPA AQS / TCEQ TAMIS | Monitor concentrations | Public | To verify |
 | DS-42 | NOAA ISD and upper-air soundings | AERMET inputs | Public | Partly verified (ISD in parent) |
 | DS-43 | Census ACS and TIGER | Population and geography | Public | To acquire |
@@ -490,6 +490,7 @@ The parent program's layers, time and money conventions, missingness rules and r
 | DS-46 | DOE 202(c) documents | Applications, orders, reports | Public (www.energy.gov) | Verified |
 | DS-47 | Local tax-abatement agreements | Facility commitments | Varies | Conditional |
 | DS-48 | EPA ECHO ICIS-Air | Clean Air Act facilities with NAICS, emissions class and regulatory subparts (including 40 CFR 60 IIII and 63 ZZZZ) | Public bulk download (echo.epa.gov) | Verified; acquired |
+| DS-49 | EPA sector-based PM2.5 and ozone benefit-per-ton estimates (2024 release) | State-level values for stationary internal combustion engines, PM2.5 and ozone pathways, analysis year 2025 (2019 USD), with the technical support document | Public (gaftp.epa.gov, www.epa.gov) | Acquired |
 
 **New provenance classes.** `permit_record`, `company_disclosure`, `modeled_concentration`, `modeled_damage`. Figures display them. A test fails if a modeled concentration or damage is plotted without a "modeled" label.
 
