@@ -5,6 +5,7 @@ type: software
 authors:
   - family-names: Gupta
     given-names: Avin
+    orcid: "https://orcid.org/0009-0009-4133-2275"
 version: 0.1.0
 date-released: 2026-12-25
 doi: 10.5281/zenodo.25623599

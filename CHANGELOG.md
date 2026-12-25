@@ -10,6 +10,7 @@ The "Methods" section records changes to the prespecified experiments.
 
 - Zenodo DOIs (concept 10.5281/zenodo.25623599; version 0.1.0 10.5281/zenodo.25623600) in
   `CITATION.cff`, the README and the manuscripts.
+- Author ORCID iD in `CITATION.cff`, `.zenodo.json` and the manuscripts.
 
 ## [0.1.0] - 2026-12-25
 
