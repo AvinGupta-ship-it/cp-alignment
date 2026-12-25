@@ -127,8 +127,9 @@ def _check_pauses(sol, flex_cap, min_pause_h, restart_work, deadline, paused_bef
         np.isin(np.arange(n), [4 * i for i in starts])
     )
     served = np.cumsum(sol.y + sol.z)
-    assert (served <= work + 1e-7).all()
-    assert served[-1] == pytest.approx(work[-1], abs=1e-7)
+    # HiGHS primal feasibility tolerance is 1e-7 per row; cumulative sums can exceed it slightly
+    assert (served <= work + 1e-6).all()
+    assert served[-1] == pytest.approx(work[-1], abs=1e-6)
     for t in range(deadline, n):
         assert served[t] >= work[t - deadline] - 1e-7
     return starts

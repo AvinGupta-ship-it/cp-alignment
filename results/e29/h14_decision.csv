@@ -1,0 +1,10 @@
+,value
+windows,33
+coverage_all_windows,0.8556616183080809
+coverage_shoulder_months,0.6777857193452382
+coverage_summer_months,0.978986111111111
+summer_minus_shoulder,0.30120039176587277
+h14_part1_annual_coverage_ge_0p8,True
+h14_part2_shoulder_lower_by_ge_0p1,True
+netted_determinant_mw_at_400mw,342.26464732323234
+transmission_cost_shift_usd_per_yr_at_2026_rate,25851248.812323738

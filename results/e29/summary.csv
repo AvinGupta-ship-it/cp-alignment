@@ -1,0 +1,10 @@
+,value
+windows,33
+first_window,2024-02-13 07:00:00
+last_window,2026-10-13 16:30:00
+mean_host_output_mw,512.0050600505051
+min_host_output_mw,0.0
+max_day_hsl_mw,874.0999999999999
+annualized_coverage_190mw,0.9264885704412547
+annualized_coverage_400mw,0.8556616183080809
+windows_host_below_400mw,10

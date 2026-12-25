@@ -32,6 +32,12 @@ The "Methods" section records changes to the prespecified experiments.
   with Texas data center candidate selection (7 and 12 sites).
 - `studies/txdc/known_population.py`: preliminary place-level coverage of the known population
   by source (`results/e21/known_population_place_level.csv`).
+- `dcatlas.geocode` and `dcatlas.link`, and `studies/txdc/build_census.py`: census version 0
+  (502 records, 283 facility clusters, 203 located).
+- `cpflex.data.sced60` and `studies/txdc/e29_host_output.py`: host-generator output at 33
+  reconstructed 12CP windows from ERCOT 60-day SCED disclosures (E29, H14).
+- `cpflex.externality`: Gaussian plume screening with Briggs dispersion and buoyant rise,
+  damage tables; `studies/txdc/e28_nearfield_screening.py` (E28, H13 screening).
 - `studies/txdc/acquire_tabs.py`: TABS acquisition for the census (483 project registrations,
   including 84 registered to CyrusOne).
 
