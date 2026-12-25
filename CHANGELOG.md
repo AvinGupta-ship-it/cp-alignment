@@ -42,6 +42,8 @@ The "Methods" section records changes to the prespecified experiments.
   Proposition P11 property tests against the bundled rule.
 - `dcatlas.estimate` and `studies/txdc/e21_mse.py`: log-linear capture-recapture with bootstrap
   intervals; diagnostic estimates on census version 0.
+- `studies/txdc/e24_flex_envelopes.py`: operator-only flexibility envelopes and substitution
+  share for nine public-record campus twins (E24, H11).
 - `studies/txdc/acquire_tabs.py`: TABS acquisition for the census (483 project registrations,
   including 84 registered to CyrusOne).
 
