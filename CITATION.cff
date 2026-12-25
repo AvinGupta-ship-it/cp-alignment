@@ -6,6 +6,15 @@ authors:
   - family-names: Gupta
     given-names: Avin
 version: 0.1.0
+date-released: 2026-12-25
+doi: 10.5281/zenodo.25623599
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25623599
+    description: Concept DOI, resolving to the latest version
+  - type: doi
+    value: 10.5281/zenodo.25623600
+    description: Version 0.1.0
 license: BSD-3-Clause
 repository-code: "https://github.com/AvinGupta-ship-it/cp-alignment"
 abstract: >-

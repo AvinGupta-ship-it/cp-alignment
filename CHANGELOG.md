@@ -4,7 +4,14 @@ Release notes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 follow semantic versioning; the public APIs of `cpalloc` and `cpflex` will be frozen at 1.0.0.
 The "Methods" section records changes to the prespecified experiments.
 
-## [0.1.0] - 2026-12-23
+## [Unreleased]
+
+### Added
+
+- Zenodo DOIs (concept 10.5281/zenodo.25623599; version 0.1.0 10.5281/zenodo.25623600) in
+  `CITATION.cff`, the README and the manuscripts.
+
+## [0.1.0] - 2026-12-25
 
 ### Added
 

@@ -32,4 +32,5 @@ issue and pages were compared with `references.bib`. Other sources were confirme
 | ercot2026dc | ERCOT report, 10 December 2026 | ERCOT document URL |
 | eia930 | eia.gov/electricity/gridmonitor | EIA page |
 | ghcnh | ncei.noaa.gov GHCNh product page | NOAA page |
+| cpalignment2026 | doi:10.5281/zenodo.25623600 | Zenodo record: Gupta; version v0.1.0; BSD 3-Clause; published 25 December 2026 |
 | kleinman2026 | Kleinman Center funded-project page (cited by URL in the research summary) | University of Pennsylvania page |

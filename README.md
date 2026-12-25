@@ -1,5 +1,7 @@
 # cp-alignment
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25623599.svg)](https://doi.org/10.5281/zenodo.25623599)
+
 Coincident-peak transmission cost allocation and large-load flexibility in ERCOT after the
 change from four to twelve coincident peaks (PUCT Project No. 58000).
 
@@ -111,6 +113,13 @@ python tools/build_release.py --root . --out dist
 builds the sdists and wheels of both packages and writes `dist/SHA256SUMS` (artifacts and
 compiled documents) and `dist/environment.txt`. Citation metadata are in `CITATION.cff` and
 `.zenodo.json`.
+
+## Citation
+
+The software and study workflow are archived on Zenodo. To cite all versions, use
+doi:[10.5281/zenodo.25623599](https://doi.org/10.5281/zenodo.25623599); version 0.1.0 is
+doi:[10.5281/zenodo.25623600](https://doi.org/10.5281/zenodo.25623600). `CITATION.cff` holds the
+same metadata in machine-readable form.
 
 ## License
 
