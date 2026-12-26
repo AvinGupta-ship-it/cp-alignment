@@ -17,7 +17,7 @@ RESOLUTION_BLOCK = {"15": 1, "30c": 2, "60": 4}
 def block_means(p: np.ndarray, k: int) -> np.ndarray:
     """Means over consecutive non-overlapping blocks of k intervals (aligned to the start)."""
     n = len(p) // k * k
-    return p[:n].reshape(-1, k).mean(axis=1)
+    return np.asarray(p[:n].reshape(-1, k).mean(axis=1), dtype=float)
 
 
 def ncp(p: np.ndarray, resolution: str) -> float:

@@ -59,7 +59,7 @@ def month_windows(windows: pd.DataFrame, ax: pd.DatetimeIndex, k: int) -> list[M
 
 def window_means(change: np.ndarray, mw: MonthWindows) -> np.ndarray:
     """Window mean of an axis-length change for every window of the month."""
-    return np.mean([change[mw.start_pos + j] for j in range(mw.k)], axis=0)
+    return np.asarray(np.mean([change[mw.start_pos + j] for j in range(mw.k)], axis=0), dtype=float)
 
 
 def recomputed_peak(mw: MonthWindows, change: np.ndarray) -> tuple[int, float]:
