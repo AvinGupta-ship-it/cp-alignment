@@ -13,6 +13,14 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+__all__ = [
+    "FourCPCalculation",
+    "ParseError",
+    "RateMatrix",
+    "parse_4cp_calculation",
+    "parse_rate_matrix",
+]
+
 MONTHS = {"june": 6, "july": 7, "august": 8, "september": 9}
 _INTERVAL_RE = re.compile(r"(\d{1,2})/(\d{1,2})/(\d{4})\s+(\d{1,2}):(\d{2})")
 _TITLE_RE = re.compile(r"(\d{4})\s+(?:Four Coincident|4CP)", re.IGNORECASE)

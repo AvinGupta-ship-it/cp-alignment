@@ -24,6 +24,21 @@ import requests
 
 from dcatlas.rawstore import RawStore
 
+__all__ = [
+    "Lookups",
+    "RETAINED_LABELS",
+    "SEARCH_PAGE",
+    "decode_rows",
+    "fetch_lookups",
+    "fetch_projects",
+    "mentions_data_center",
+    "parse_lookups",
+    "parse_project",
+    "project_url",
+    "search",
+    "session",
+]
+
 BASE = "https://www.tdlr.texas.gov"
 SEARCH_PAGE = f"{BASE}/TABS/Search"
 SEARCH_API = f"{BASE}/TABS/Search/SearchProjects"

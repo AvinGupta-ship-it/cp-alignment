@@ -30,6 +30,8 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+__all__ = ["Client", "list_archive", "main", "select_postings"]
+
 TOKEN_URL = "https://ercotb2c.b2clogin.com/ercotb2c.onmicrosoft.com/B2C_1_PUBAPI-ROPC-FLOW/oauth2/v2.0/token"
 CLIENT_ID = "fec253ea-0d06-4272-a5e6-b478baeecd70"
 BASE = "https://api.ercot.com/api/public-reports"

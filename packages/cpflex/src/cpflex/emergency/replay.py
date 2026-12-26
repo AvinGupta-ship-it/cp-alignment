@@ -14,6 +14,8 @@ from dataclasses import dataclass
 
 import numpy as np
 
+__all__ = ["CostCurve", "FuelReplay", "RULES", "curve_cost", "replay_with_fuel", "rule_curve"]
+
 RULES = ("pro_rata", "damage_weighted", "cleanest_technology_first")
 
 

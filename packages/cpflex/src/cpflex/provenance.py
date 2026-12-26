@@ -10,6 +10,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+__all__ = ["code_version", "sha256", "write_sidecar"]
+
 
 def sha256(path: Path, chunk: int = 1 << 20) -> str:
     digest = hashlib.sha256()

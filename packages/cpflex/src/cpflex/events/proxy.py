@@ -21,6 +21,8 @@ import pandas as pd
 
 from cpalloc.timeclock import validate_index
 
+__all__ = ["PROXY_VERSION", "composite_demand", "monthly_completeness", "system_demand"]
+
 PROXY_VERSION = "gen+wsl-interchange/1"
 MAX_INTERP_HOURS = 2
 

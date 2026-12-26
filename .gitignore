@@ -19,6 +19,7 @@ results/*
 results/e*/*
 !results/e*/summary.json
 !results/e*/*.csv
+!results/RESULT_HASHES.txt
 
 # LaTeX build files
 paper/**/*.aux

@@ -27,6 +27,8 @@ import requests
 from cpflex.data import registry
 from cpflex.data.registry import Source
 
+__all__ = ["Artifact", "ManifestRecord", "acquire", "download", "load_manifest", "main", "resolve"]
+
 CHUNK_BYTES = 1 << 20
 MAX_ATTEMPTS = 4
 TIMEOUT_S = (30, 300)

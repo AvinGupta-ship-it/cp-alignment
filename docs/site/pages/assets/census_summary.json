@@ -1,0 +1,17 @@
+{
+ "facilities": 288,
+ "located": 204,
+ "records": 507,
+ "by_source": {
+  "tabs": 277,
+  "tceq_title_v": 13,
+  "icis_air": 12,
+  "tceq_psei": 7
+ },
+ "by_ozone_area": {
+  "none": 141,
+  "Dallas-Fort Worth": 86,
+  "Houston-Galveston-Brazoria": 39,
+  "San Antonio": 22
+ }
+}

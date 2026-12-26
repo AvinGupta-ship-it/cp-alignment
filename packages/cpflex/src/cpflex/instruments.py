@@ -14,6 +14,8 @@ from typing import Literal
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+__all__ = ["CONTROLLER", "Instrument", "RESOURCES", "load", "load_all"]
+
 Resource = Literal["tenant_it", "cooling", "storage", "backup_engines", "host_generator"]
 RESOURCES: tuple[Resource, ...] = (
     "tenant_it",

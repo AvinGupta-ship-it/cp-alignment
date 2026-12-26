@@ -29,6 +29,14 @@ from scipy import sparse
 from cpflex.decide.lp import MIP_REL_GAP, PRIMAL_DUAL_TOL, SolveError
 from cpflex.decide.policies import DELTA_H
 
+__all__ = [
+    "DeferralLedger",
+    "DeferralSolution",
+    "deferral_ledger",
+    "solve_deferral",
+    "solve_deferral_pauses",
+]
+
 
 @dataclass(frozen=True)
 class DeferralSolution:

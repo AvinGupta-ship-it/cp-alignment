@@ -29,6 +29,18 @@ from cpflex.data.harmonize import (
     zone_temperature,
 )
 
+__all__ = [
+    "build_dam_prices",
+    "build_eia930",
+    "build_fuel_mix",
+    "build_native_load",
+    "build_rt_adders",
+    "build_rt_prices",
+    "build_seven_day_forecast",
+    "build_weather",
+    "main",
+]
+
 
 def build_fuel_mix(root: Path) -> pd.DataFrame:
     raw = root / "data/raw/ercot/fuel_mix"

@@ -16,6 +16,15 @@ import numpy as np
 
 from cpflex.decide.policies import DELTA_H
 
+__all__ = [
+    "MIP_REL_GAP",
+    "PRIMAL_DUAL_TOL",
+    "SolveError",
+    "SolveRecord",
+    "solve_month_lp",
+    "solve_month_milp",
+]
+
 PRIMAL_DUAL_TOL = 1e-7
 MIP_REL_GAP = 1e-4
 

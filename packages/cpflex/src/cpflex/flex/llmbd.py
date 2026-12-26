@@ -11,6 +11,17 @@ import numpy as np
 
 from cpalloc.units import INTERVAL_H
 
+__all__ = [
+    "binding_term",
+    "block_means",
+    "capping_curve",
+    "capping_energy_block",
+    "capping_energy_rolling",
+    "capturable_depth",
+    "expansion_derivative",
+    "ncp",
+]
+
 RESOLUTION_BLOCK = {"15": 1, "30c": 2, "60": 4}
 
 

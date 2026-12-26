@@ -114,10 +114,37 @@ The "Methods" section records changes to the prespecified experiments.
 - Register PR-20 (AERMOD validation); source DS-50 (EPA SCRAM models; the raw manifest's model
   files are relabeled from DS-42).
 
+- Documentation site (`docs/site`, MkDocs with API reference from docstrings, executed examples,
+  methods and validation, the census atlas and this changelog), built with warnings as errors in
+  CI and published by the manually triggered `pages.yml` workflow.
+- Public API declared in every module's `__all__`, recorded in `docs/public_api.txt` and
+  checked by `tools/public_api.py` and a test; policy in the documentation's API stability page.
+- `Makefile` targets `data`, `experiments`, `paper`, `docs`, `test`, `check`, `hashes`,
+  `check-hashes` and `release`; `tools/result_hashes.py` records the digests of all result tables
+  in `results/RESULT_HASHES.txt`.
+- `tools/build_release.py` builds `dcatlas` and the census deposit bundle and digests the
+  extension documents; CI builds wheels, installs them into a clean environment and runs the
+  documentation examples.
+- Tests raising coverage to 97 % (`cpalloc`), 98 % (`dcatlas`) and 86 % (`cpflex`), including an
+  end-to-end run of the decision pipeline on synthetic data.
+
 ### Changed
 
 - E25 annual summary: `implied_eea` (a count) renamed `episodes_reaching_eea`, with
   `deepest_implied_eea` added.
+- Census version 1: the four geocoded facilities without a county code from the geocoder receive
+  one by point-in-polygon lookup in the 2023 county boundaries.
+- `cpflex.data.official` records corrupt workbooks as parse failures.
+
+### Migration from 0.1.0
+
+- New package `dcatlas`; install it alongside `cpalloc` and `cpflex`.
+- `cpalloc.CoincidentPeakRule.rate` may be `None`; code that read rate fields unconditionally
+  should check for it. Existing rule files load unchanged.
+- `cpalloc` rule specifications accept `peak_selection.scope`, `peaks_per_period`,
+  `one_per_local_day` and `day_filter`; their defaults reproduce the 0.1.0 behavior.
+- New `cpflex` subpackages and modules (`facility`, `emergency`, `externality.models`,
+  `externality.aermod`, `instruments`) add names without changing existing ones.
 
 ## [0.1.0] - 2026-12-25
 

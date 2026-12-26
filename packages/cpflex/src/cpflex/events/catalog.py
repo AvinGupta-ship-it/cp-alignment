@@ -7,6 +7,8 @@ import pandas as pd
 
 from cpalloc.timeclock import STEP
 
+__all__ = ["month_statistics"]
+
 GAP_RANKS = (2, 3, 5, 10)
 NEAR_PCTS = (1.0, 2.0, 3.0)
 

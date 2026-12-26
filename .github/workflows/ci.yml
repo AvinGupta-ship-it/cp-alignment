@@ -28,8 +28,8 @@ jobs:
           python -m pip install pytest hypothesis ruff mypy
       - name: Lint
         run: |
-          ruff check packages studies
-          ruff format --check packages studies
+          ruff check packages studies tools docs/site/examples
+          ruff format --check packages studies tools docs/site/examples
       - name: Type check
         run: |
           mypy packages/cpalloc/src
@@ -37,3 +37,40 @@ jobs:
           mypy packages/dcatlas/src
       - name: Test
         run: python -m pytest -q
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Install packages and documentation tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e packages/cpalloc -e packages/cpflex -e packages/dcatlas
+          python -m pip install mkdocs mkdocs-material "mkdocstrings[python]"
+      - name: Public API snapshot
+        run: python tools/public_api.py
+      - name: Build documentation (warnings are errors)
+        env:
+          NO_MKDOCS_2_WARNING: "1"
+        run: mkdocs build --strict -f docs/site/mkdocs.yml
+
+  wheels:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Build wheels
+        run: |
+          python -m pip install --upgrade pip build
+          for p in cpalloc cpflex dcatlas; do python -m build --wheel --outdir dist packages/$p; done
+      - name: Install into a clean environment and run the documentation examples
+        run: |
+          python -m venv "$RUNNER_TEMP/clean"
+          "$RUNNER_TEMP/clean/bin/pip" install dist/*.whl
+          cd "$RUNNER_TEMP"
+          for f in "$GITHUB_WORKSPACE"/docs/site/examples/*.py; do "$RUNNER_TEMP/clean/bin/python" "$f"; done

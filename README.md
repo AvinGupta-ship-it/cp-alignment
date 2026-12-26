@@ -28,7 +28,8 @@ is `docs/specs/LARGE_LOAD_REGISTER.md` and its public-record register is
 python -m venv .venv && . .venv/bin/activate
 pip install -e packages/cpalloc -e packages/cpflex -e packages/dcatlas
 pip install pytest hypothesis ruff mypy
-pip install matplotlib pyshp      # figures
+pip install matplotlib pyshp tabulate   # figures, census bundle
+pip install mkdocs mkdocs-material "mkdocstrings[python]"   # documentation site
 ```
 
 ## Data
@@ -107,6 +108,15 @@ Every number in the documents is a `\V{key}` macro defined in `paper/generated/v
 is written from result files; `paper/generated/value_sources.csv` lists the source file and field
 of each value, and an undefined key stops the build. `paper/CITATION_CHECK.md` records how each
 reference was confirmed.
+
+## Documentation
+
+The documentation site is built from `docs/site` (`make docs`, or
+`mkdocs build -f docs/site/mkdocs.yml`): installation, guides with executed examples, methods and
+validation, the census atlas, the API reference and the API stability policy.
+
+`make data`, `make experiments` and `make paper` regenerate the inputs, results and documents in
+order; `make check-hashes` compares rerun results with `results/RESULT_HASHES.txt`.
 
 ## Extension pipeline
 

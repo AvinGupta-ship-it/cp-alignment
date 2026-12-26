@@ -11,6 +11,14 @@ import pandas as pd
 from cpalloc.timeclock import local_ending_to_utc_start
 from cpflex.data.parse import FourCPCalculation, ParseError, parse_4cp_calculation
 
+__all__ = [
+    "candidate_files",
+    "choose_final",
+    "official_calculations",
+    "official_intervals",
+    "unpack_archive",
+]
+
 TZ = "America/Chicago"
 _EXCLUDE = re.compile(r"PRELIMINARY|Comparison|-0\dCP|\d{4}-0\dCP", re.IGNORECASE)
 _PREFER = [re.compile(p, re.IGNORECASE) for p in (r"revised|amendment", r"filing|filed", r".")]

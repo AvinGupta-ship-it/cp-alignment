@@ -18,6 +18,17 @@ from dataclasses import dataclass
 
 import numpy as np
 
+__all__ = [
+    "Source",
+    "Worst",
+    "briggs_rise",
+    "briggs_sigmas",
+    "buoyancy_flux",
+    "ground_concentration",
+    "ground_concentration_array",
+    "max_offsite",
+]
+
 _RURAL_Y = {"A": 0.22, "B": 0.16, "C": 0.11, "D": 0.08, "E": 0.06, "F": 0.04}
 _URBAN_Y = {"A": 0.32, "B": 0.32, "C": 0.22, "D": 0.16, "E": 0.11, "F": 0.11}
 

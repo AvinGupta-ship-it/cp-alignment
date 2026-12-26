@@ -14,6 +14,8 @@ from collections.abc import Iterable
 
 import pandas as pd
 
+__all__ = ["SOURCE_ID", "URL", "candidates", "normalize", "read_workbook"]
+
 URL = "https://www.tceq.texas.gov/downloads/air-quality/point-source/2010-2023-state-sum.xlsx"
 SOURCE_ID = "DS-33"
 

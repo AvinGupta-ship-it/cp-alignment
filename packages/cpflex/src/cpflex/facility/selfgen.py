@@ -26,6 +26,8 @@ import numpy as np
 from cpalloc.floors import llmbd_new_interconnection
 from cpalloc.rules import MinimumBillingDemandRule
 
+__all__ = ["billing_demand", "cp12", "selfgen_value_mw"]
+
 Metering = Literal["gross", "net"]
 
 

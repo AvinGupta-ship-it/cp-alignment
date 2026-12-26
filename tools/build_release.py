@@ -1,12 +1,14 @@
-"""Build release artifacts: sdists and wheels of both packages, checksums and environment record.
+"""Build release artifacts: sdists and wheels of the three packages, the census deposit
+bundle, checksums and an environment record.
 
 Usage::
 
     python tools/build_release.py --root . --out dist
 
-Writes ``dist/cpalloc-*.tar.gz``, ``dist/cpalloc-*.whl``, ``dist/cpflex-*.tar.gz``,
-``dist/cpflex-*.whl``, ``dist/SHA256SUMS`` (digests of the four artifacts and of the compiled
-documents under ``paper/``) and ``dist/environment.txt`` (Python version and installed packages).
+Writes sdists and wheels of ``cpalloc``, ``cpflex`` and ``dcatlas``; ``texas-dc-inventory.zip``
+(the census bundle written by ``studies/txdc/release_census.py --bundle``); ``SHA256SUMS``
+(digests of the artifacts, the compiled documents under ``paper/`` and the public API snapshot)
+and ``environment.txt`` (Python version and installed packages).
 """
 
 from __future__ import annotations
@@ -26,6 +28,14 @@ DOCUMENTS = (
     "paper/technical_note/technical_note.pdf",
     "paper/policy_brief/policy_brief.pdf",
     "paper/outreach/outreach_summary.pdf",
+    "paper/m3/main.pdf",
+    "paper/m3/si.pdf",
+    "paper/m4/main.pdf",
+    "paper/m5/main.pdf",
+    "paper/technical_note_x/technical_note.pdf",
+    "paper/policy_brief_x/policy_brief.pdf",
+    "paper/outreach_x/outreach_summary.pdf",
+    "docs/public_api.txt",
 )
 
 
@@ -47,11 +57,19 @@ def main() -> int:
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
-    for pkg in ("cpalloc", "cpflex"):
+    for pkg in ("cpalloc", "cpflex", "dcatlas"):
         subprocess.run(
             [sys.executable, "-m", "build", "--outdir", str(out), str(root / "packages" / pkg)],
             check=True,
         )
+    bundle = out / "texas-dc-inventory"
+    subprocess.run(
+        [sys.executable, str(root / "studies/txdc/release_census.py"), "--bundle", str(bundle)],
+        check=True,
+        cwd=root,
+    )
+    shutil.make_archive(str(bundle), "zip", root_dir=bundle)
+    shutil.rmtree(bundle)
     lines = [f"{sha256(p)}  {p.name}" for p in sorted(out.iterdir()) if p.is_file()]
     for rel in DOCUMENTS:
         doc = root / rel

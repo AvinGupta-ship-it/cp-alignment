@@ -14,6 +14,18 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+__all__ = [
+    "SOURCE_ID",
+    "generator_units",
+    "is_data_center",
+    "narrative_generator_count",
+    "parse_sob",
+    "pdf_text",
+    "rating_floor_kw",
+    "url",
+    "words_to_int",
+]
+
 BASE = "https://www.tceq.texas.gov/assets/public/permitting/air/publicnotice"
 SOURCE_ID = "DS-32"
 FIELDS = {

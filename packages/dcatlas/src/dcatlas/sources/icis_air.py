@@ -14,6 +14,8 @@ import zipfile
 
 import pandas as pd
 
+__all__ = ["SOURCE_ID", "URL", "candidates", "read_tables"]
+
 URL = "https://echo.epa.gov/files/echodownloads/ICIS-AIR_downloads.zip"
 SOURCE_ID = "DS-48"
 DATA_CENTER_NAICS = re.compile(r"\b518210\b")

@@ -18,6 +18,8 @@ from cpflex.forecast.daily import Decision
 from cpflex.forecast.metrics import isotonic_apply, isotonic_fit
 from cpflex.forecast.models import Climatology, ScenarioModel
 
+__all__ = ["YearFit", "budget_threshold", "hour_score_matrix", "rolling_fits"]
+
 
 @dataclass
 class YearFit:

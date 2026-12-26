@@ -14,6 +14,8 @@ import re
 import numpy as np
 import pandas as pd
 
+__all__ = ["cluster", "haversine_m", "normalize_street"]
+
 SUFFIXES = {
     "ROAD": "RD",
     "DRIVE": "DR",

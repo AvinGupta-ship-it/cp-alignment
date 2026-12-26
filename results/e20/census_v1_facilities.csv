@@ -169,7 +169,7 @@ TXDC-0167,BBT Midland Data Center,tabs,1,48329,,31.9316,-102.2144,False
 TXDC-0168,BCS Data Center Operations,tabs,2,48113,Dallas-Fort Worth,32.9591,-96.8215,False
 TXDC-0169,"Compass Datacenters DFW III-I, LLC",tabs+tceq_title_v,1,48139,Dallas-Fort Worth,32.5382,-96.8053,False
 TXDC-0170,Databank DFW 3 Data Hall #3,tabs,2,48085,Dallas-Fort Worth,33.0852,-96.8124,False
-TXDC-0171,FTW4 Data Center,icis_air+tabs+tceq_psei,3,,,32.9853,-97.2597,False
+TXDC-0171,FTW4 Data Center,icis_air+tabs+tceq_psei,3,48439,Dallas-Fort Worth,32.9853,-97.2597,False
 TXDC-0172,Cyrusone SAT V-Level 02 Fit-out,icis_air+tabs+tceq_title_v,5,48029,San Antonio,29.4169,-98.7887,True
 TXDC-0173,PEC Control and Data Center,tabs,1,,,,,False
 TXDC-0174,Alcon Data Center TI,tabs,1,48439,Dallas-Fort Worth,32.6519,-97.3208,False
@@ -277,13 +277,13 @@ TXDC-0275,Texas Instruments Enterprise Data Center EDC-1,tabs,1,,,,,False
 TXDC-0276,EL PASO DATA CENTER,tabs,1,,,,,False
 TXDC-0277,Buildings 3 and 5,tabs,1,,,,,False
 TXDC-0278,RACKSPACE HOSTING,icis_air+tceq_psei,2,48439,Dallas-Fort Worth,32.9304,-97.1046,False
-TXDC-0279,PLANO DATA CENTER,tceq_psei,1,,,33.0061,-96.6914,False
-TXDC-0280,RAFTER 138KV SUBSTATION,tceq_psei,1,,,29.4164,-98.8058,False
+TXDC-0279,PLANO DATA CENTER,tceq_psei,1,48085,Dallas-Fort Worth,33.0061,-96.6914,False
+TXDC-0280,RAFTER 138KV SUBSTATION,tceq_psei,1,48325,,29.4164,-98.8058,False
 TXDC-0281,LONGHORN DATA CENTER,icis_air,1,48441,,32.5095,-99.7747,False
 TXDC-0282,LUFKIN PAPER MILL,icis_air,1,48005,,31.3564,-94.6832,False
 TXDC-0283,ALAMO MISSION,icis_air,1,48139,Dallas-Fort Worth,32.5319,-96.8671,False
 TXDC-0284,Alamo Mission,tceq_title_v,1,,,,,False
 TXDC-0285,Longhorn Data Center,tceq_title_v,1,,,,,False
 TXDC-0286,Microsoft SAT15 SAT16 SAT17,tceq_title_v,1,,,,,False
-TXDC-0287,Microsoft SAT Campus - SAT09-13 40 46,tceq_title_v,1,,,29.4169,-98.8016,False
+TXDC-0287,Microsoft SAT Campus - SAT09-13 40 46,tceq_title_v,1,48029,San Antonio,29.4169,-98.8016,False
 TXDC-0288,Alliance Site,tceq_title_v,1,,,,,False

@@ -5,6 +5,10 @@ sources joined by "+", number of linked records, county FIPS code, ozone nonatta
 latitude and longitude (rounded to four decimals), and whether the facility belongs to the
 company-published known population. Only entity-level fields are released.
 
+Located facilities without a county code from the geocoder receive one by point-in-polygon
+lookup in the Census Bureau's 2023 county boundaries (DS-43), and the ozone area follows from the
+county.
+
 With ``--bundle DIR`` it also writes the deposit bundle (CSV, Parquet, GeoJSON, the permit table,
 a data dictionary and the coverage report) to DIR.
 
@@ -14,13 +18,54 @@ Usage: python studies/txdc/release_census.py [--bundle dist/texas-dc-inventory-1
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import shutil
+import zipfile
 from pathlib import Path
 
 import pandas as pd
+import shapefile
+from matplotlib.path import Path as Polygon
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def texas_counties() -> list[tuple[str, list[Polygon]]]:
+    with zipfile.ZipFile(ROOT / "data/raw/census/tiger/cb_2023_us_county_20m.zip") as zf:
+        parts = {
+            ext: io.BytesIO(zf.read(f"cb_2023_us_county_20m.{ext}"))
+            for ext in ("shp", "shx", "dbf")
+        }
+    r = shapefile.Reader(shp=parts["shp"], shx=parts["shx"], dbf=parts["dbf"])
+    fields = [f[0] for f in r.fields[1:]]
+    out = []
+    for sr in r.iterShapeRecords():
+        rec = dict(zip(fields, sr.record, strict=True))
+        if rec["STATEFP"] != "48":
+            continue
+        pts, idx = sr.shape.points, [*sr.shape.parts, len(sr.shape.points)]
+        out.append(
+            (str(rec["GEOID"]), [Polygon(pts[idx[i] : idx[i + 1]]) for i in range(len(idx) - 1)])
+        )
+    return out
+
+
+def fill_counties(out: pd.DataFrame) -> pd.DataFrame:
+    need = out["county_fips"].isna() & out["lat"].notna()
+    if not need.any():
+        return out
+    polys = texas_counties()
+    ozone = pd.read_csv(
+        ROOT / "studies/txdc/config/ozone_2015_serious_counties.csv", dtype={"county_geoid": str}
+    ).set_index("county_geoid")["area"]
+    for i in out.index[need]:
+        pt = (float(out.loc[i, "lon"]), float(out.loc[i, "lat"]))
+        hit = next((g for g, rings in polys if any(r.contains_point(pt) for r in rings)), None)
+        if hit is not None:
+            out.loc[i, "county_fips"] = hit
+            out.loc[i, "ozone_area"] = ozone.get(hit, out.loc[i, "ozone_area"])
+    return out
 
 
 def main() -> None:
@@ -38,6 +83,7 @@ def main() -> None:
             "known_population": f["company"].fillna(False).astype(bool),
         }
     )
+    out = fill_counties(out)
     path = ROOT / "results/e20/census_v1_facilities.csv"
     out.to_csv(path, index=False)
     print(path, len(out), int(out["lat"].notna().sum()))

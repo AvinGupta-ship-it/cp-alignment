@@ -22,6 +22,8 @@ from cpflex.forecast.metrics import isotonic_apply
 from cpflex.forecast.models import actionable_mask
 from cpflex.forecast.rolling import YearFit
 
+__all__ = ["ResponseAwareInfo"]
+
 TZ = "America/Chicago"
 DELTA_H = 0.25
 
