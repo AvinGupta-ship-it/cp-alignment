@@ -1,0 +1,424 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage{mathpazo}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage[authoryear,round]{natbib}
+\usepackage{microtype}
+\usepackage[section]{placeins}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Giving back the megawatts},pdfauthor={Avin Gupta}}
+
+\input{../generated/values_txdc.tex}
+\newcommand{\pct}{\,\%}
+\newcommand{\ci}[2]{[#1, #2]}
+\newcommand{\usdmwh}{USD/MWh}
+\newtheorem{proposition}{Proposition}
+\graphicspath{{../figures/}}
+
+\title{Giving back the megawatts: who supplies a data center's flexibility when the Texas grid
+calls, and at what air-quality cost}
+\author{Avin Gupta\thanks{ORCID: \href{https://orcid.org/0009-0009-4133-2275}{0009-0009-4133-2275}}}
+\date{December 2026}
+
+\hyphenation{ERCOT}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Texas now treats the flexibility of large loads as a reliability resource. Senate
+Bill~6 lets the grid operator direct new large loads with on-site backup to run it or curtail
+before firm load shed, and a federal emergency order in January~2026 allowed customer backup
+engines to run beyond their permit limits. For a colocation data center, the party that
+receives such an instruction controls cooling, batteries and engines but not the tenants'
+computing. We attribute a curtailment instruction to the resources that supply it and combine
+public-record digital twins of a Texas colocation portfolio, a catalog of \V{episodes}
+reserve-shortage episodes reconstructed from ERCOT's physical responsive capability (2015 to
+2025), fleet-scale deployment replays, three reduced-complexity health-damage models and
+dispersion modeling with EPA's regulatory model. Without tenant curtailment, stored energy covers
+short instructions, and combustion supplies most of any instruction lasting more than about two
+hours (\V{sigmaShareTwoHourHalf} of envelope draws reach a 0.9 combustion share at two hours for
+an instruction of half of facility demand). Health damages per MWh of backup generation range
+from \$\V{dmgEasiurMed} to \$\V{dmgEpaMed} (medians across \V{censusLocated} sites and three
+models, 2024 dollars), at most \V{hTwelveAMaxRatio} of the value of lost load when deployment
+avoids firm load shed, but above the real-time price in \V{hTwelveBInmap} to \V{hTwelveBEpa} of
+site-intervals before an EEA2 in two of three models. Simultaneous operation of a 68-engine
+campus yields modeled 1-hour NO$_2$ above the national standard beyond a 75~m property line in
+\V{aerDfwPrimary75}\pct{} (Dallas--Fort Worth meteorology) and \V{aerSatPrimary75}\pct{} (San
+Antonio) of shortage hours, before any background concentration is added. Choosing sites by
+marginal damage instead of in proportion to capacity cuts damages for the same megawatts by
+\V{redInmap2} to \V{redEasiur71}\pct{} in the two spatially resolved models. All results are
+model-conditioned; none describes the operation, permits or contracts of any company.
+\end{abstract}
+
+\section{Introduction}
+
+A large load is flexible when it can lower the power it draws from the grid on request. The
+power it gives back has to come from somewhere: from computation that is deferred, from cooling
+that is allowed to drift, from batteries and uninterruptible power supplies, from the thermal
+mass of a building, or from an engine behind the meter. These sources differ in who controls
+them, how long they last and what they emit. Markets and emergency rules usually see only the
+meter.
+
+Texas has made this distinction consequential. Senate Bill~6 (2025) requires new and expanded
+large loads above 75~MW to disclose on-site backup able to serve at least half of their demand
+and allows ERCOT, after it has deployed all available market services, to direct those loads to
+deploy that backup or curtail \citep{sb6}. During Winter Storm Fern in January~2026 the U.S.
+Department of Energy authorized ERCOT to direct customer-owned backup generators, including
+operation beyond federal permit limits \citep{doe202c2026}. Developers who answered ERCOT's
+December~2026 survey reported about 93~GW of planned on-site backup, 71~GW of it diesel
+\citep{ercot2026dc}. On 17~December~2026 the Public Utility Commission of Texas also moved
+transmission cost allocation from four summer coincident peaks to twelve monthly peaks, which
+changes the value of reducing demand at system peaks \citep{puct2026}.
+
+In a colocation data center the meter holder (the operator) leases space and power to tenants
+who own the computing. Tenants' service agreements make curtailing their workloads costly or
+unavailable, a split incentive studied in the colocation demand-response literature
+\citep{chen2015colo}. The operator controls cooling, storage and engines. When an instruction
+reaches the operator, the question of what responds has a physical answer that can be computed
+from engineering parameters, and its value depends on the reliability risk avoided and on the
+local damages of what is burned.
+
+This paper asks four questions. Which resources supply an operator-only curtailment, and for
+how long can it avoid combustion (H11)? Are the health damages of backup generation small or
+large relative to the value of the reliability it buys and to market prices in the hours before
+an emergency (H12)? Can simultaneous operation of a campus fleet exceed the 1-hour NO$_2$
+standard beyond the property line (H13)? And does the rule that allocates a required reduction
+across sites change the damages it causes (H15)? The hypotheses, thresholds and decision rules
+were fixed in a research plan before the results were computed (Table~\ref{tab:hypotheses}),
+and every quantitative claim in the text is generated from result files.
+
+The contribution is the combination: an attribution identity for grid-visible curtailment by
+controlling party, a replay of ERCOT's reserve-shortage history with fleet-scale deployment, an
+ensemble of regional damage models with valuation stated, and regulatory dispersion modeling at
+the fence line. \citet{han2024} estimate national health costs of data center electricity and
+backup generation; reduced-complexity air-quality models and their differences are compared by
+\citet{gilmore2019}. Neither literature addresses grid-directed deployment, the party structure
+of colocation or near-field concentrations under emergency meteorology.
+
+\section{Instruments and resources}
+
+Figure~\ref{fig:instruments} maps eight instruments, each encoded from statute, rule, order or
+market notice, to the resources that can supply their metered response. SB~6's directive, the
+federal emergency order and the new curtailment of transmission-voltage loads during firm load
+shed act before or during an EEA3 and pay nothing. The 12CP charge, the minimum billing demand
+and real-time prices pay for reductions at system peaks, but emergency engines may not be used
+for peak shaving, non-emergency demand response or supply under a financial arrangement
+(40~CFR 63.6640(f)). Only directed emergency instruments therefore reach the backup engines that
+dominate a colocation campus's controllable capacity. ERCOT's interim curtailment plan of
+December~2026 reports that no large load yet meets the SB~6 backup criteria, so fleet-scale
+deployments in this paper are counterfactual.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figx1_instruments}
+\caption{\textbf{Who controls which megawatts, under which instrument.} Rows are encoded
+instruments (\texttt{specs/instruments}); columns are campus resources grouped by controlling
+party. A filled marker means the resource can supply the instrument's metered response.}
+\label{fig:instruments}
+\end{figure}
+
+\section{Framework}
+
+For an instruction and a baseline, the reduction at the meter decomposes as
+\begin{equation}
+\Delta L_t = \Delta P_{\mathrm{IT},t} + \Delta P_{\mathrm{cool},t} + \Delta P_{\mathrm{loss},t}
++ D_{s,t} + G_{b,t} + G_{c,t},
+\end{equation}
+the tenant's IT reduction, cooling and loss reductions, storage discharge, backup generation and
+host generation behind a net meter. The substitution share over an instruction of duration $d$
+is the fraction of operator-supplied reduction that is combustion,
+\begin{equation}
+\sigma(d) = \frac{\int G_{b,t}\,\mathrm{d}t}{\int (\Delta L_t - \Delta P_{\mathrm{IT},t})\,\mathrm{d}t}.
+\end{equation}
+
+\begin{proposition}[Ride-through bound]
+If the operator reduces grid demand by $\Delta P$ for duration $d$ without tenant curtailment,
+then $\sigma(d) \ge 1 - (E_{\mathrm{UPS}} + E_{\mathrm{BESS}} + E_{\mathrm{th}} + \int \Delta
+P_{\mathrm{cool}}\,\mathrm{d}t)/(\Delta P\, d)$, so $\sigma(d) \to 1$ as $d$ grows at a rate set
+by stored energy.
+\end{proposition}
+
+The damage-adjusted value of a deployment schedule $G_b$ over event $e$ is
+$V_e = \mathrm{VOLL}\cdot\Delta\mathrm{EUE}_e - \sum_{t,p,k} \mathrm{MD}_{p,k,t}\,
+\mathrm{EF}_{p,k}\,G_{b,k,t} - C_{\mathrm{fuel}} - C_{\mathrm{wear}}$, reported by component and
+never collapsed into one number. With linear damages and a required aggregate reduction,
+filling the requirement from the site with the lowest damage per MWh upward minimizes damages
+(Proposition P14, a fractional knapsack); near-field limits make this a heuristic.
+
+\section{Data and methods}
+
+\paragraph{Census and permits.} A public-record census of Texas data centers links Texas
+Architectural Barriers project registrations, TCEQ point-source emissions inventory records and
+EPA ICIS-Air records (\V{censusRecords} records, \V{censusFacilities} facilities,
+\V{censusLocated} geocoded); its geocoded facilities form the replay fleet. The released
+version adds TCEQ federal operating permits (\V{censusVOneRecords} records,
+\V{hNineFacilities} facilities, \V{censusVOneLocated} geocoded). A scan of TCEQ public-notice
+project numbers found \V{titleVPermits} data center federal operating permits; the
+\V{titleVWithCount} that state a generator count list \V{titleVGenerators} engines, and with
+each unit at its permit's rating floor their backup capacity is at least \V{titleVFloorGW}~GW
+\citep{tceqfop}.
+
+\paragraph{Campus twins.} Nine campus twins use the IT capacity, generator fleets and UPS
+autonomy published for CyrusOne's Texas facilities; unpublished parameters (UPS minutes, the
+share held for ride-through, cooling performance, thermal coast, engine capacity and fuel) are
+sampled from stated envelopes. For each instruction size (25, 50 and 100\pct{} of facility
+demand) and duration (0.25 to 8~h), the operator meets the instruction with non-combustion
+resources first and engines for the remainder, which gives $\sigma$ for each draw.
+
+\paragraph{Event catalog.} ERCOT declares energy emergency alerts on physical responsive
+capability (PRC). From PRC in every SCED run from 2015 to 4~December~2025
+\citep{ercotnp6792}, the catalog defines episodes as runs with PRC below 3,000~MW (the Watch
+trigger since November~2023), joins runs within an hour, and labels each with the deepest EEA
+level implied by the triggers in force \citep{nprr1176}. February~2021 is replayed against
+ERCOT's minute series of load-shed directives, which total \V{uriShedTWh}~TWh with a maximum of
+\V{uriShedMax}~MW \citep{ercoturi2021}.
+
+\paragraph{Deployment replay.} The required reduction in each SCED interval of an episode is the
+MW needed to restore PRC to 3,000~MW. The fleet is the set of located census sites; in each of
+2,000 Monte Carlo draws, each site receives a backup capacity resampled from public-record
+capacities, an engine class (Tier~2 with probability drawn from 0.7 to 1.0, otherwise
+uncontrolled AP-42 factors), an availability and stored fuel of 12 to 48~h. Fleet totals are
+also rescaled to 2, 5, 10, 20 and 71~GW. Three rules allocate each interval's requirement: pro
+rata by capacity, damage-weighted (P14) and cleanest technology first.
+
+\paragraph{Regional damages.} Emissions per MWh of engine output follow the Tier~2 ceiling for
+engines above 560~kW (NO$_x$ plus NMHC 6.4~g/kWh, PM 0.20~g/kWh) with the AP-42 ratio of NO$_x$
+to non-methane hydrocarbons and 15~ppm sulfur fuel \citep{epaap42}. Three models price each
+ton: EASIUR county values by season \citep{heo2016,ou2019easiur}, InMAP source-receptor matrix
+values by grid cell \citep{tessum2017,goodkind2019,goodkind2019data}, and EPA's 2024
+benefit-per-ton values for stationary engines in Texas, the only member with ozone pathways
+\citep{epa2024bpt}. Each keeps its native mortality function and value of a statistical life;
+values are converted to 2024 dollars with the CPI, and a common-VSL variant is reported in the
+supplement.
+
+\paragraph{Near field.} EPA's AERMOD (version 26135), AERMET and BPIP-PRIME were compiled from
+source \citep{cimorelli2005,epa2026aermod,epa2026aermet}. The archetype campus has 68 engines
+of 2,250~kW (the fleet published for a Houston campus) in four rows beside a
+250~m~$\times$~120~m~$\times$~15~m data hall, 12~m stacks, Tier~2 NO$_x$ at full load,
+building downwash and NO$_2$ by the ambient ratio method (ARM2). Meteorology is ISD surface data
+at Dallas--Fort Worth and San Antonio airports with Fort Worth and Del Rio soundings for 2015 to
+2023. Receptors sit on rings 30, 75 and 150~m beyond the campus (candidate property lines) and
+at 300, 600 and 1,000~m, and concentrations are taken in the catalog's shortage hours.
+
+\section{Validation}
+
+The compiled AERMOD reproduces EPA's reference outputs for five distributed test cases,
+including ARM2, PVMRM and PRIME downwash, to a maximum relative difference below $10^{-6}$, and
+BPIP-PRIME reproduces EPA's four sample outputs exactly. Every PRC-era declared emergency (the
+EEA1 events of August~2019, the EEA3 of February~2021 and the EEA2 of September~2023) coincides
+with a catalog episode below the EEA1 trigger; the implied level equals the declared level in
+three of four. The September~2023 EEA2 was declared when frequency fell and a transmission
+overload accompanied the reserve decline, while system-wide PRC in the published series stayed
+above the EEA2 trigger. The InMAP
+archive's centroid columns do not fall inside their own cells under the archive's projection
+(\V{inmapCentroidInside}\pct{} do; root-mean-square offset \V{inmapCentroidRms}~km), so site
+lookups use the projection and cell bounds, which place the centers of Houston, Dallas, San
+Antonio and Austin in the grid's 1 to 2~km urban cells.
+
+\section{Results}
+
+\subsection{What responds when the operator curtails}
+
+Stored energy and cooling cover short instructions and only short ones
+(Fig.~\ref{fig:substitution}). For an instruction of half of facility demand, the median
+combustion share is \V{sigmaMedOneHourHalf} at one hour, and the share of draws in which
+combustion supplies at least 90\pct{} of the reduction rises from \V{sigmaShareHalfHourHalf} at
+30~minutes to \V{sigmaShareOneHourHalf} at one hour and \V{sigmaShareTwoHourHalf} at two hours.
+The prespecified hypothesis (H11), that $\sigma \ge 0.9$ from 30~minutes onward in at least
+90\pct{} of draws at every campus, is not supported, and neither is its companion that
+sustainable cooling reduction stays below 5\pct{} of demand in hot weather (95th percentile
+\V{thermalShareP95}\pct{} at 30~minutes). Ride-through resources matter for the short
+instructions that dominate ERCOT's shortage history (\V{episodesUnderHour}\pct{} of catalog
+episodes last less than an hour), while any instruction of several hours is met almost entirely
+by engines. Storage is the substitute the design space offers: a battery holding a quarter-hour of
+facility demand brings $\sigma(1\,\text{h})$ below 0.7 in at least 90\pct{} of draws at every
+campus, and one holding an hour lowers the median to \V{sigmaOneHourBattery}. At the 2024
+installed cost of utility-scale four-hour systems (\$\V{batteryCapex}/kWh;
+\citealp{cole2025battery}), annualized over 15 years at 7\pct, the quarter-hour battery costs
+\$\V{batteryCostTen} per MWh of engine output it displaces if deployments total ten hours a year
+and \$\V{batteryCostMax} at the highest shortage frequency in the catalog, before any market
+revenue it earns.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figx4_substitution}
+\caption{\textbf{What responds when the operator curtails without the tenant.} (a) Combustion
+share $\sigma$ by duration for instructions of 25, 50 and 100\pct{} of facility demand: median
+and 5--95\pct{} range over \V{twinCampuses} campus twins and envelope draws. (b) Share of draws
+with $\sigma \ge 0.9$.}
+\label{fig:substitution}
+\end{figure}
+
+\subsection{Emergencies and what deployment buys}
+
+Reserve shortages have become rarer in ERCOT. The catalog's hours below 3,000~MW of PRC fell
+from \V{hoursWatch2016} in 2016 to \V{hoursWatch2022} in 2022 and \V{hoursWatch2023} in 2023,
+and none fell below it after 2023 in the published series, which ends with ERCOT's market
+redesign in December~2025. February~2021 dominates every energy measure. Replayed against the load
+shed directives with fuel limits, a 20~GW backup fleet would have offset \V{uriAvoided20}~GWh
+(\V{uriAvoided20Share}\pct) of the shed energy before exhausting fuel, and a 71~GW fleet, the
+diesel backup developers reported to ERCOT, all of it.
+
+\subsection{Damages against the value of lost load and against prices}
+
+Damages per MWh of backup generation vary by a factor of about four across sites within each
+spatially resolved model and by a similar factor across models
+(Fig.~\ref{fig:damages}a). Median site damages are \$\V{dmgEasiurMed} (EASIUR; 5--95\pct{}
+range \$\V{dmgEasiurLo}--\V{dmgEasiurHi}), \$\V{dmgInmapMed} (InMAP; \$\V{dmgInmapLo}--%
+\V{dmgInmapHi}) and \$\V{dmgEpaMed} per MWh (EPA, a single state value). In hours when
+deployment avoids firm load shed, damages are at most \V{hTwelveAMaxRatio} of the PUCT's value
+of lost load of \$35,000/MWh \citep{brattle2024}; any value of lost load above
+\$\V{hTwelveABreakEven}/MWh keeps the ratio below 0.1 (H12a, supported). Before an EEA2 the
+comparison reverses for two models. Across \V{preEeaIntervals} pre-EEA2 SCED intervals with a
+median real-time price of \$\V{preEeaPriceMed}/MWh, damages exceed the price in
+\V{hTwelveBInmap} (InMAP) and \V{hTwelveBEpa} (EPA) of site-intervals and in \V{hTwelveBEasiur}
+under EASIUR, the model with the lowest damages (H12b; models disagree). Seasonality runs against
+the ozone intuition: in EASIUR, which resolves season, summer damages in the three ozone
+nonattainment areas are \V{summerWinterMed} of winter damages, consistent with stronger
+wintertime nitrate formation from NO$_x$ (H12c, not supported); no ensemble member resolves the seasonality of the
+ozone pathway.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figx6_damages}
+\caption{\textbf{Health damages per MWh of backup generation.} (a) Damages at
+\V{censusLocated} census sites by model, with EASIUR by season (2024 USD, native valuation,
+Tier~2 ceiling). Bars mark medians. (b) Real-time hub prices in pre-EEA2 intervals, 2015--2025,
+against each model's median damage and the value of lost load.}
+\label{fig:damages}
+\end{figure}
+
+\subsection{At the fence line}
+
+Simultaneous operation of the archetype fleet produces modeled 1-hour NO$_2$ above 188~$\mu$g/m$^3$
+beyond a 75~m property line in \V{aerDfwPrimary75}\pct{} of \V{aerHoursDfw} shortage hours with
+Dallas--Fort Worth meteorology and \V{aerSatPrimary75}\pct{} of \V{aerHoursSat} with San
+Antonio meteorology (Fig.~\ref{fig:fenceline}). Background NO$_2$ is not added, so these
+shares understate total concentrations; hours with calm or missing winds (\V{aerCalmDfw} and
+\V{aerCalmSat}), which AERMOD does not compute, count as non-exceedances, and among the hours it
+can model the shares are \V{aerModelableDfw}\pct{} and \V{aerModelableSat}\pct. The median hourly
+maximum beyond 75~m is \V{aerMedianDfw75}~$\mu$g/m$^3$ with Dallas--Fort Worth meteorology, and
+exceedances beyond 600~m occur in \V{aerRingDfw600}\pct{} and \V{aerRingSat600}\pct{} of
+shortage hours. Exceedances persist when the property line is 150~m away
+(\V{aerDfwPrimary150}\pct{} and \V{aerSatPrimary150}\pct), with 6~m stacks, at half load
+(\V{aerDfwHalfLoad75}\pct{} and \V{aerSatHalfLoad75}\pct) and under urban dispersion. H13 is
+\V{hThirteenDecision} under AERMOD.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figx7_fenceline}
+\caption{\textbf{What happens at the fence line.} Modeled 1-hour NO$_2$ (AERMOD 26135, ARM2,
+PRIME downwash) for the archetype campus in shortage hours, 2015--2023. (a) Hourly maximum
+beyond each ring distance: median and 90th percentile. (b) Share of shortage hours above the
+standard beyond a 75~m property line, by configuration and meteorological site.}
+\label{fig:fenceline}
+\end{figure}
+
+\subsection{Choosing which engines run}
+
+For the same megawatts, the deployment rule changes damages substantially
+(Fig.~\ref{fig:rules}). Damage-weighted deployment cuts damages relative to pro rata by
+\V{redEasiur2} to \V{redEasiur71}\pct{} under EASIUR and \V{redInmap2} to \V{redInmap71}\pct{}
+under InMAP across fleet totals from 2 to 71~GW, and does so in every episode of almost every
+draw (H15, supported in both). Under EPA's state-level values, which cannot distinguish sites
+within Texas, the only lever is engine technology and the reduction is \V{redEpa71}\pct{} (not
+supported). Ordering by technology alone recovers \V{redTechEasiur} to \V{redTechEpa}\pct.
+In the February~2021 replay with a 71~GW fleet, damage-weighted deployment lowers damages per
+MWh of avoided load shed from \$\V{uriDpmEasiurPr} to \$\V{uriDpmEasiurDw} (EASIUR) and from
+\$\V{uriDpmInmapPr} to \$\V{uriDpmInmapDw} (InMAP).
+
+\subsection{Robustness}
+
+The H12 and H15 decisions do not depend on the modeling choices beneath them. Each was
+recomputed under seven alternatives that change one choice at a time: a 150~m stack in EASIUR
+and InMAP's elevated layer, EPA's low and high pairings, a common value of a statistical life,
+every engine uncontrolled, every engine at the Tier~2 ceiling, and a replay target of 2,500~MW
+(the EEA1 trigger since November 2023, reached in \V{ablTargetEpisodes} episodes). All
+\V{ablationsTotal} decisions are unchanged under every alternative. The closest call is H12b
+under EASIUR, whose share rises to \V{ablEasiurApH12b} when every engine is uncontrolled.
+Damage-weighted deployment keeps its median reduction at \V{ablEasiurStackRed}\pct{} (EASIUR)
+and \V{ablInmapStackRed}\pct{} (InMAP) with elevated releases.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figx9_rules}
+\caption{\textbf{Which deployment rule causes the least damage.} (a) Median damage reduction
+relative to pro rata over \V{episodes} episodes and 2,000 draws, by model and fleet total.
+(b) February~2021 replay with fuel limits and a 71~GW fleet: damages per MWh of avoided load
+shed by rule and model.}
+\label{fig:rules}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Outcomes of the prespecified hypotheses H9--H16.} Criteria are abbreviated from
+the research plan; estimates and decisions are read from the experiments' decision files.}
+\label{tab:hypotheses}
+\small
+\input{../generated/tablex3.tex}
+\end{table}
+
+\section{Discussion}
+
+Three findings bear on the design of directed curtailment. First, an instruction aimed at a
+colocation operator buys ride-through for minutes and combustion for hours. Instruments that
+specify duration, or that reach tenants through procured products, change what responds;
+among the curtailment instruments in Fig.~\ref{fig:instruments}, only the proposed Large Load
+Demand Management Service pays, and the engine rules keep emergency engines out of it. The storage that would escape the trap is
+small in energy but costly per engine MWh avoided unless it also earns market revenue, which the
+compensated instruments allow and the emergency instruments do not.
+Second, the case for backup deployment is strong
+when it avoids firm load shed and weak before an EEA2, where damages exceed the price of energy
+in most site-intervals under two of three models. A trigger before EEA2 therefore buys
+reserve margin at a health cost above the market value of the energy in most such intervals. Third, where engines are used, the
+choice of which ones matters as much as how many: a damage-weighted dispatch order is simple to
+compute from public damage tables and cuts damages by most of their value. The near-field
+results temper this advice, because concentrating deployment at the cleanest-for-the-region
+sites concentrates emissions at their fence lines, where modeled concentrations already exceed
+the standard in most shortage hours.
+
+The results connect to a question that ERCOT leaves to TCEQ and federal regulators: whether
+engine operation under a grid directive issued before firm load shed counts as emergency
+operation under the engine rules \citep{ercot2026dc}. Federal records requirements (40~CFR 63.6655(f)) would document such
+operation; the modeling here suggests that the hours in question are also hours of potential
+near-field NO$_2$ exceedance.
+
+\paragraph{Limitations.} The fleet is a public-record envelope, not an inventory; capacities
+are resampled from public sites, and the census recalls \V{hNineUnion} of the known population
+(H9, \V{hNineDecision}), so it is a documented partial inventory. The damage models differ in
+vintage (population and income years from 2005 to 2025) and pathway coverage. The archetype
+campus geometry, surface characteristics at the airports and exhaust parameters are stated
+assumptions, background NO$_2$ is excluded, and no result is a measured concentration. ERCOT's
+PRC series ends with the December~2025 market redesign, so later shortages are not cataloged.
+Battery costs use the four-hour utility-scale value, and shorter systems cost more per kWh
+\citep{atb2025battery}.
+
+\section{Conclusion}
+
+When the Texas grid calls on a colocation data center, the megawatts it gets back for more than
+an hour or two come from engines. They are worth far more than their health damages when they
+prevent rotating outages and, under two of three damage models, worth less than their damages
+in most hours of reserve shortage short of an EEA2. Their damages can be cut by most of their
+value by choosing which engines run. Each conclusion rests
+on public records and open code that others can rerun.
+
+\section*{Data and code availability}
+
+Code, specifications and derived results are in the \texttt{cp-alignment} repository and its
+Zenodo record \citep{cpalignmentall}. Raw inputs are public and are retrieved by the
+repository's acquisition scripts with checksums. EASIUR values are used as distributed and not
+redistributed.
+
+\bibliographystyle{plainnat}
+\bibliography{../references}
+
+\end{document}

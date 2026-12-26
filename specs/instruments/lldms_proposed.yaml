@@ -1,0 +1,14 @@
+id: lldms_proposed
+name: Large Load Demand Management Service (proposed)
+legal_basis: PURA §39.170(b); proposed 16 TAC §25.521 (Project No. 58482)
+register: [LL-13, LL-39]
+status: proposed 14 August 2026; adoption to verify
+trigger: ERCOT deployment of procured demand reductions
+notice: as procured (at least 24 hours in the proposal)
+duration: as procured
+metered_quantity: demand reduction against a baseline
+counterparty: large loads of at least 75 MW non-coincident peak at a single site
+compensation: competitively procured
+eligible_resources: [tenant_it, cooling, storage]
+emission_constraint: subject to engine rules (40 CFR 63.6640(f) bars emergency engines from non-emergency demand response)
+applies_to: large loads of at least 75 MW at a single site

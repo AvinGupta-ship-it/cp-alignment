@@ -1,0 +1,32 @@
+rule_id: pjm_5cp_summer
+status: adopted
+jurisdiction: PJM
+title: "PJM summer five coincident peaks (5CP) used for peak load contributions"
+citations:
+  - {register_id: R-19, clause: "PJM Manual 19, revision 39, section 4.3 Peak Load Allocation (5CP)", status: verified-primary}
+  - {register_id: R-20, clause: "Questions on 5CPs and Peak Shaving, items 1-4", status: verified-primary}
+  - {register_id: R-21, clause: "Summer RTO Coincident Peaks (5CP) tables, hour ending EPT", status: verified-primary}
+billing_period:
+  months: [6, 7, 8, 9]
+  local_timezone: America/New_York
+interval:
+  length_min: 60
+  rolling_step_min: 60
+  alignment: "clock hours, reported as hour ending Eastern Prevailing Time"
+  citation: "R-21: all times are listed in hour ending EPT"
+peak_selection:
+  months: [6, 7, 8, 9]
+  scope: period
+  peaks_per_period: 5
+  one_per_local_day: true
+  day_filter: {value: federal_non_holiday_weekdays, citation: "R-19 section 4.3: five highest non-holiday weekday RTO unrestricted daily peaks", interpretation: I-09}
+  quantity: "PJM RTO unrestricted load"
+  measurement_basis: {value: unrestricted, citation: "R-19 section 4.3: metered load plus load drop estimates"}
+  tie_rule: {value: earliest, interpretation: I-02}
+determinant:
+  level: customer
+  aggregation: mean
+  citation: "R-19 section 4.3: EDC-specific methods typically use the customer's shares of RTO actual peaks"
+adjustments:
+  zonal_scaling: "peak load contributions are scaled to the zone's weather-normalized coincident peak (R-19 section 4.3); not modeled"
+interpretations: [I-02, I-09, I-10]

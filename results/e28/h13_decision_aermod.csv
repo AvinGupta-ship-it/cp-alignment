@@ -1,0 +1,5 @@
+,value
+criterion,share of event hours with off-property 1-h NO2 > 188 ug/m3 >= 0.5
+primary_shares,DFW=0.862; SAT=0.835
+decision,supported
+method,AERMOD 26135 with ARM2 and PRIME downwash; background not added

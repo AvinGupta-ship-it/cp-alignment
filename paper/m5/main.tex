@@ -1,0 +1,205 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage{mathpazo}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[authoryear,round]{natbib}
+\usepackage{microtype}
+\usepackage[section]{placeins}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Behind whose meter?},pdfauthor={Avin Gupta}}
+
+\input{../generated/values_txdc.tex}
+\newcommand{\pct}{\,\%}
+\newcommand{\ci}[2]{[#1, #2]}
+\newtheorem{proposition}{Proposition}
+\graphicspath{{../figures/}}
+
+\title{Behind whose meter? Co-located large loads, net metering and the transmission cost base
+under ERCOT's 12CP rule}
+\author{Avin Gupta\thanks{ORCID: \href{https://orcid.org/0009-0009-4133-2275}{0009-0009-4133-2275}}}
+\date{December 2026}
+
+\hyphenation{ERCOT}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Texas now allows new large loads to be net-metered with existing generators, and under rules
+effective in January~2027 ERCOT will allocate transmission cost on twelve monthly coincident
+peaks (12CP). If a
+co-located load's billing determinant is measured net of its host generator's output, the
+transmission cost it would have paid moves to other customers. We compute that shift from the
+host generator's actual unit-level output for a public case, Calpine's Thad Hill Energy Center,
+which has agreed to supply up to 400~MW to an adjacent data center campus. Summed ERCOT 60-day
+SCED output for the two Thad Hill combined-cycle resources reconciles with EIA-923 net
+generation to within 1\pct{} in the months tested. At \V{fWindows} reconstructed 12CP windows
+from February~2024 to October~2026, netting would remove \V{fAll}\pct{} of a 400~MW load's
+determinant: \V{fSummer}\pct{} in summer but \V{fShoulder}\pct{} in shoulder months, when less of
+the plant was available or dispatched, and \V{fNov}\pct{} in November. The shift is
+\$\V{shift400Posted} million a year at the 2026 postage-stamp rate (\$\V{shift400Neutral}
+million at a revenue-neutral 12CP rate), or \$\V{shiftGWPosted} to \V{shiftGWNeutral} million
+and a rate increase of \V{rateGWPosted} to \V{rateGWNeutral}\pct{} per gigawatt of co-located
+load netted on the same profile. A companion analysis asks whether the reform weakens the
+incentive to self-generate at coincident peaks. For loads covered by the new minimum billing
+demand, self-generation in coincident-peak windows has no transmission value under gross
+metering and value under net metering only through the load's own annual peak (a proposition
+verified by property tests). For non-covered loads, the transmission value per MWh of
+peak-window self-generation under 12CP is \V{sgRatioLow} of its 4CP value at a generation cost
+of \$100/MWh \ci{\V{sgRatioLoLow}}{\V{sgRatioHiLow}}, an interval that straddles the
+prespecified halving threshold.
+\end{abstract}
+
+\section{Introduction}
+
+Co-location places a large load next to a generator and, under a net-metering arrangement,
+measures the load's grid withdrawal net of the generator's output. Senate Bill~6 (2025) and the
+Public Utility Commission's rule 16~TAC~\S25.205 (2026) set the conditions under which new
+large loads may be net-metered with generators registered as stand-alone resources, and make
+such arrangements curtailable in emergencies \citep{sb6}. In parallel, the Commission replaced
+ERCOT's four summer coincident peaks (4CP) with twelve monthly peaks (12CP) and added a minimum
+billing demand for new loads of 75~MW or more \citep{puct2026}.
+
+The two reforms interact through the billing determinant. Under 12CP, a load's share of
+transmission cost is its average demand in the twelve monthly 30-minute system peaks. If the
+co-located load is measured gross, its determinant is its own demand in those windows. If it is
+measured net of the host's output, the determinant falls by whatever the host was producing in
+each window, up to the load itself, and the transmission revenue requirement, which does not
+change, is recovered from everyone else. How much moves depends on whether the host runs at
+system peaks in every month, which is an empirical question about a specific generator.
+
+This paper answers it for a public case and generalizes the arithmetic. It also examines a
+second channel: whether 12CP and the minimum billing demand change the incentive for any large
+load to self-generate during coincident peaks, which matters for emissions when the generation
+is on site.
+
+\section{Netting algebra}
+
+Let $W$ be the set of 12CP windows in a year, $L_t$ the co-located load and $G_{c,t}$ the host's
+output, and let $D_W(x) = |W|^{-1}\sum_{t\in W} x_t$. Measured gross, the load's determinant is
+$D_W(L)$; measured net, it is $D_W(\max(0, L - G_c))$.
+
+\begin{proposition}[Netting cost shift]
+Under net metering the determinant falls by $D_W(\min(L, G_c))$. The shift is bounded by
+$\min(L, D_W(G_c))$ and attains the bound when $G_c \ge L$ in every window. With revenue
+requirement $R$ and system determinant $D$, the cost moved to other customers is
+$R\,D_W(\min(L,G_c))/D$ to first order and the postage-stamp rate rises by the factor
+$D/(D - D_W(\min(L, G_c)))$.
+\end{proposition}
+
+The netting share $f = D_W(\min(L, G_c))/D_W(L)$ summarizes the case; for a constant load it is
+the time-average over windows of $\min(1, G_c/L)$.
+
+\section{Data}
+
+Thad Hill Energy Center (EIA plant 55172, Bosque County) has five combined-cycle units with
+807~MW of nameplate capacity. Calpine and CyrusOne announced a 190~MW first phase and a 210~MW
+second phase of a power supply agreement for an adjacent data center campus. ERCOT's 60-day SCED
+disclosures list two combined-cycle resources, BOSQUESW\_CC1\_1 and BOSQUESW\_CC2\_1, whose
+summed high sustained limit reaches 874~MW. Their summed telemetered output differs from
+EIA-923 plant net generation by \V{reconAug}\pct{} in August~2025 and \V{reconApr}\pct{} in
+April~2025, which confirms the identification. The 12CP windows are those reconstructed in the
+parent program from ERCOT system demand \citep{cpalignmentall}; for each window the host's
+output is the mean telemetered output in the window's SCED runs. Whether the actual arrangement
+is net-metered under \S25.205 or a grid-served supply contract is not established in the public
+record, so the case is evaluated as a counterfactual design.
+
+\section{Results}
+
+\subsection{How much of the determinant netting removes}
+
+The host runs at or above 400~MW in most summer and winter peak windows and much less in
+spring and autumn (Fig.~\ref{fig:colocation}a--b). Over \V{fWindows} windows, netting would remove
+\V{fAll}\pct{} of a constant 400~MW load's 12CP determinant, \V{fSummer}\pct{} in June to
+September and \V{fShoulder}\pct{} in the shoulder months. In the lowest month, November, the
+units produced nothing in the 2024 window and 25~MW in the 2025 window. Both parts of the prespecified hypothesis (an annual
+share of at least 0.8 and a shoulder-month share lower by at least 0.1) hold.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figx8_colocation}
+\caption{\textbf{Who pays when generation sits behind the meter.} (a) Thad Hill output at each
+reconstructed 12CP window against a 400~MW load. (b) Share of the load's determinant removed by
+netting, by month. (c) Cost shifted to other customers and the rate increase by size of the
+net-metered pipeline.}
+\label{fig:colocation}
+\end{figure}
+
+\subsection{Who pays}
+
+The shifted determinant for the 400~MW case moves \$\V{shift400Posted} million a year to other
+transmission customers at the 2026 postage-stamp rate of \$75.53/kW-year. Under 12CP the same
+revenue requirement is spread over a smaller determinant (\V{ercotTwelveCp}~MW against
+\V{ercotFourCp}~MW for 4CP in 2026), so the revenue-neutral rate is \$\V{rateNeutral}/kW-year
+and the shift \$\V{shift400Neutral} million. Each gigawatt of co-located load netted on the same
+profile would shift \$\V{shiftGWPosted} to \V{shiftGWNeutral} million and raise the rate by
+\V{rateGWPosted} to \V{rateGWNeutral}\pct; ten gigawatts would raise it by \V{rateTenPosted} to
+\V{rateTenNeutral}\pct{} (Fig.~\ref{fig:colocation}c). The public record identifies individual
+arrangements but no complete pipeline total, so these are scenarios.
+
+\subsection{The incentive to self-generate at coincident peaks}
+
+For a load covered by the minimum billing demand, the 12CP term of the minimum bill never binds
+because a load's coincident demand cannot exceed its own peak. Self-generation during
+coincident-peak windows therefore has no transmission value under gross metering. Under net
+metering it acts only through the non-coincident-peak term, and only if it lowers the load in
+every interval that attains the annual peak while that peak exceeds 85\pct{} of contracted
+demand. Property tests over $10^4$ generated load and metering cases find no violation.
+
+For non-covered loads, the parent program's out-of-sample ledgers give the transmission value of
+avoiding grid demand in alerted intervals with public information (Fig.~\ref{fig:selfgen}).
+Reading the avoided demand as self-generation at marginal cost $v$, the value per MWh
+self-generated falls from \$\V{sgValueFourLow} under 4CP to \$\V{sgValueTwelveLow} under 12CP at
+$v = \$100$/MWh (ratio \V{sgRatioLow}, 90\pct{} interval
+\ci{\V{sgRatioLoLow}}{\V{sgRatioHiLow}}) and from \$\V{sgValueFourHigh} to \$\V{sgValueTwelveHigh}
+at $v = \$1{,}000$ (ratio \V{sgRatioHigh}, \ci{\V{sgRatioLoHigh}}{\V{sgRatioHiHigh}}). Both
+intervals include 0.5, so the hypothesis that the value at least halves is
+\V{hSixteenDecision}. The induced hours move in opposite directions: at \$100/MWh the selected
+policies self-generate \V{sgHoursFourLow} hours per MW-year under 4CP and \V{sgHoursTwelveLow}
+under 12CP (\V{sgNoxFourLow} and \V{sgNoxTwelveLow} tonnes of NO$_x$ per GW-year at the Tier~2
+ceiling), while at \$1{,}000/MWh they fall from \V{sgHoursFourHigh} to \V{sgHoursTwelveHigh}.
+Diesel self-generation, with a variable cost between these values, could go either way, and
+emergency engines may not be used for peak shaving at all.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figx10_selfgen}
+\caption{\textbf{Coincident-peak self-generation under 4CP and 12CP} for a non-covered site with
+public information. (a) Transmission value per MWh self-generated. (b) Ratio of 12CP to 4CP
+value with 90\pct{} year-block bootstrap intervals. (c) Induced self-generation hours.}
+\label{fig:selfgen}
+\end{figure}
+
+\section{Discussion}
+
+Netting a co-located load against an existing generator's output is not neutral for other
+customers under 12CP. The Thad Hill case shows a large but incomplete shift: the host covers
+the load in most peak windows but not in spring and autumn, when the plant's available capacity
+at some windows was 332 to 419~MW or it was not dispatched, so the share of the determinant
+that stays with the arrangement depends on the host's schedule in those months. Two design choices determine the outcome: whether the netting
+basis is the arrangement's metered net withdrawal or the load's gross demand, and whether the
+host's planned outages in shoulder months are allowed to reduce the shift. A rule that measures
+the determinant gross, or nets only output that is available in every window, would keep the cost
+with the arrangement.
+
+\paragraph{Limitations.} The load is a constant 400~MW; a real campus ramps in phases. The
+netting interpretation that \S25.205 requires is not resolved here. The 12CP windows are
+reconstructed from public system data, not ERCOT's settlement determinations, and the rate
+effects are first-order.
+
+\section*{Data and code availability}
+
+Code, data contracts and results are in the \texttt{cp-alignment} repository
+\citep{cpalignmentall}. ERCOT 60-day disclosures and EIA forms are retrieved by the
+repository's scripts with checksums.
+
+\bibliographystyle{plainnat}
+\bibliography{../references}
+
+\end{document}

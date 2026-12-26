@@ -1,0 +1,14 @@
+id: doe_202c_2026
+name: DOE Order 202-26-01A (Winter Storm Fern)
+legal_basis: Federal Power Act §202(c); DOE Orders 202-26-01 and 202-26-01A
+register: [LL-16, LL-38]
+status: expired 27 January 2026
+trigger: after all available market services other than frequency-responsive services, before or during EEA3
+notice: ERCOT e-mail to enrolled customers with backup generation
+duration: the order period (24 to 27 January 2026)
+metered_quantity: grid withdrawal at the customer's meter
+counterparty: enrolled customers with backup generation, at ERCOT's direction
+compensation: not specified in the register
+eligible_resources: [backup_engines]
+emission_constraint: operation beyond federal environmental permit limits allowed to the extent necessary to follow an ERCOT directive
+applies_to: customers identified to ERCOT as having backup generation facilities

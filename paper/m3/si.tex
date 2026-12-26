@@ -1,0 +1,205 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage{mathpazo}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage[authoryear,round]{natbib}
+\usepackage{microtype}
+\usepackage[section]{placeins}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Supplementary Information: Giving back the megawatts},pdfauthor={Avin Gupta}}
+\input{../generated/values_txdc.tex}
+\newcommand{\pct}{\,\%}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thesection}{S\arabic{section}}
+\newtheorem*{prop}{Proposition}
+
+\title{Supplementary Information\\[2pt]\large Giving back the megawatts: who supplies a data
+center's flexibility when the Texas grid calls, and at what air-quality cost}
+\author{Avin Gupta}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\section{Instruments}
+
+Each instrument in Fig.~1 of the main text is encoded as a machine-readable specification in
+the repository's \texttt{specs/instruments} folder, and each of its fields cites entries of the
+large-load register. The
+loader rejects unknown fields, identifiers that differ from the file name, resources outside the
+controlled vocabulary (tenant IT, cooling, storage, backup engines, host generator) and register
+citations outside the register's namespace. No instrument that can reach backup engines carries
+compensation in the register, and every compensated instrument excludes them, because federal
+rules bar emergency engines from peak shaving, non-emergency demand response and supply under
+a financial arrangement (40 CFR 63.6640(f)). The proposed Large Load Demand Management Service is
+encoded without engines for the same reason.
+
+\section{Campus twins and envelopes}
+
+Nine campus twins use the IT capacity, generator count, rating, runtime and UPS autonomy that
+CyrusOne publishes for its Texas facilities. Unpublished parameters are sampled by a scrambled
+Sobol sequence (1,024 draws per campus): UPS battery minutes 5--15 when unpublished; the share of
+UPS energy held for ride-through 0.5--1.0; cooling coefficient of performance 2.0--5.0; the cooling
+power that can be shed 0.3--1.0 of cooling demand; thermal coast equal to 0--20 minutes of the IT
+heat load absorbed within inlet limits; engine capacity 1.0--1.5 times facility demand and fuel
+12--48~h when unpublished (the range reported in ERCOT's large-load survey). No battery beyond the
+UPS is published for these campuses, so none is modeled in the primary runs. The envelopes are
+deliberately wide; results are scenarios for diesel-backed campuses, not descriptions of any
+facility's operation.
+
+\section{Event catalog}
+
+Episodes are runs of PRC below 3,000~MW in the SCED series, merged when separated by less than
+an hour, after removing non-positive values and isolated dips more than 3,000~MW below both
+neighbors (14 intervals). Table~\ref{tab:episodes} gives the annual counts; no episode occurs in
+2024 or 2025. Table~\ref{tab:declared} compares the deepest implied level with ERCOT's declared
+alerts.
+
+\begin{table}[h]
+\centering
+\caption{Reserve-shortage episodes by year (E25).}
+\label{tab:episodes}
+\small
+\input{../generated/si_txdc_episodes.tex}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Declared energy emergency alerts and the catalog. The February 2011 event predates the
+PRC series.}
+\label{tab:declared}
+\small
+\input{../generated/si_txdc_declared.tex}
+\end{table}
+
+\section{Damages}
+
+Emissions per MWh of engine output follow the Tier~2 ceiling (NO$_x$ plus NMHC 6.4~g/kWh split by
+the AP-42 ratio, PM 0.20~g/kWh, SO$_2$ from 15~ppm sulfur fuel). EASIUR values are county
+seasonal marginal social costs for area releases (2010 dollars, VSL \$8.8 million); InMAP values
+are marginal damages by grid cell for the ground layer (2011 dollars, implied VSL \$8.26 million);
+EPA's values are for stationary engines in Texas in 2025 (2019 dollars, per short ton, converted to
+metric tons). The common-VSL variant rescales each model's mortality valuation to EPA's
+\$11.3 million (2019 dollars). Table~\ref{tab:damages} reports both.
+
+\begin{table}[h]
+\centering
+\caption{Damages per MWh of backup output across 203 census sites (2024 USD), the largest
+ratio to the value of lost load in load-shed hours, and the share of pre-EEA2 site-intervals in
+which damages exceed the real-time price (E27).}
+\label{tab:damages}
+\small
+\input{../generated/si_txdc_damages.tex}
+\end{table}
+
+\section{Near-field modeling}
+
+AERMET processed ISD surface observations at Dallas--Fort Worth (station 03927) and San Antonio
+(12921) airports with twice-daily soundings from Fort Worth (72249) and Del Rio (72261), with the
+adjusted friction velocity option and seasonal grassland surface characteristics. BPIP-PRIME
+computed building dimensions for the 250~m~$\times$~120~m~$\times$~15~m hall. Each of the 68 stacks
+emits Tier~2 NO$_x$ at rated load from a 0.52~m exhaust at 744~K and 8.47~m$^3$/s (half load:
+700~K and half the flow). NO$_2$ uses ARM2 with ratios between 0.5 and 0.9. Receptors lie on
+rectangles offset 30, 75, 150, 300, 600 and 1,000~m from the hall and engine yard at 25~m spacing.
+AERMOD writes zero for calm hours and hours with missing meteorology (\V{aerCalmDfw} and
+\V{aerCalmSat} of the 1,344 shortage hours); Table~\ref{tab:aermod} reports shares with those hours
+counted as non-exceedances and, marked with an asterisk, among modelable hours only.
+
+\begin{table}[h]
+\centering
+\caption{Share of shortage hours (\%) with modeled 1-hour NO$_2$ above 188~$\mu$g/m$^3$ beyond
+each property-line distance, by configuration (E28). $^*$Among hours AERMOD could model.}
+\label{tab:aermod}
+\small
+\input{../generated/si_txdc_aermod.tex}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Hourly maximum modeled NO$_2$ ($\mu$g/m$^3$) beyond each ring, primary configuration:
+median, 90th percentile and share of shortage hours above the standard.}
+\label{tab:rings}
+\small
+\input{../generated/si_txdc_rings.tex}
+\end{table}
+
+\section{Storage as a substitute}
+
+A battery of $h$ hours of facility demand, with power equal to the instruction, 0.95 discharge
+efficiency and 10\pct{} reserve, is added to each campus draw (E33). Gross cost uses the 2024
+installed cost of four-hour utility-scale lithium-ion systems, \$\V{batteryCapex}/kWh
+\citep{cole2025battery}, annualized over 15 years at 7\pct, with deployments as one-hour events and
+no market revenue. Shorter systems cost more per kWh \citep{atb2025battery}, so the costs in
+Table~\ref{tab:battery} are lower bounds for campus batteries of 0.25 to 1~h.
+
+\begin{table}[h]
+\centering
+\caption{Median combustion share for a half-demand instruction with an added battery, and gross
+battery cost per MWh of engine output avoided at three deployment frequencies (E33).}
+\label{tab:battery}
+\small
+\input{../generated/si_txdc_battery.tex}
+\end{table}
+
+\section{Robustness}
+
+Table~\ref{tab:ablations} recomputes the H12 and H15 statistics under seven alternatives, each
+changing one choice (E34; 400 Monte Carlo draws for H15). The H12a, H12b and H15 decisions are the
+same under every alternative.
+
+\begin{table}[h]
+\centering
+\caption{H12 and H15 statistics under one-at-a-time alternatives (E34).}
+\label{tab:ablations}
+\small
+\input{../generated/si_txdc_ablations.tex}
+\end{table}
+
+\section{Propositions}
+
+\begin{prop}[P10, ride-through bound]
+If the operator reduces grid demand by a constant $\Delta P>0$ for duration $d$ without tenant
+curtailment, then $\sigma(d) \ge 1 - \sum_r E_r/(\Delta P\, d)$, where the sum runs over the
+usable energy of every non-combustion resource, with equality when no power limit binds.
+\end{prop}
+\begin{proof}
+Operator-supplied reduction is $\Delta P\,d = E_{nc} + E_b$, with $E_{nc}$ the energy from storage
+and cooling shed and $E_b$ the engine energy. Each resource delivers at most its usable energy, so
+$E_{nc} \le \sum_r E_r$ and $\sigma = 1 - E_{nc}/(\Delta P\,d)$ gives the bound. Filling with
+non-combustion resources first delivers $\min(\Delta P\,d, \sum_r \min(E_r, P_r d))$, which equals
+$\min(\Delta P\,d, \sum_r E_r)$ when no power limit binds.
+\end{proof}
+
+\begin{prop}[P14, damage-weighted deployment]
+With site capacities $u_j$, damages $c_j$ per MWh and a requirement $Q \le \sum_j u_j$, filling
+sites in increasing $c_j$ minimizes $\sum_j c_j x_j$ subject to $\sum_j x_j = Q$, $0 \le x_j \le u_j$.
+\end{prop}
+\begin{proof}
+If an optimum had $x_a < u_a$ and $x_b > 0$ with $c_a < c_b$, moving $\min(u_a - x_a, x_b)$ from $b$
+to $a$ would lower cost. A near-field cap on a site's simultaneous output enters as $u_j$ and leaves
+the argument unchanged.
+\end{proof}
+
+The netting, minimum-bill and dilution propositions (P11--P13) and the numerical tests of all
+five are in the repository's extension framework.
+
+\section{Reported emissions}
+
+Point-source inventory records at census candidate sites (\V{eTwentyThreeRecords} site-years at
+\V{eTwentyThreeSites} sites, 2012--2023) report at most \V{eTwentyThreeMaxNox}~t of NO$_x$ in a
+year, which corresponds to at most \V{eTwentyThreeMaxMwh}~MWh of engine output at the Tier~2
+ceiling. At the one site linked to a permitted fleet, the reported emissions correspond to
+\V{eTwentyThreeLinkedHours} full-load hours a year or less. These are plausibility bounds on
+output, not inferences about how any engine was operated.
+
+\bibliographystyle{plainnat}
+\bibliography{../references}
+
+\end{document}

@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage{mathpazo}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[authoryear,round]{natbib}
+\usepackage{microtype}
+\usepackage[section]{placeins}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={An open inventory of Texas data centers from public records},pdfauthor={Avin Gupta}}
+
+\input{../generated/values_txdc.tex}
+\newcommand{\pct}{\,\%}
+\newcommand{\ci}[2]{[#1, #2]}
+\graphicspath{{../figures/}}
+
+\title{An open inventory of Texas data centers from public records, tested against a known
+population}
+\author{Avin Gupta\thanks{ORCID: \href{https://orcid.org/0009-0009-4133-2275}{0009-0009-4133-2275}}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent We describe an open, versioned inventory of Texas data centers assembled from four
+public record systems: Texas Architectural Barriers building-project registrations, the TCEQ
+point-source emissions inventory, EPA's ICIS-Air facility records, and TCEQ federal operating
+(Title~V) permit documents. Version~1 links \V{censusVOneRecords} source records into
+\V{hNineFacilities} facilities, \V{censusVOneLocated} of them geocoded, and records engine counts
+and rating floors for \V{titleVPermits} permitted sites whose backup capacity is at least
+\V{titleVFloorGW}~GW. Coverage was tested before release against a known population, the 13
+Texas facilities a large colocation operator publishes, under criteria fixed in advance. Building
+registrations find \V{recallTabs} of them \ci{\V{recallTabsLo}}{\V{recallTabsHi}}, no other source
+finds more than two, and multiple-systems estimates put \V{mseIndLo} to \V{mseBestHi} facilities
+in the population the sources sample. The prespecified test of a near-complete census is
+therefore refuted, and the dataset is released as a documented partial inventory with its
+coverage estimates.
+\end{abstract}
+
+\section{Background and summary}
+
+Large data centers have become one of the main sources of new electricity demand in Texas, and
+state law now treats their backup generation as a reliability resource. Basic facts about the
+existing fleet, such as where facilities are and which hold permits for large engine fleets,
+are scattered across systems kept for other purposes. ERCOT's December~2026 report tabulates
+developer-reported data for planned facilities \citep{ercot2026dc}; no open inventory covers the
+existing fleet. This dataset assembles what public records show and measures how much they
+miss.
+
+\section{Methods}
+
+\paragraph{Sources.} (i) The Texas Department of Licensing and Regulation's Texas Architectural
+Barriers System (TABS) registers building projects above a cost threshold with project name,
+owner entity, address, scope, area and dates; projects are retrieved through the public search
+service and classified as data centers by name and scope. (ii) The TCEQ point-source emissions
+inventory site summaries (2010--2023) list sites by industry code. (iii) EPA's ICIS-Air bulk
+download lists Clean Air Act facilities with industry code and regulatory subparts, including
+the engine rules 40~CFR 60 Subpart IIII and 63 Subpart ZZZZ. (iv) TCEQ publishes statements of
+basis and draft federal operating permits by project number; a scan of project numbers 36500 to
+41199 found 649 statements of basis, \V{titleVPermits} for distinct data center permits
+\citep{tceqfop}. Each permit's generator count is the larger of the count stated in the process
+description and the count of generator units in the permit's unit list, and its rating floor is
+the largest power-rating threshold in its engine applicability attributes.
+
+\paragraph{Geocoding and linkage.} Addresses are geocoded with the Census Bureau's batch
+geocoder (\V{censusGeocoded} of \V{censusGeocodeAttempted} records matched); coordinates
+without a county receive one from the Census coordinates service. Records are linked into
+facilities by normalized street address and by single-linkage clustering within 400~m.
+Permits are linked to the nearest facility within 400~m or added as new facilities.
+
+\paragraph{Provenance.} Every retrieved file is stored with its URL, retrieval time, size and
+SHA-256 digest in a manifest. Only entity-level fields are retained; individual names, telephone
+numbers and e-mail addresses in source records are dropped at parse time.
+
+\section{Data records}
+
+The release contains a facility table (\texttt{census\_v1\_facilities.csv}: identifier, name,
+sources, number of linked records, county FIPS code, ozone nonattainment area, latitude and
+longitude to four decimals, and a known-population flag), a permit table
+(\texttt{title\_v\_data\_centers.csv}: permit and project numbers, site, county, industry code,
+generator count, rating floor, capacity floor, geocode status and link), the known-population
+coverage table and the multiple-systems estimates (Fig.~\ref{fig:map}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.66\textwidth]{figx2_census}
+\caption{\textbf{Texas data centers in public records.} Located facilities by source, Title~V
+data center permits sized by their backup-capacity floor, and ozone nonattainment counties.}
+\label{fig:map}
+\end{figure}
+
+\section{Technical validation}
+
+\paragraph{Known population.} The known population is the set of 13 distinct Texas facility
+pages published by CyrusOne at the vintage cutoff, each naming a city or county. Recall is
+measured at place level with Clopper--Pearson intervals (Fig.~\ref{fig:recall}a). Building
+registrations find \V{recallTabs} of the 13; Title~V permits find \V{recallTitleV}, the two San
+Antonio facilities that hold federal operating permits; the emissions inventory and ICIS-Air
+find none under the company's name. Union recall is \V{hNineUnion}. The two places no
+source finds are announced projects in Freestone County and Sulphur Springs (Hopkins County),
+whose pages publish no capacity.
+
+\paragraph{Coverage.} Log-linear models of the four sources' capture histories give totals from
+\V{mseIndTotal} \ci{\V{mseIndLo}}{\V{mseIndHi}} under independence to \V{mseBestTotal}
+\ci{\V{mseBestLo}}{\V{mseBestHi}} for the lowest-AIC model, against \V{mseObserved} observed
+(Fig.~\ref{fig:recall}b). The sources reach different parts of the population (permits and
+inventories reach only large engine fleets), so the estimates are diagnostics of heterogeneity
+as much as of size. The unseen fraction under the lowest-AIC model is \V{hNineUnseen} with an
+upper bound of \V{hNineUnseenHi}.
+
+\paragraph{Prespecified decision.} The release criteria required union recall of at least 0.95,
+two sources with recall of at least 0.8, and an unseen fraction of at most 0.10 with an upper
+bound of at most 0.20; union recall below 0.90 or an upper bound above 0.30 refutes a census.
+Both refutation conditions hold, so the dataset is a documented partial inventory.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figx3_recall}
+\caption{\textbf{How complete public records are.} (a) Recall of each source on the known
+population with exact 95\pct{} intervals. (b) Multiple-systems estimates of the facility count by
+model with bootstrap 95\pct{} intervals.}
+\label{fig:recall}
+\end{figure}
+
+\section{Usage notes}
+
+The facility table is an inventory of what public records show, not a census. Building
+registrations include fit-outs and expansions inside existing buildings, so a facility in the
+table may be a project within a campus. Capacity floors from permits are lower bounds on
+permitted engine capacity and say nothing about operation. The table identifies no individual
+and describes no company's operations, permits compliance or contracts.
+
+\section*{Code availability}
+
+Acquisition, parsing, linkage and estimation code is in the \texttt{dcatlas} package of the
+\texttt{cp-alignment} repository \citep{cpalignmentall}, with tests on synthetic fixtures.
+
+\bibliographystyle{plainnat}
+\bibliography{../references}
+
+\end{document}

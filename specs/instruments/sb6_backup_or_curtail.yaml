@@ -1,0 +1,14 @@
+id: sb6_backup_or_curtail
+name: SB 6 directed backup deployment or curtailment
+legal_basis: PURA §37.0561(e) (SB 6, 89th Legislature)
+register: [LL-01, LL-02, LL-03, LL-05]
+status: in force; ERCOT interim plan noticed 22 December 2026 with no eligible customer identified
+trigger: ERCOT-set threshold before or during an energy emergency alert, after all available market services other than frequency-responsive services
+notice: reasonable notice at the ERCOT threshold
+duration: not limited in the statute
+metered_quantity: grid withdrawal at the customer's meter
+counterparty: large load customer, through its utility, at ERCOT's direction
+compensation: none; deployments count as firm load shed in reliability price adjustments
+eligible_resources: [tenant_it, cooling, storage, backup_engines]
+emission_constraint: the subsection does not authorize or require violating any emissions limitation
+applies_to: new or expanded interconnections above the 75 MW threshold that disclose backup able to serve at least half of on-site demand

@@ -37,6 +37,9 @@ Companion to `RESEARCH_MANUAL.md`. Vintage cutoff: documents filed or published 
 | R-16 | Staff response to the IMM 2024 State of the Market Report | PUCT | Project No. 34677, `34677_25_1530801.PDF` | 2025 | verified-extract | Open IMM recommendation 2015-1, "Modify TCOS away from 4CP method" |
 | R-17 | T&D World, "PUCT Enacts New ERCOT Large-Load Transmission Cost Rules …" | press | `tdworld.com/policy/news/55426106/…` | 18 Dec 2026 | secondary | Context; quoted criticism (R. Thornton, IDEA) |
 | R-18 | Draft report recommending certification of large computational loads ≥ 25 MW | PUCT | Project No. 58847 (as reported) | 2026 | secondary | Context only |
+| R-19 | PJM Manual 19: Load Forecasting and Analysis, revision 39 | PJM | `www.pjm.com/-/media/DotCom/documents/manuals/m19.ashx` (`data/raw/pjm/m19.pdf`, DS-51) | effective 30 Jun 2026 | verified-primary | §4.3 Peak Load Allocation (5CP): hourly metered load and load drop estimates for 1 June to 30 September; unrestricted load = metered load plus load drop estimates; the five highest non-holiday weekday RTO unrestricted daily peaks are the 5CP; EDC methods typically use customers' shares of RTO actual peaks |
+| R-20 | Questions on 5CPs and Peak Shaving (Summer-Only Capacity Resources Task Force, 6 May 2016) | PJM | `data/raw/pjm/faqs_5cps_2016.pdf` (DS-51) | 2016 | verified-primary | Items 1–4: 5CPs are the five highest daily unrestricted RTO peaks from 1 June to 30 September, published around mid-October and used by EDCs to produce peak load contributions |
+| R-21 | Summer 2022–2026 Peaks and 5CPs | PJM | `data/raw/pjm/summer_<year>_peaks_and_5cps.pdf` (DS-51) | posted after each summer, some revised | verified-primary | RTO coincident peak dates, hour ending EPT and unrestricted MW |
 
 ## 3. Rule-to-equation crosswalk
 
@@ -69,6 +72,8 @@ Companion to `RESEARCH_MANUAL.md`. Vintage cutoff: documents filed or published 
 | I-06 | ERCOT system demand measurement for 12CP | settlement-based demand (by analogy to 4CP and §25.192(f)(1)) | operational demand | E01 (proxy benchmarks) |
 | I-07 | First year in which 12CP determinants set charges | docket approving DSP billing demands after the 1 Dec 2027 report | — | Reported as inference, not as a verified date |
 | I-08 | Effective date of the amended sections | 6 Jan 2027 | resolved: verified from R-03 | — |
+| I-09 | Holidays excluded from PJM 5CP candidate days ("non-holiday weekday", R-19) | prespecified: NERC holidays with Sunday-to-Monday observance; bundled rule since E36: observed federal holidays | the other calendar | E36: PJM's 2026 5CP passes over Friday 3 July 2026 (federal observance of a Saturday Independence Day, not a NERC holiday) although proxy load that day exceeded the published fifth peak by 2.5 GW; the E36 decision is reported under the prespecified NERC default |
+| I-10 | Public proxy for PJM RTO unrestricted hourly load | EIA-930 hourly demand of the PJM balancing authority (restricted: excludes load drop estimates) | PJM metered load (account-gated feed) | E36 (selected days and hours; MW differences reported) |
 
 ## 5. Clause-by-clause audit of the project overview
 

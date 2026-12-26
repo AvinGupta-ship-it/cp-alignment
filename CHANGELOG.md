@@ -74,6 +74,50 @@ The "Methods" section records changes to the prespecified experiments.
   2021, and the deployment-rule comparison (E26, E31, H15).
 - `studies/txdc/e30_cost_shift.py` (E30) and `studies/txdc/e32_selfgen_value.py` (E32, H16).
 - `dcatlas.sources.tceq_fop.rating_floor_kw`.
+- `cpflex.instruments` and `specs/instruments/*.yaml`: eight large-load instruments encoded with
+  a validated schema tied to the register (E19).
+- `cpflex.externality.aermod` and `studies/txdc/build_aermod.sh`: AERMOD 26135, AERMET and
+  BPIP-PRIME compiled from EPA's sources; control-file writers and output readers;
+  `e28_aermod_validation.py` reproduces EPA's test-case outputs; `e28_aermod.py` and
+  `e28_aermod_rings.py` model 1-hour NO2 for an archetype campus in shortage hours (H13).
+- `studies/txdc/acquire_met.py` (ISD surface and IGRA upper-air data) and
+  `acquire_aermod.py`.
+- `studies/txdc/e21_h9.py`: census version 1 with Title V permits as a fourth source, recall on
+  the known population and multiple-systems estimates (H9 refuted: documented partial
+  inventory); `release_census.py` writes the public facility table.
+- `studies/txdc/figures/`: Figs. X1-X4 and X6-X10; `studies/txdc/tables/`: value macros and the
+  hypothesis table for the extension manuscripts.
+- Manuscripts: `paper/m3` (flagship), `paper/m4` (data descriptor), `paper/m5` (co-location
+  and allocation); `paper/technical_note_x` and `paper/policy_brief_x`.
+- `.github/workflows/ci.yml`: lint, type checks and tests on Linux, macOS and Windows.
+- `docs/specs/EXTENSION_FRAMEWORK.md` (notation, attribution, instrument map, damage-adjusted
+  value, netting algebra, Propositions P10-P14 with proofs and their tests) and
+  `docs/specs/EXTENSION_EXPERIMENTS.md` (E19-E36 with variables, criteria and outputs).
+- `cpflex.facility.netting`: Proposition P13 quantities (shifted determinant, bound, rate
+  factor); `packages/cpflex/tests/test_limits.py`: P12 and P13 property tests and negative
+  controls for P10-P14 (E35).
+- `cpalloc`: season-scoped peak selection (`scope: period`, `peaks_per_period`,
+  `one_per_local_day`), weekday and holiday day filters, NERC and federal holiday calendars, and
+  an optional rate block; bundled rule `pjm_5cp_summer`.
+- `studies/txdc/acquire_pjm.py` and `e36_portability.py`: PJM's summer five coincident peaks
+  2022-2026 reproduced from EIA-930 demand (E36; 25 of 25 days and 24 of 25 day-hours with
+  federal holidays, 24 and 23 with the prespecified NERC calendar, so the criterion is recorded
+  as not met). Register R-19 to R-21, interpretations I-09 and I-10; sources DS-51 and DS-52.
+- `studies/txdc/e23_implied_runtime.py` (E23), `e33_substitutes.py` (E33, battery substitution
+  and gross cost) and `e34_ablations.py` (E34, H12 and H15 under seven alternatives; every
+  decision unchanged).
+- `e28_aermod_rings.py` reports calm and missing hours and shares among modelable hours.
+- `paper/m3/si.tex` (supplement) and `studies/txdc/tables/si_tables.py`; `paper/outreach_x`
+  (one-page research summary).
+- `release_census.py --bundle` writes the deposit bundle (CSV, Parquet, GeoJSON, permit table,
+  data dictionary, coverage report).
+- Register PR-20 (AERMOD validation); source DS-50 (EPA SCRAM models; the raw manifest's model
+  files are relabeled from DS-42).
+
+### Changed
+
+- E25 annual summary: `implied_eea` (a count) renamed `episodes_reaching_eea`, with
+  `deepest_implied_eea` added.
 
 ## [0.1.0] - 2026-12-25
 

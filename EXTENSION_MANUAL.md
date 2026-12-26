@@ -491,6 +491,9 @@ The parent program's layers, time and money conventions, missingness rules and r
 | DS-47 | Local tax-abatement agreements | Facility commitments | Varies | Conditional |
 | DS-48 | EPA ECHO ICIS-Air | Clean Air Act facilities with NAICS, emissions class and regulatory subparts (including 40 CFR 60 IIII and 63 ZZZZ) | Public bulk download (echo.epa.gov) | Verified; acquired |
 | DS-49 | EPA sector-based PM2.5 and ozone benefit-per-ton estimates (2024 release) | State-level values for stationary internal combustion engines, PM2.5 and ozone pathways, analysis year 2025 (2019 USD), with the technical support document | Public (gaftp.epa.gov, www.epa.gov) | Acquired |
+| DS-50 | EPA SCRAM regulatory dispersion models | AERMOD, AERMET and BPIP-PRIME source code, user guides, release memoranda and test cases | Public (gaftp.epa.gov/Air/aqmg/SCRAM) | Acquired; compiled and validated (PR-20) |
+| DS-51 | PJM 5CP publications and Manual 19 | Published summer coincident peaks and the 5CP definition | Public (www.pjm.com) | Acquired (E36) |
+| DS-52 | NREL utility-scale battery cost projections (2025 update) | Installed cost of 4-hour lithium-ion systems | Public (docs.nrel.gov) | Extracted value (E33) |
 
 **New provenance classes.** `permit_record`, `company_disclosure`, `modeled_concentration`, `modeled_damage`. Figures display them. A test fails if a modeled concentration or damage is plotted without a "modeled" label.
 

@@ -1,0 +1,14 @@
+id: wholesale_price
+name: Real-time wholesale price exposure
+legal_basis: ERCOT nodal protocols
+register: [LL-21]
+status: in force
+trigger: real-time settlement point price
+notice: none (five-minute dispatch)
+duration: any
+metered_quantity: energy withdrawal
+counterparty: load-serving entity or price-exposed customer
+compensation: avoided energy cost
+eligible_resources: [tenant_it, cooling, storage, host_generator]
+emission_constraint: emergency engines may not supply power under a financial arrangement (40 CFR 63.6640(f))
+applies_to: price-exposed loads

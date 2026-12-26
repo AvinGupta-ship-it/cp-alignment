@@ -8,6 +8,7 @@ from datetime import date
 import numpy as np
 import pandas as pd
 
+from cpalloc.calendars import federal_holidays, nerc_holidays
 from cpalloc.errors import DataCompletenessError, RuleSpecError
 from cpalloc.rules import CoincidentPeakRule
 from cpalloc.timeclock import STEP, local_period_utc_bounds, validate_index
@@ -128,15 +129,28 @@ def candidate_windows(
     aligned = ((local_starts.hour * 60 + local_starts.minute) % step_min) == 0
     month = local_starts.month.to_numpy()
     candidate = in_period & aligned & np.isin(month, rule.peak_selection.months)
+    day_filter = rule.peak_selection.day_filter
+    if day_filter is not None:
+        candidate &= local_starts.day_of_week.to_numpy() < 5
+        calendar = {
+            "nerc_non_holiday_weekdays": nerc_holidays,
+            "federal_non_holiday_weekdays": federal_holidays,
+        }.get(str(day_filter.value))
+        if calendar is not None:
+            years = range(int(local_starts.year.min()), int(local_starts.year.max()) + 1)
+            holidays = set().union(*(calendar(y) for y in years))
+            candidate &= ~np.isin(local_starts.date, list(holidays))
     if rule.straddle == "exclude" and k > 1:
         last_month = (starts + (k - 1) * STEP).tz_convert(tz).month.to_numpy()
         candidate &= last_month == month
     complete = ~np.isnan(means)
+    keep = candidate & complete
     out = pd.DataFrame(
         {
-            "start_utc": starts[candidate & complete],
-            "month": month[candidate & complete],
-            "value": means[candidate & complete],
+            "start_utc": starts[keep],
+            "month": month[keep],
+            "local_date": local_starts.date[keep],
+            "value": means[keep],
         }
     )
     out.attrs["dropped_incomplete_windows"] = int((candidate & ~complete).sum())
@@ -171,6 +185,42 @@ def select_peaks(
     )
 
     windows: list[PeakWindow] = []
+    ps = rule.peak_selection
+    if ps.scope == "period":
+        assert ps.peaks_per_period is not None
+        days = cands["local_date"].to_numpy()
+        chosen_p: list[int] = []
+        alive = np.ones(len(means), dtype=bool)
+        for _ in range(ps.peaks_per_period):
+            for c in chosen_p[-1:]:
+                alive &= np.abs(pos - pos[c]) >= k
+                if ps.one_per_local_day:
+                    alive &= days != days[c]
+            avail = np.flatnonzero(alive)
+            if avail.size == 0:
+                raise DataCompletenessError(f"too few eligible windows in {period_end_year}")
+            vmax = means[avail].max()
+            tied = avail[means[avail] >= vmax - tie_atol]
+            pick = int(tied.min())
+            chosen_p.append(pick)
+            windows.append(
+                PeakWindow(
+                    month=int(month[pick]),
+                    start_utc=starts[pick],
+                    n_intervals=k,
+                    value=float(means[pick]),
+                    tie_starts_utc=tuple(starts[int(i)] for i in tied),
+                )
+            )
+        windows.sort(key=lambda w: w.start_utc)
+        return PeakSet(
+            rule_id=rule.rule_id,
+            period_end_year=period_end_year,
+            local_timezone=rule.billing_period.local_timezone,
+            intervals_per_window=k,
+            windows=tuple(windows),
+            dropped_incomplete_windows=int(cands.attrs["dropped_incomplete_windows"]),
+        )
     for m in rule.peak_selection.months:
         idx = np.flatnonzero(month == m)
         if idx.size == 0:

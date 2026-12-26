@@ -1,0 +1,10 @@
+model,case,values,reference_values,difference,max_difference
+AERMOD 26135,testgas,6,6,relative,0.0
+AERMOD 26135,testprt2,120,120,relative,0.0
+AERMOD 26135,hrdow,108,108,relative,0.0
+AERMOD 26135,no2_1yrAK_arm2,1300,1300,relative,7.854949080511949e-07
+AERMOD 26135,pvmrm,30,30,relative,0.0
+BPIP-PRIME 04274,a1p,120,120,absolute (m),0.0
+BPIP-PRIME 04274,a1st,48,48,absolute (m),0.0
+BPIP-PRIME 04274,a5p,300,300,absolute (m),0.0
+BPIP-PRIME 04274,a5lt,60,60,absolute (m),0.0

@@ -26,9 +26,9 @@ is `docs/specs/LARGE_LOAD_REGISTER.md` and its public-record register is
 
 ```bash
 python -m venv .venv && . .venv/bin/activate
-pip install -e packages/cpalloc -e packages/cpflex
+pip install -e packages/cpalloc -e packages/cpflex -e packages/dcatlas
 pip install pytest hypothesis ruff mypy
-pip install matplotlib            # figures
+pip install matplotlib pyshp      # figures
 ```
 
 ## Data
@@ -107,6 +107,46 @@ Every number in the documents is a `\V{key}` macro defined in `paper/generated/v
 is written from result files; `paper/generated/value_sources.csv` lists the source file and field
 of each value, and an undefined key stops the build. `paper/CITATION_CHECK.md` records how each
 reference was confirmed.
+
+## Extension pipeline
+
+The extension studies live in `studies/txdc/`. With the packages installed, they run in this
+order; acquisition scripts write to the raw store and its manifest, and every later script reads
+only the raw store, interim files and earlier results.
+
+```bash
+python studies/txdc/acquire_tabs.py            # building registrations (census source)
+python studies/txdc/acquire_cyrusone.py        # known population
+python studies/txdc/acquire_psei.py            # emissions inventory
+python studies/txdc/acquire_icis_air.py        # ICIS-Air
+python studies/txdc/acquire_tceq_fop.py 36500 41200   # Title V statements of basis
+python studies/txdc/build_census.py            # census version 0
+python studies/txdc/e22_backup_ratios.py       # Title V permits, linkage, H10
+python studies/txdc/e21_h9.py                  # census version 1, recall, coverage, H9
+python studies/txdc/e24_flex_envelopes.py      # campus twins, H11
+python studies/txdc/acquire_reserves.py && python studies/txdc/acquire_events.py
+python studies/txdc/e25_event_catalog.py       # event catalog
+python studies/txdc/acquire_damages.py
+python studies/txdc/e27_site_damages.py && python studies/txdc/e27_h12.py   # H12
+python studies/txdc/e26_e31_replay.py          # replay and deployment rules, H15
+python studies/txdc/acquire_aermod.py && bash studies/txdc/build_aermod.sh
+python studies/txdc/acquire_met.py
+python studies/txdc/e28_aermod_validation.py   # AERMOD and BPIP-PRIME against EPA test cases
+python studies/txdc/e28_aermod.py && python studies/txdc/e28_aermod_rings.py   # H13
+python studies/txdc/e23_implied_runtime.py     # reported emissions, implied output
+python studies/txdc/e29_host_output.py && python studies/txdc/e29_reconcile.py # H14
+python studies/txdc/e30_cost_shift.py && python studies/txdc/e32_selfgen_value.py   # H16
+python studies/txdc/e33_substitutes.py         # storage substitutes
+python studies/txdc/e34_ablations.py           # robustness of H12 and H15
+python studies/txdc/acquire_pjm.py && python studies/txdc/e36_portability.py   # PJM 5CP
+python studies/txdc/release_census.py --bundle dist/texas-dc-inventory
+python studies/txdc/tables/values.py && python studies/txdc/tables/hypotheses.py
+python studies/txdc/tables/si_tables.py
+for f in studies/txdc/figures/figx*.py; do python "$f"; done
+cd paper/m3 && latexmk -pdf main.tex si.tex    # also paper/m4, paper/m5 and the notes
+```
+
+AERMOD, AERMET and BPIP-PRIME are compiled from EPA's Fortran sources with gfortran.
 
 ## Release
 

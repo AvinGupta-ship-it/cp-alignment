@@ -1,0 +1,9 @@
+,value
+union_recall,0.8461538461538461
+sources_with_recall_ge_0p8,1
+best_model,icis_airxtceq_title_v
+unseen_fraction,0.4048660782491782
+unseen_fraction_hi95,0.6046969774902626
+facilities_v1,288
+decision,refuted
+consequence,documented partial inventory

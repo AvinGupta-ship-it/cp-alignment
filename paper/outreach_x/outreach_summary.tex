@@ -1,0 +1,81 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage{mathpazo}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Research summary: data center backup, emergency curtailment and air quality in Texas},pdfauthor={Avin Gupta}}
+\titleformat{\section}{\normalfont\bfseries}{}{0em}{}
+\titlespacing*{\section}{0pt}{0.6em}{0.15em}
+\setlength{\parskip}{0.25em}
+\setlength{\parindent}{0pt}
+
+\input{../generated/values_txdc.tex}
+\newcommand{\pct}{\,\%}
+
+\hyphenation{ERCOT}
+\begin{document}
+\pagestyle{empty}
+{\raggedright\large\bfseries Giving back the megawatts: who supplies a data center's flexibility
+when the Texas grid calls, and at what air-quality cost\par}
+\vspace{0.2em}
+Research summary \textbar\ Avin Gupta \textbar\ December 2026
+\vspace{0.4em}\hrule
+
+\section{Question}
+When Texas instruments direct a colocation data center to give megawatts back to the grid, which
+resources respond, what does the response buy in avoided shortfall, what does it cost in health
+damages and near-field pollution, and how do co-location and the 12CP reform change who pays?
+
+\section{Contribution}
+\begin{itemize}[leftmargin=1.1em,itemsep=0.1em,topsep=0.1em]
+\item A machine-readable register of the Texas large-load instruments (Senate Bill~6, the
+co-location rules, the 2026 federal emergency order, the proposed demand management service,
+12CP and the minimum bill), mapped to the resources each can reach, and a response attribution
+with a ride-through bound on the combustion share of operator-only curtailment.
+\item A public-record census of Texas data centers (\V{hNineFacilities} facilities, released as
+a documented partial inventory with a coverage estimate), a public-record model of one company's
+Texas campuses, and a catalog of \V{episodes} reserve-shortage episodes from 2015 to 2025.
+\item A deployment replay with three reduced-complexity damage models, near-field NO$_2$ modeled
+with AERMOD compiled from EPA's source and validated against EPA's test cases, and the netting
+algebra of co-located load against the 12CP cost base.
+\end{itemize}
+
+\section{Findings}
+\begin{itemize}[leftmargin=1.1em,itemsep=0.1em,topsep=0.1em]
+\item In modeled campuses, stored energy and cooling cover instructions of minutes; the median
+combustion share of a one-hour, half-demand instruction is \V{sigmaMedOneHourHalf}. A battery
+holding a quarter-hour of facility demand brings it below 0.7 in at least 90\pct{} of draws at
+every campus, but its gross cost
+per avoided engine MWh (\$\V{batteryCostTen} at ten deployment hours a year) approaches the
+damages it avoids only at the highest shortage frequency in the record.
+\item Damages per MWh of Tier~2 backup output are at most \V{hTwelveAMaxRatio} of the value of
+lost load where deployment prevents firm load shed, but exceed the real-time price in most
+hours of shortage short of an EEA2 under two of three models.
+\item Calling sites in order of damage per MWh cuts damages for the same megawatts by
+\V{redInmap2}--\V{redEasiur71}\pct{} in the two models that resolve location.
+\item A 400~MW load net-metered against a host generator would remove \V{fAll}\pct{} of its
+12CP determinant, \V{fShoulder}\pct{} in shoulder months, shifting about \$\V{shift400Posted}
+million a year to other customers at the 2026 rate.
+\item The billing engine reproduces \V{pjmDaysMatchedFed} of \V{pjmPeaks} published PJM
+coincident-peak days from public load data.
+\end{itemize}
+
+\section{Reproducibility}
+Three open-source packages (\texttt{cpalloc}, \texttt{cpflex} and \texttt{dcatlas}), machine-readable
+instrument and rule specifications, prespecified experiments and every result file are public
+at \url{https://github.com/AvinGupta-ship-it/cp-alignment}, with earlier versions archived on
+Zenodo (doi:10.5281/zenodo.25623599). Every number in the manuscripts is generated from result
+files.
+
+\section{Limitations}
+Campus results are scenarios built from public records, not descriptions of any facility's
+operation. Damages come from reduced-complexity models whose disagreement is reported rather
+than averaged. Near-field results are for an archetype layout without background
+concentrations. The census misses facilities that appear in no public system.
+
+\end{document}

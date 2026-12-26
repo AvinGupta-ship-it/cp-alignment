@@ -1,0 +1,289 @@
+facility_id,name,sources,records,county_fips,ozone_area,lat,lon,known_population
+TXDC-0001,DATA CENTER FINISH OUT - SUITE 220,tabs,3,48121,Dallas-Fort Worth,33.0211,-96.845,False
+TXDC-0002,HP AUSTIN CONSOLIDATION,tabs,2,48453,,30.2671,-97.6698,False
+TXDC-0003,DLR MARSH LANE DATA CENTER STE. 120,tabs,8,48113,Dallas-Fort Worth,32.9799,-96.8555,False
+TXDC-0004,IBC TESORO DATA CENTER REMODEL,tabs,1,48029,San Antonio,29.5194,-98.4551,False
+TXDC-0005,CAPITAL GROUP - DATA CENTER,tabs,1,48029,San Antonio,29.5184,-98.5685,False
+TXDC-0006,CBEYOND DATA CENTER EXPANSION,icis_air+tabs,7,48113,Dallas-Fort Worth,32.8015,-96.8238,False
+TXDC-0007,CYRUSONE HOUSTON DATA HALL 6,tabs,7,48201,Houston-Galveston-Brazoria,29.7287,-95.4445,True
+TXDC-0008,A NEW DATA CENTER FOR DFW AIRPORT,tabs,1,,,,,False
+TXDC-0009,DATA CENTER INTERIOR RENOVATION,tabs,1,48085,Dallas-Fort Worth,33.0795,-96.8353,False
+TXDC-0010,CAPITAL GROUP - DATA CENTER EXPANSION,tabs,5,48029,San Antonio,29.473,-98.6811,False
+TXDC-0011,U. OF TEXAS DATA CENTER @ CRB,tabs,1,48453,,30.2819,-97.7258,False
+TXDC-0012,CYRUSONE LEWISVILLE - DATA HALL 5,tabs,6,48121,Dallas-Fort Worth,33.0544,-96.9152,True
+TXDC-0013,CYRUSONE BELTWAY 8,tabs,1,48201,Houston-Galveston-Brazoria,29.8322,-95.5633,True
+TXDC-0014,CYRUSONE AUSTIN DATA HALL 1 SPACE,tabs,3,48453,,30.2164,-97.6957,False
+TXDC-0015,WACO DATA CENTER,tabs,2,48309,,31.5552,-97.1335,False
+TXDC-0016,ATMOS DATA CENTER,tabs,1,,,,,False
+TXDC-0017,EXXONMOBIL HOUSTON DATA CENTER EXPANSION,tabs,8,48201,Houston-Galveston-Brazoria,29.7541,-95.3658,False
+TXDC-0018,"DATA CENTER, PHASE II",tabs,1,48085,Dallas-Fort Worth,33.0072,-96.7376,False
+TXDC-0019,TW TELECOM DATA CENTER,tabs,1,48201,Houston-Galveston-Brazoria,29.8742,-95.5459,False
+TXDC-0020,DATABANK - FIRST FLOOR DATA CENTER,tabs,1,48113,Dallas-Fort Worth,32.7784,-96.799,False
+TXDC-0021,DALLAS DATA CENTER EXPANSION,tabs,2,,,,,False
+TXDC-0022,DART SECONDARY DATA CENTER,tabs,1,48085,Dallas-Fort Worth,33.0195,-96.7188,False
+TXDC-0023,CISCO SYSTEMS DATA CENTER,tabs,6,48085,Dallas-Fort Worth,33.1367,-96.663,True
+TXDC-0024,LOWES DATA CENTER 10K EXPANSION,tabs,5,48029,San Antonio,29.4717,-98.6897,False
+TXDC-0025,SAXON MORTGAGE DATA CENTER RENOVATION,tabs,1,48439,Dallas-Fort Worth,32.8263,-97.2998,False
+TXDC-0026,HCL DATA CENTER RENOVATION,tabs,1,48113,Dallas-Fort Worth,32.774,-96.6452,False
+TXDC-0027,GSA TIMPO DATA CENTER,tabs,4,48029,San Antonio,29.4294,-98.4877,False
+TXDC-0028,ADVANCED MICRO DEVICES/DATA CENTER B3,tabs,1,48453,,30.2136,-97.7184,False
+TXDC-0029,CYRUSONE BELTWAY 8 DATA HALL 3,tabs,5,48201,Houston-Galveston-Brazoria,29.8442,-95.5573,True
+TXDC-0030,LE CORDON BLEU,tabs,4,48113,Dallas-Fort Worth,32.9102,-96.8727,False
+TXDC-0031,UNITRIN SHADOW DATA CENTER,tabs,1,48113,Dallas-Fort Worth,32.9234,-96.772,False
+TXDC-0032,ENTERPRISE PRODUCTS PARTNERS-DATA CENTER,tabs,1,,,,,False
+TXDC-0033,MANSFIELD ISD DATA CENTER RENOVATIONS,tabs,1,48439,Dallas-Fort Worth,32.5953,-97.1309,False
+TXDC-0034,FARM CRECIT BANK DATA CENTER RENOVATION,tabs,1,48453,,30.3475,-97.8017,False
+TXDC-0035,NOKIA SIEMENS NETWORKS DATA CENTER 1W,tabs,1,48113,Dallas-Fort Worth,32.8937,-96.9668,False
+TXDC-0036,LONE STAR COLLEGE DATA CENTER,tabs,1,,,,,False
+TXDC-0037,UTSW DATA CENTER,tabs,1,48113,Dallas-Fort Worth,32.8237,-96.8454,False
+TXDC-0038,NISD RICHLAND HILLS DATA CENTER,tabs,1,48029,San Antonio,29.4414,-98.6536,False
+TXDC-0039,MICRON DATA CENTER,tabs,1,48085,Dallas-Fort Worth,33.0901,-96.6809,False
+TXDC-0040,LANDMARK DATA CENTER,tabs,1,48157,Houston-Galveston-Brazoria,29.6255,-95.5415,False
+TXDC-0041,4200 LEELAND DATA CENTER MODIFICATIONS,tabs,1,48201,Houston-Galveston-Brazoria,29.7371,-95.3387,False
+TXDC-0042,VOL EXPANSION PHASE 3,tabs,2,48113,Dallas-Fort Worth,32.9513,-96.9323,False
+TXDC-0043,TELX FIRST FLOOR DATA CENTER,tabs,1,48113,Dallas-Fort Worth,32.828,-96.8734,False
+TXDC-0044,DLR ALPHA ROAD STE 110,tabs,2,48113,Dallas-Fort Worth,32.9332,-96.8359,False
+TXDC-0045,AIG COMPUTER LAB,tabs,6,48439,Dallas-Fort Worth,32.9791,-97.251,False
+TXDC-0046,HCA FT WORTH RENOVATION-DATA CENTER,tabs,1,48439,Dallas-Fort Worth,32.6863,-97.4006,False
+TXDC-0047,GTECH BACK UP DATA CENTER,tabs,1,48029,San Antonio,29.5455,-98.3793,False
+TXDC-0048,N. FREEWAY DATA CENTER,tabs,2,,,,,False
+TXDC-0049,PATRIOT BANK DATA CENTER BUILD OUT,tabs,1,48201,Houston-Galveston-Brazoria,29.7505,-95.5012,False
+TXDC-0050,MHMRTC DATA CENTER FINISH-OUT,tabs,1,48439,Dallas-Fort Worth,32.7553,-97.3349,False
+TXDC-0051,BUMC-DATA CENTER IMPROVEMENTS,tabs,2,48113,Dallas-Fort Worth,32.7868,-96.7733,False
+TXDC-0052,POLYCOM DATA CENTER,tabs,1,48491,,30.4578,-97.7534,False
+TXDC-0053,SOUTHERN UNION ARDMORE,tabs,1,48201,Houston-Galveston-Brazoria,29.6929,-95.3798,False
+TXDC-0054,ARMC DATA CENTER EXPANSION,tabs,1,,,,,False
+TXDC-0055,BBVA DATA CENTER AUSTIN,tabs,1,48453,,30.2687,-97.7411,False
+TXDC-0056,DATA CENTER - SUITE 340,tabs,2,48113,Dallas-Fort Worth,32.9148,-96.7672,False
+TXDC-0057,UTSA MS BLDG RESEARCH DATA CENTER,tabs,2,,,,,False
+TXDC-0058,INFOSYS - PLANO DATA CENTER,tabs,1,48085,Dallas-Fort Worth,33.0719,-96.8286,False
+TXDC-0059,MET CENTER LL - BUILDING 7,tabs,6,48453,,30.204,-97.7062,True
+TXDC-0060,PARKING GARAGE/DATA CENTER,tabs,1,48209,,29.8855,-97.9405,False
+TXDC-0061,DOLAN CARROLLTON DATA CENTER RENOVATION,tabs,1,48113,Dallas-Fort Worth,32.9738,-96.8513,False
+TXDC-0062,DLR ALPHA ROAD 2ND FLOOR RESTROOM RENOV,tabs,1,48113,Dallas-Fort Worth,32.9332,-96.8246,False
+TXDC-0063,WTX MODULAR DATA CENTER,tabs,3,48085,Dallas-Fort Worth,32.9991,-96.6881,False
+TXDC-0064,DATA CENTER BUILD-OUT,tabs,2,48201,Houston-Galveston-Brazoria,29.9442,-95.4158,False
+TXDC-0065,TECHNOLOGY SERVICES DATA CENTER PHASE 1,tabs,1,48085,Dallas-Fort Worth,33.0198,-96.6989,False
+TXDC-0066,GUHN ROAD EMERGENCY GENERATOR FUEL TANK,tabs,2,48201,Houston-Galveston-Brazoria,29.8456,-95.514,False
+TXDC-0067,SMU PLANO RECOVERY DATA CENTER,tabs,1,48085,Dallas-Fort Worth,33.0685,-96.8083,False
+TXDC-0068,SAVVIS DL2 DATA CENTER EXPANSION,tabs,1,,,,,False
+TXDC-0069,T5@DALLAS WHOLESALE DATA CENTER,tabs,5,48085,Dallas-Fort Worth,33.0628,-96.8095,False
+TXDC-0070,HAYS SECONDARY DATA CENTER,tabs,1,48209,,30.0229,-97.9073,False
+TXDC-0071,DATA CENTER EXPANSION,tabs,1,48201,Houston-Galveston-Brazoria,29.7855,-95.6889,False
+TXDC-0072,NEISD DATA CENTER HVAC RENOVATION,tabs,1,48029,San Antonio,29.5221,-98.458,False
+TXDC-0073,SMU DATA CENTER,tabs,1,,,,,False
+TXDC-0074,CYRUSONE CARROLLTON DATA CENTER,tabs,25,48121,Dallas-Fort Worth,32.995,-96.9305,True
+TXDC-0075,CYRUSONE - SAN ANTONIO,icis_air+tabs+tceq_title_v,4,48029,San Antonio,29.4657,-98.688,True
+TXDC-0076,STREAM HOUSTON PRIVATE DATA CENTER I,tabs,2,48339,Houston-Galveston-Brazoria,30.1764,-95.4827,False
+TXDC-0077,DATA CENTER RENOVATION,tabs,1,48113,Dallas-Fort Worth,32.7973,-96.7868,False
+TXDC-0078,BUCKNER DATA CENTER RENOVATION,tabs,1,,,,,False
+TXDC-0079,MERIPLEX DC EQUIPMENT UPGRADE,tabs,1,48201,Houston-Galveston-Brazoria,29.76,-95.3624,False
+TXDC-0080,BNSF FWDC EXPANSION,tabs,1,48439,Dallas-Fort Worth,32.8627,-97.3295,False
+TXDC-0081,DELLRR56 MOBILE DATA CENTER,tabs,1,,,,,False
+TXDC-0082,NATIONSTAR-DATA CENTER EXPANSION,tabs,1,48121,Dallas-Fort Worth,33.0608,-97.099,False
+TXDC-0083,NEDDERMAN HALL DATA CENTER RMS 114 & 115,tabs,1,48439,Dallas-Fort Worth,32.7334,-97.1133,False
+TXDC-0084,HCHD-HOLLY HALL-LEVEL2-DATA CENTER,tabs,1,48201,Houston-Galveston-Brazoria,29.6853,-95.3898,False
+TXDC-0085,TOTAL - DATA CENTER EXPANSION LVL 1,tabs,3,48201,Houston-Galveston-Brazoria,29.7551,-95.3711,False
+TXDC-0086,IBM BELLEVIEW DALLAS DATA CENTER,tabs,2,48113,Dallas-Fort Worth,32.7686,-96.7948,False
+TXDC-0087,SACU DATA CENTER - TOYOTA BRANCH,tabs,1,48029,San Antonio,29.2677,-98.5508,False
+TXDC-0088,DATA CENTER RENOVATION,tabs,1,48201,Houston-Galveston-Brazoria,30.0893,-95.624,False
+TXDC-0089,290 EJC DATA CENTER,tabs,1,48113,Dallas-Fort Worth,32.8635,-96.9399,False
+TXDC-0090,ONRAMP DATA CENTER,tabs,1,48453,,30.1994,-97.7071,False
+TXDC-0091,KCI DATA CENTER UPGRADE,tabs,1,48029,San Antonio,29.5556,-98.5982,False
+TXDC-0092,DATA CENTERS UPS UPGRADE,tabs,1,48439,Dallas-Fort Worth,32.6604,-97.3206,False
+TXDC-0093,THIN-NOLOGY,tabs,1,48453,,30.4207,-97.5923,False
+TXDC-0094,AN4 DATA CENTER RENOVATION,tabs,1,48453,,30.2624,-97.7918,False
+TXDC-0095,USAA B-SERVICE DATA CENTER EXPANSION,tabs,1,48029,San Antonio,29.5262,-98.575,False
+TXDC-0096,CYRUSONE SAT WESTOVER HILLS,icis_air+tabs+tceq_title_v,6,48029,San Antonio,29.4726,-98.6723,True
+TXDC-0097,TESORO DATA CENTER REMODEL,tabs,1,48187,,29.5987,-98.2828,False
+TXDC-0098,VALERO HQ DATA CENTER CRAHU REPLACEMENT,tabs,2,48029,San Antonio,29.5894,-98.6078,False
+TXDC-0099,STRATITSPHERE POD C BUILDOUT,tabs,1,48201,Houston-Galveston-Brazoria,29.793,-95.7467,False
+TXDC-0100,GHC 9-1-1 DATA CENTER,tabs,1,48471,,30.7908,-95.6841,False
+TXDC-0101,TCU WORTH HILLS DATA CENTER,tabs,1,,,,,False
+TXDC-0102,RICE UNIVERSITY CHILLER ADDITION,tabs,1,48201,Houston-Galveston-Brazoria,29.6566,-95.4422,False
+TXDC-0103,AT&T IDC INTERIOR FACELIFT,tabs,1,48085,Dallas-Fort Worth,33.0945,-96.6833,False
+TXDC-0104,ORACLE WAREHOUSE EXPANSION,tabs,1,48453,,30.3831,-97.6858,False
+TXDC-0105,ANB DATA CENTER- 2014 RENOVATIONS,tabs,2,48375,,35.2093,-101.8367,False
+TXDC-0106,APACHE DATA CENTER,tabs,1,,,,,False
+TXDC-0107,WIRELINE NETWORK DATA CENTER BUILDOUT,tabs,1,48439,Dallas-Fort Worth,32.7576,-97.044,False
+TXDC-0108,DATA CENTER INC.,tabs,1,48113,Dallas-Fort Worth,32.9642,-96.8222,False
+TXDC-0109,JOINT 911 EMERG. COMM.& INFOR.DATA CTR,tabs,1,48201,Houston-Galveston-Brazoria,29.8201,-94.9678,False
+TXDC-0110,POWERED BASE BLDG.& TKF UNDERGROUND,tabs,1,48113,Dallas-Fort Worth,32.9643,-96.7106,False
+TXDC-0111,ECTOR COUNTY ISD DATA CENTER REMODEL,tabs,1,48135,,31.8506,-102.3726,False
+TXDC-0112,TENARIS BAY CITY - BUILDING DC,tabs,1,48321,,29.0059,-95.9028,False
+TXDC-0113,SMU DATA CENTER GENERATOR,tabs,1,48113,Dallas-Fort Worth,32.8342,-96.7804,False
+TXDC-0114,ALTERNATE DATA CENTER,tabs,1,,,,,False
+TXDC-0115,RENOVATION FOR MEDSTAR DATA CENTER,tabs,1,48439,Dallas-Fort Worth,32.7087,-97.3223,False
+TXDC-0116,SWIFT ENERGY DATA CENTER RELOCATION,tabs,1,48201,Houston-Galveston-Brazoria,29.9483,-95.4069,False
+TXDC-0117,PARTS 360 DATA CENTER RENOVATION,tabs,2,,,,,False
+TXDC-0118,DRIPPING SPRINGS ISD | HS DATA CENTER AD,tabs,1,48209,,30.1937,-98.1005,False
+TXDC-0119,DNV GL DATA CENTER EXPANSION,tabs,1,48201,Houston-Galveston-Brazoria,29.7922,-95.7611,False
+TXDC-0120,VERIZON WIRELESS RESTROOM EXPANSION,tabs,2,48439,Dallas-Fort Worth,32.9705,-97.1568,False
+TXDC-0121,SKYBOX - DATA HALL 3,tabs,3,48201,Houston-Galveston-Brazoria,29.8021,-95.7541,False
+TXDC-0122,CFISD ISC DATA CENTER REMODEL,tabs,1,48201,Houston-Galveston-Brazoria,29.9207,-95.5846,False
+TXDC-0123,HILL COUNTRY TELEPHONE COOP-DATA CENTER,tabs,1,48265,,30.0758,-99.2375,False
+TXDC-0124,VIAWEST SHILOH DATA CENTER,tabs,1,48085,Dallas-Fort Worth,33.009,-96.6652,False
+TXDC-0125,DPS DATA CENTER,tabs,1,48453,,30.3269,-97.7257,False
+TXDC-0126,BAB BUILDING DATA CENTER MODIFICATIONS,tabs,1,48201,Houston-Galveston-Brazoria,29.5911,-95.1017,False
+TXDC-0127,NEW DATA CENTER,tabs,1,,,,,False
+TXDC-0128,FORECPOINT- DATA CENTER,tabs,1,48453,,30.3997,-97.7344,False
+TXDC-0129,CARRIER-1 DATA CENTER EXPANSION,tabs,3,48113,Dallas-Fort Worth,32.8372,-96.8804,False
+TXDC-0130,CITY NTIONAL BANK DATA CENTER,tabs,1,48223,,33.1336,-95.6154,False
+TXDC-0131,DEL VALLE ISD DATA CENTER EXPANSION,tabs,1,48453,,30.1782,-97.6152,False
+TXDC-0132,TRG DATACENTER,tabs,3,48201,Houston-Galveston-Brazoria,30.066,-95.4557,False
+TXDC-0133,GCCISD | NEW DATA CENTER,tabs,1,48201,Houston-Galveston-Brazoria,29.7898,-94.964,False
+TXDC-0134,SHC DATA CENTER REVISIONS,tabs,1,48453,,30.3435,-97.6692,False
+TXDC-0135,FIBERNET DATA CENTER,tabs,1,48201,Houston-Galveston-Brazoria,29.613,-95.4916,False
+TXDC-0136,ARDC RESTROOM ADA/TAS RENOVATIONS,tabs,2,48439,Dallas-Fort Worth,32.7787,-97.2131,False
+TXDC-0137,VCHNGE DATA CENTER RENOVATION,tabs,1,,,,,False
+TXDC-0138,SDC DFW VI,tabs,1,,,,,False
+TXDC-0139,QTS DFW-DATA CENTER 2,tabs+tceq_title_v,5,48113,Dallas-Fort Worth,32.8956,-96.9809,False
+TXDC-0140,CITI SOUTHWEST DATA CENTER KIOSK MODS,tabs,2,48121,Dallas-Fort Worth,33.0079,-97.243,False
+TXDC-0141,SC-III DATA CENTER,tabs,1,48029,San Antonio,29.5855,-98.5714,False
+TXDC-0142,INTERNAP SECURITY FENCING RENOVATION,tabs+tceq_psei,4,48085,Dallas-Fort Worth,33.0146,-96.7662,False
+TXDC-0143,PROJECT EAGLE,tabs,4,48085,Dallas-Fort Worth,33.0098,-96.6784,False
+TXDC-0144,CYRUSONE ALLEN CLOUDCENTER,tabs,1,,,,,True
+TXDC-0145,DFW II A,tabs,1,,,,,False
+TXDC-0146,EMPIRE CENTRAL DATA CENTER,tabs,2,48113,Dallas-Fort Worth,32.8229,-96.8736,False
+TXDC-0147,CYRUSONE AUSTIN,tabs,1,,,,,True
+TXDC-0148,ELLIOTT ELECTRIC DATA CENTER,tabs,1,48347,,31.6523,-94.6742,False
+TXDC-0149,EDGECORE DATA CENTERS - COLD SHELL,tabs,1,48085,Dallas-Fort Worth,32.9886,-96.6617,False
+TXDC-0150,COMAL ISD DATA CENTER RELOCATION,tabs,1,48091,,29.6872,-98.1317,False
+TXDC-0151,EX WEST GREEN DATA CENTER,tabs,4,,,,,False
+TXDC-0152,DELL PC-1 DATA CENTER REMODEL,tabs,1,48453,,30.3397,-97.6845,False
+TXDC-0153,SHARKA DATA CENTER,icis_air+tabs+tceq_psei+tceq_title_v,9,48139,Dallas-Fort Worth,32.4486,-97.0575,False
+TXDC-0154,COMPASS DATACENTER,tabs,1,,,,,False
+TXDC-0155,PROJECT LONESTAR PHASE 2,tabs,3,48439,Dallas-Fort Worth,32.9814,-97.2627,False
+TXDC-0156,RICHARDSON DATA CENTER,tabs,1,,,,,False
+TXDC-0157,3rd Floor VA Data Center,tabs,1,48439,Dallas-Fort Worth,32.7615,-97.0706,False
+TXDC-0158,Digital Realty Suite 160,tabs,3,,,,,False
+TXDC-0159,10th Floor Renovation To Colocation Data Center,tabs,2,48113,Dallas-Fort Worth,32.7869,-96.794,False
+TXDC-0160,Evoque Data Center Solutions,tabs,1,48113,Dallas-Fort Worth,32.8594,-96.9297,False
+TXDC-0161,INMAR Data Center Addition,tabs,1,,,,,False
+TXDC-0162,Cyrusone - SAT TRP USAA,tabs,2,,,,,True
+TXDC-0163,Spear Street Capital Data Center Decomissioning 10000 Energy Drive,tabs,1,48201,Houston-Galveston-Brazoria,30.0974,-95.4382,False
+TXDC-0164,FSCU - Data Center,tabs,1,48201,Houston-Galveston-Brazoria,29.7868,-95.668,False
+TXDC-0165,"Lonza Biologics, Inc - Data Center (Build-Out) - PL1",tabs,2,48201,Houston-Galveston-Brazoria,29.5888,-95.4004,False
+TXDC-0166,FHLB - DATA CENTER/LEASE CONVERSION,tabs,1,48113,Dallas-Fort Worth,32.9239,-97.0167,False
+TXDC-0167,BBT Midland Data Center,tabs,1,48329,,31.9316,-102.2144,False
+TXDC-0168,BCS Data Center Operations,tabs,2,48113,Dallas-Fort Worth,32.9591,-96.8215,False
+TXDC-0169,"Compass Datacenters DFW III-I, LLC",tabs+tceq_title_v,1,48139,Dallas-Fort Worth,32.5382,-96.8053,False
+TXDC-0170,Databank DFW 3 Data Hall #3,tabs,2,48085,Dallas-Fort Worth,33.0852,-96.8124,False
+TXDC-0171,FTW4 Data Center,icis_air+tabs+tceq_psei,3,,,32.9853,-97.2597,False
+TXDC-0172,Cyrusone SAT V-Level 02 Fit-out,icis_air+tabs+tceq_title_v,5,48029,San Antonio,29.4169,-98.7887,True
+TXDC-0173,PEC Control and Data Center,tabs,1,,,,,False
+TXDC-0174,Alcon Data Center TI,tabs,1,48439,Dallas-Fort Worth,32.6519,-97.3208,False
+TXDC-0175,Arlington Data Center,tabs,1,48439,Dallas-Fort Worth,32.7604,-97.0901,False
+TXDC-0176,Compass Datacenter,tabs,1,48113,Dallas-Fort Worth,32.9443,-96.823,False
+TXDC-0177,CyrusOne Houston West 3 Data Hall Fitout-Project durden,tabs,3,48201,Houston-Galveston-Brazoria,29.8411,-95.5632,True
+TXDC-0178,Core Scientific Denton Data Center South Parcel Tech Building,tabs,4,,,,,False
+TXDC-0179,DFW 07 - Phase 3,tabs+tceq_psei,6,48113,Dallas-Fort Worth,32.9827,-96.6568,False
+TXDC-0180,DPN Data Center,tabs,1,48125,,33.7806,-100.8671,False
+TXDC-0181,Temple Data Center,tabs,1,48027,,31.0558,-97.2973,False
+TXDC-0182,#21244 - New Data Center,tabs,1,48029,San Antonio,29.5181,-98.5226,False
+TXDC-0183,SSFCU 306 Data Center,tabs,1,48091,,29.7264,-98.0756,False
+TXDC-0184,McAllen Data Center,tabs,1,,,,,False
+TXDC-0185,Temple Data Center NCB,tabs,2,,,,,False
+TXDC-0186,SAT15,tabs,1,,,,,False
+TXDC-0187,Skybox-Austin 1-Data Center Upfit,tabs,1,,,,,False
+TXDC-0188,Vallies ELT-1,tabs,1,,,,,False
+TXDC-0189,Ezell Drive Campus,tabs,1,,,,,False
+TXDC-0190,SH 249 Retail Development,tabs,1,48201,Houston-Galveston-Brazoria,29.9234,-95.4989,False
+TXDC-0191,Element Critical,tabs,1,,,,,False
+TXDC-0192,GTDC Battery Room Buildout,tabs,1,,,,,False
+TXDC-0193,NTT GDCA-PDC TX3,tabs,1,48453,,30.2644,-97.748,False
+TXDC-0194,Bastrop Project,tabs,1,48021,,30.2248,-97.4658,False
+TXDC-0195,SAT40,tabs,1,,,,,False
+TXDC-0196,Saxet Energy Park,tabs,3,48355,,27.8021,-97.5721,False
+TXDC-0197,American Tower Data Center,tabs,1,,,,,False
+TXDC-0198,Kroozin at SH-249 (data center),tabs,1,48201,Houston-Galveston-Brazoria,29.7215,-95.5379,False
+TXDC-0199,SAT 80 - Package 1,tabs,2,,,,,False
+TXDC-0200,Main Lobby & Office Upgrades RTX,tabs,2,48085,Dallas-Fort Worth,32.9872,-96.6562,False
+TXDC-0201,Edged DFW Data Center,tabs,3,48113,Dallas-Fort Worth,32.8175,-96.9169,False
+TXDC-0202,Cyrusne DFW4 | Shell & Upfit,tabs,1,,,,,True
+TXDC-0203,06-23 Smith County IT Data Center Improvements,tabs,1,48423,,32.3518,-95.2995,False
+TXDC-0204,CyrusOne SAT 8 & 9,tabs,1,48029,San Antonio,29.4202,-98.7923,True
+TXDC-0205,Vantage Data Centers TX21 Core and Shell +16MW Fit-Out,icis_air+tabs+tceq_title_v,4,48029,San Antonio,29.483,-98.7004,False
+TXDC-0206,New Data Center Project,tabs,1,48245,,29.869,-93.9389,False
+TXDC-0207,Evoque Data Center Pavement Repair,tabs,1,,,,,False
+TXDC-0208,Danik Data Center,tabs,1,48113,Dallas-Fort Worth,32.715,-96.755,False
+TXDC-0209,CyrusOne DFW6 - Phase 1,tabs,4,48113,Dallas-Fort Worth,32.9854,-96.6952,True
+TXDC-0210,Centersquare Data Hall Buildout,tabs,1,,,,,False
+TXDC-0211,SAT 23 Data Hall 1 Fit Out,tabs,5,48029,San Antonio,29.4482,-98.7128,False
+TXDC-0212,SAT82 Data Center,tabs,1,,,,,False
+TXDC-0213,Iris - Childress Data Center,tabs,2,,,,,False
+TXDC-0214,Data Center Showroom Building,tabs,1,,,,,False
+TXDC-0215,Oppidan 5MW Data Center,tabs,1,48141,,31.6812,-106.2925,False
+TXDC-0216,Willis Data Center,tabs,1,48339,Houston-Galveston-Brazoria,30.4186,-95.4779,False
+TXDC-0217,"San Angelo ISD Data Center Relocation, Electrical Repairs, Building Demolition, and Asbestos Abatem",tabs,1,48451,,31.4621,-100.4825,False
+TXDC-0218,Black Pearl Data Center,tabs,1,,,,,False
+TXDC-0219,CyrusOne DFW10 | Shell & Upfit,tabs,2,,,,,True
+TXDC-0220,"Core Scientific - Denton, TX",tabs,1,,,,,False
+TXDC-0221,VERIZON - CHILLER REPLACEMENT & CONTROLS UPGRADE,tabs,1,48303,,33.544,-101.8378,False
+TXDC-0222,Polk Admin Building Interior Renovation,tabs,1,48201,Houston-Galveston-Brazoria,29.7327,-95.3154,False
+TXDC-0223,SAT93,tabs,2,,,,,False
+TXDC-0224,TWC MOPAC DATA CENTER,tabs,1,48453,,30.4152,-97.7069,False
+TXDC-0225,SAT89/90 Data Center,tabs,1,48325,,29.3555,-98.8587,False
+TXDC-0226,AREP Powerhouse Las Colinas,tabs,1,48113,Dallas-Fort Worth,32.8857,-96.9343,False
+TXDC-0227,CoreWeave Plano,tabs,2,48085,Dallas-Fort Worth,33.007,-96.6696,False
+TXDC-0228,5MW Temple Data Center,tabs,2,48027,,31.1259,-97.3599,False
+TXDC-0229,CyrusOne DFW11 | Shell & Upfit,tabs,6,,,,,True
+TXDC-0230,TAMU West Campus Data Center - 2B,tabs,1,,,,,False
+TXDC-0231,Data Center THM1A,tabs,2,,,,,False
+TXDC-0232,Education Building - Data Center,tabs,1,48141,,31.771,-106.5037,False
+TXDC-0233,T-Mobile McAllen Data Center Ph2,tabs,1,48215,,26.2193,-98.2021,False
+TXDC-0234,Datacenter Office Remodel Phase I,tabs,1,48113,Dallas-Fort Worth,32.8065,-96.8652,False
+TXDC-0235,CyrusOne DFW7 | Tenant Fit Out,tabs,1,,,,,True
+TXDC-0236,VANTAGE DATA CENTER (TX12),tabs,1,,,,,False
+TXDC-0237,Stream Data Centers - DFWC1,tabs,1,,,,,False
+TXDC-0238,HH BT Data Center,tabs,1,48201,Houston-Galveston-Brazoria,29.7126,-95.3938,False
+TXDC-0239,GM Financial Data Center Power Upgrades,tabs,1,48439,Dallas-Fort Worth,32.6816,-97.0971,False
+TXDC-0240,QTS Data Centers Floor 7 Interior Improvements,tabs,2,,,,,False
+TXDC-0241,Temple Data Center,tabs,1,,,,,False
+TXDC-0242,Microsoft SAT82 Data Center,tabs,1,,,,,False
+TXDC-0243,Microsoft SN1 X-ARCHIVE,icis_air+tabs+tceq_title_v,2,48029,San Antonio,29.4783,-98.6945,False
+TXDC-0244,JC Kellam 7th Floor Data Center,tabs,1,48209,,29.8865,-97.9365,False
+TXDC-0245,Project Pumpkin 2A,tabs,1,,,,,False
+TXDC-0246,Wuliger Way Data Center,tabs,1,48439,Dallas-Fort Worth,32.8489,-97.2456,False
+TXDC-0247,Project Pumpkin 1A,tabs,1,,,,,False
+TXDC-0248,Project Pumpkin 3A,tabs,1,,,,,False
+TXDC-0249,AREP Power House Grand Prairie,tabs,1,48139,Dallas-Fort Worth,32.4793,-97.0566,False
+TXDC-0250,Hutto Data Center Building - 3,tabs,1,48491,,30.5449,-97.5263,False
+TXDC-0251,Stream Data Centers,tabs,1,48113,Dallas-Fort Worth,32.787,-96.7992,False
+TXDC-0252,FREEBIRD DATA CENTER PHASE 1,tabs,1,,,,,False
+TXDC-0253,CyrusOne DFW8 TFO,tabs,1,,,,,True
+TXDC-0254,Project Ditto,tabs,1,48349,,31.9645,-96.5112,False
+TXDC-0255,BT Gateway Data Center,tabs,1,48231,,33.0141,-96.292,False
+TXDC-0256,PROJECT EAGLE - BUILDING A,tabs,2,,,,,False
+TXDC-0257,PROJECT EAGLE - BUILDING B,tabs,1,,,,,False
+TXDC-0258,PROJECT EAGLE - BUILDING C,tabs,1,,,,,False
+TXDC-0259,SAT14A,tabs,1,48325,,29.349,-98.9524,True
+TXDC-0260,CONFIDENTIAL DATA CENTER,tabs,1,48153,,34.0641,-101.1855,False
+TXDC-0261,PECOS COUNTY DATA CENTER,tabs,5,,,,,False
+TXDC-0262,Colovore Hutto,tabs,1,,,,,False
+TXDC-0263,DATACENTERHAWK,tabs,1,48113,Dallas-Fort Worth,32.9496,-96.8037,False
+TXDC-0264,First Community Tower - Level 15 Data Center,tabs,1,,,,,False
+TXDC-0265,Beacon Point Data Center Project,tabs,1,,,,,False
+TXDC-0266,Colovore Alliance,tabs,1,48121,Dallas-Fort Worth,32.9972,-97.3,False
+TXDC-0267,CyrusOne DFW8 Fit Out,tabs,1,,,,,True
+TXDC-0268,DAL130 - Data Center,tabs,4,,,,,False
+TXDC-0269,EG AI RICE CAMPUS DATA CENTER,tabs,1,48349,,32.2578,-96.5043,False
+TXDC-0270,Compass Datacenters - DFWIII-III - Building 8 - Interior / Tenant Fit Out,tabs,1,,,,,False
+TXDC-0271,Compass Datacenters - DFWIII-III - Building 9 - Interior / Tenant Fit Out,tabs,1,,,,,False
+TXDC-0272,Compass Datacenters - DFWIII-III - Building 10 - Interior / Tenant Fit Out,tabs,1,,,,,False
+TXDC-0273,UTHealth Houston UCT Data Center UPS Room,tabs,1,48201,Houston-Galveston-Brazoria,29.7036,-95.4029,False
+TXDC-0274,Pole D 6 MW electrical service and standby power,tabs,1,48157,Houston-Galveston-Brazoria,29.6383,-95.5979,False
+TXDC-0275,Texas Instruments Enterprise Data Center EDC-1,tabs,1,,,,,False
+TXDC-0276,EL PASO DATA CENTER,tabs,1,,,,,False
+TXDC-0277,Buildings 3 and 5,tabs,1,,,,,False
+TXDC-0278,RACKSPACE HOSTING,icis_air+tceq_psei,2,48439,Dallas-Fort Worth,32.9304,-97.1046,False
+TXDC-0279,PLANO DATA CENTER,tceq_psei,1,,,33.0061,-96.6914,False
+TXDC-0280,RAFTER 138KV SUBSTATION,tceq_psei,1,,,29.4164,-98.8058,False
+TXDC-0281,LONGHORN DATA CENTER,icis_air,1,48441,,32.5095,-99.7747,False
+TXDC-0282,LUFKIN PAPER MILL,icis_air,1,48005,,31.3564,-94.6832,False
+TXDC-0283,ALAMO MISSION,icis_air,1,48139,Dallas-Fort Worth,32.5319,-96.8671,False
+TXDC-0284,Alamo Mission,tceq_title_v,1,,,,,False
+TXDC-0285,Longhorn Data Center,tceq_title_v,1,,,,,False
+TXDC-0286,Microsoft SAT15 SAT16 SAT17,tceq_title_v,1,,,,,False
+TXDC-0287,Microsoft SAT Campus - SAT09-13 40 46,tceq_title_v,1,,,29.4169,-98.8016,False
+TXDC-0288,Alliance Site,tceq_title_v,1,,,,,False

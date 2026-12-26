@@ -107,7 +107,8 @@ def main() -> None:
         episodes=("episode", "size"),
         hours_below_watch=("minutes_below_watch", lambda s: s.sum() / 60),
         hours_below_eea1=("minutes_below_eea1", lambda s: s.sum() / 60),
-        implied_eea=("implied_level", lambda s: int((s >= 1).sum())),
+        episodes_reaching_eea=("implied_level", lambda s: int((s >= 1).sum())),
+        deepest_implied_eea=("implied_level", "max"),
     )
     summary.to_csv(OUT / "annual_summary.csv")
 

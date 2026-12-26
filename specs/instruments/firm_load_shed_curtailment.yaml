@@ -1,0 +1,14 @@
+id: firm_load_shed_curtailment
+name: Curtailment of new transmission-voltage loads during firm load shed
+legal_basis: PURA §39.170(a)
+register: [LL-39]
+status: in force for loads interconnected after 31 December 2025
+trigger: firm load shed (EEA3)
+notice: none beyond the load-shed instruction
+duration: the load-shed period
+metered_quantity: grid withdrawal at the customer's meter
+counterparty: transmission-voltage customer, through its utility
+compensation: none
+eligible_resources: [tenant_it, cooling, storage, backup_engines]
+emission_constraint: none specific to the instrument
+applies_to: transmission-voltage loads interconnected after 31 December 2025, except critical loads

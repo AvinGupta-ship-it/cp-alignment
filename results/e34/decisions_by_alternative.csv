@@ -1,0 +1,9 @@
+alternative,H12a,H12b,H15 EASIUR,H15 InMAP-ISRM,H15 EPA-BPT-ICE
+primary,supported,models disagree,supported,supported,not supported
+stack_height,supported,models disagree,supported,supported,not supported
+epa_low,supported,models disagree,supported,supported,not supported
+epa_high,supported,models disagree,supported,supported,not supported
+common_vsl,supported,models disagree,supported,supported,not supported
+all_ap42,supported,models disagree,supported,supported,not supported
+all_tier2,supported,models disagree,supported,supported,not supported
+target_2500,supported,models disagree,supported,supported,not supported

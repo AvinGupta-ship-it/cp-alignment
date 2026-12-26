@@ -1,0 +1,14 @@
+id: ercot_12cp_charge
+name: 12CP transmission charge
+legal_basis: 16 TAC §§25.192-25.193 (Project No. 58000)
+register: [LL-15, LL-21]
+status: adopted 17 December 2026
+trigger: price on demand in the twelve monthly 30-minute system peaks
+notice: none (peaks known after the fact)
+duration: each 30-minute coincident peak
+metered_quantity: withdrawal in the coincident-peak interval
+counterparty: transmission customer (load-serving entity or direct customer)
+compensation: avoided transmission charge
+eligible_resources: [tenant_it, cooling, storage, host_generator]
+emission_constraint: emergency engines may not be used for peak shaving (40 CFR 63.6640(f))
+applies_to: loads billed on coincident-peak demand

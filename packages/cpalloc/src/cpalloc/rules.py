@@ -76,8 +76,21 @@ class IntervalSpec(_Frozen):
 
 
 class PeakSelection(_Frozen):
+    """Which windows set the determinant.
+
+    ``scope: month`` (the ERCOT form) takes ``peaks_per_month`` windows in each listed month.
+    ``scope: period`` takes the ``peaks_per_period`` highest windows over all listed months, as in
+    PJM's summer five coincident peaks; ``one_per_local_day`` keeps at most one window per local
+    calendar day (a daily-peak rule), and ``day_filter`` restricts candidates to weekdays or to
+    weekdays that are not NERC (or federal) holidays.
+    """
+
     months: list[int]
+    scope: Literal["month", "period"] = "month"
     peaks_per_month: int = Field(default=1, ge=1)
+    peaks_per_period: int | None = Field(default=None, ge=1)
+    one_per_local_day: bool = False
+    day_filter: Sourced | None = None
     quantity: str
     exclusions: list[str] = []
     measurement_basis: Sourced
@@ -97,6 +110,14 @@ class PeakSelection(_Frozen):
             "exclude",
         ):
             raise ValueError(f"unsupported straddle rule {self.straddle_rule.value!r}")
+        if (self.scope == "period") != (self.peaks_per_period is not None):
+            raise ValueError("peaks_per_period is required with scope: period and only then")
+        if self.day_filter is not None and self.day_filter.value not in (
+            "weekdays",
+            "nerc_non_holiday_weekdays",
+            "federal_non_holiday_weekdays",
+        ):
+            raise ValueError(f"unsupported day filter {self.day_filter.value!r}")
         return self
 
 
@@ -130,12 +151,16 @@ class CoincidentPeakRule(_Frozen):
     peak_selection: PeakSelection
     determinant: DeterminantSpec
     adjustments: dict[str, Any] = {}
-    rate: RateSpec
+    rate: RateSpec | None = None
     interpretations: list[str] = []
 
     @property
     def n_peaks(self) -> int:
-        return len(self.peak_selection.months) * self.peak_selection.peaks_per_month
+        ps = self.peak_selection
+        if ps.scope == "period":
+            assert ps.peaks_per_period is not None
+            return ps.peaks_per_period
+        return len(ps.months) * ps.peaks_per_month
 
     @property
     def straddle(self) -> str:

@@ -1,0 +1,77 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage{mathpazo}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=3pt}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={When the grid calls on data center backup},pdfauthor={Avin Gupta}}
+\input{../generated/values_txdc.tex}
+\newcommand{\pct}{\,\%}
+\pagestyle{empty}
+
+\begin{document}
+\begin{center}
+{\large\bfseries When the Texas grid calls on data center backup: what responds, what it buys,
+and what it costs}\\[3pt]
+Avin Gupta \quad\textbullet\quad December 2026 \quad\textbullet\quad Research brief; model-based
+results from public records
+\end{center}
+
+\paragraph{The instruments.} Senate Bill~6 (2025) lets ERCOT, after it has deployed all market
+services, direct new large loads that hold backup able to serve half their demand to run it or
+curtail. A federal emergency order during Winter Storm Fern (January~2026) let ERCOT direct
+customer backup generators beyond their permit limits. New transmission-voltage loads must be
+curtailable during firm load shed, and co-located loads net-metered with existing generators
+are curtailable under their approvals. None of the state instruments pays. ERCOT reports that no
+large load yet meets the SB~6 backup criteria. Federal engine rules bar emergency engines from
+peak shaving and non-emergency demand response.
+
+\paragraph{What responds.} In a colocation data center the party that receives an instruction
+controls cooling, batteries and engines but not the tenants' computing. In public-record
+models of nine campuses, stored energy and cooling cover instructions of minutes, and engines
+supply most of any instruction lasting more than about two hours.
+
+\paragraph{What it buys.} Reserve shortages (physical responsive capability below 3,000~MW)
+fell from \V{hoursWatch2016} hours in 2016 to \V{hoursWatch2023} in 2023. February~2021 is the
+one event in the record where backup could have offset firm load shed at scale: the directives
+totaled \V{uriShedTWh}~TWh, and a 20~GW backup fleet with typical fuel storage could have
+offset about \V{uriAvoided20Share}\pct{} of it.
+
+\paragraph{What it costs.} Health damages from Tier~2 diesel generation in Texas are
+\$\V{dmgEasiurMed} to \$\V{dmgEpaMed} per MWh (medians across three air-quality models, 2024
+dollars). That is at most \V{hTwelveAMaxRatio} of the value of lost load when generation
+prevents rotating outages, but more than the real-time price in most hours of reserve shortage
+short of an EEA2 under two of the three models. Modeled 1-hour NO$_2$ from a 68-engine campus
+running together exceeds the federal standard beyond a 75~m property line in
+\V{aerDfwPrimary75}\pct{} (Dallas--Fort Worth weather) and \V{aerSatPrimary75}\pct{} (San
+Antonio) of shortage hours, before background pollution is counted.
+
+\paragraph{Design choices the results inform.}
+\begin{itemize}[leftmargin=*]
+\item \emph{When to call on backup.} The reliability value per MWh exceeds the health cost by a
+wide margin only when deployment prevents firm load shed.
+\item \emph{Which engines to call.} Calling sites in order of damage per MWh, using public damage
+tables, cuts damages for the same megawatts by \V{redInmap2} to \V{redEasiur71}\pct{} in the two
+models that distinguish places; near-field concentrations limit how far this can go at any one
+site.
+\item \emph{What to record.} Federal rules already require hour-meter records of emergency
+operation for some engines; publishing directed deployments with engine identifiers would let
+regulators and the public check these trade-offs after each event.
+\item \emph{What storage buys.} A battery holding a quarter-hour of facility demand cuts the
+engine share of a one-hour instruction from \V{sigmaMedOneHourHalf} to
+\V{sigmaOneHourQuarterBattery} (medians), but at \$\V{batteryCostTen} per engine MWh avoided with
+ten deployment hours a year it costs far more than the damages it avoids unless it is used much
+more often or also earns market revenue.
+\item \emph{Who pays for co-location.} Netting a co-located load against its host generator's
+output under 12CP would move \$\V{shiftGWPosted} to \V{shiftGWNeutral} million a year per
+gigawatt to other customers on the profile of the one public case.
+\end{itemize}
+
+\paragraph{Limits.} All results are model-conditioned and use public records only. They do not
+describe the operations, permit compliance or contracts of any company, and no concentration
+is measured. Data, code and methods: \url{https://github.com/AvinGupta-ship-it/cp-alignment}.
+\end{document}

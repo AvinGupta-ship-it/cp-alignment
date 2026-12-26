@@ -1,0 +1,189 @@
+key,value,source,field
+ablEasiurApH12b,0.498,results/e34/ablations.csv,"h12b_share_damage_gt_price[alternative=all_ap42, model=EASIUR]"
+ablEasiurApRed,87,results/e34/ablations.csv,"h15_median_reduction[alternative=all_ap42, model=EASIUR] x 100"
+ablEasiurStackRed,85,results/e34/ablations.csv,"h15_median_reduction[alternative=stack_height, model=EASIUR] x 100"
+ablInmapApRed,72,results/e34/ablations.csv,"h15_median_reduction[alternative=all_ap42, model=InMAP-ISRM] x 100"
+ablInmapStackRed,70,results/e34/ablations.csv,"h15_median_reduction[alternative=stack_height, model=InMAP-ISRM] x 100"
+ablTargetEpisodes,18,results/e34/ablations.csv,"episodes[alternative=target_2500, model=EASIUR]"
+ablationsRobust,5,results/e34/robustness.csv,count robust
+ablationsTotal,5,results/e34/robustness.csv,rows
+aerCalmDfw,73,results/e28/aermod_calm_missing_by_year.csv,"sum calm_or_missing, DFW"
+aerCalmSat,58,results/e28/aermod_calm_missing_by_year.csv,"sum calm_or_missing, SAT"
+aerDfwHalfLoad150,86,results/e28/aermod_summary.csv,"share_above[config=half_load, site=DFW, fence_m=150.0] x 100"
+aerDfwHalfLoad30,86,results/e28/aermod_summary.csv,"share_above[config=half_load, site=DFW, fence_m=30.0] x 100"
+aerDfwHalfLoad75,86,results/e28/aermod_summary.csv,"share_above[config=half_load, site=DFW, fence_m=75.0] x 100"
+aerDfwPrimary150,86,results/e28/aermod_summary.csv,"share_above[config=primary, site=DFW, fence_m=150.0] x 100"
+aerDfwPrimary30,86,results/e28/aermod_summary.csv,"share_above[config=primary, site=DFW, fence_m=30.0] x 100"
+aerDfwPrimary75,86,results/e28/aermod_summary.csv,"share_above[config=primary, site=DFW, fence_m=75.0] x 100"
+aerDfwStack6M150,86,results/e28/aermod_summary.csv,"share_above[config=stack_6m, site=DFW, fence_m=150.0] x 100"
+aerDfwStack6M30,86,results/e28/aermod_summary.csv,"share_above[config=stack_6m, site=DFW, fence_m=30.0] x 100"
+aerDfwStack6M75,86,results/e28/aermod_summary.csv,"share_above[config=stack_6m, site=DFW, fence_m=75.0] x 100"
+aerDfwUrban150,86,results/e28/aermod_summary.csv,"share_above[config=urban, site=DFW, fence_m=150.0] x 100"
+aerDfwUrban30,86,results/e28/aermod_summary.csv,"share_above[config=urban, site=DFW, fence_m=30.0] x 100"
+aerDfwUrban75,86,results/e28/aermod_summary.csv,"share_above[config=urban, site=DFW, fence_m=75.0] x 100"
+aerHoursDfw,"1,344",results/e28/aermod_summary.csv,"event_hours[config=primary, site=DFW, fence_m=75.0]"
+aerHoursSat,"1,344",results/e28/aermod_summary.csv,"event_hours[config=primary, site=SAT, fence_m=75.0]"
+aerMedianDfw75,"2,581",results/e28/aermod_ring_quantiles.csv,"median_ug_m3[config=primary, site=DFW, ring_m=75.0]"
+aerMedianSat75,"2,530",results/e28/aermod_ring_quantiles.csv,"median_ug_m3[config=primary, site=SAT, ring_m=75.0]"
+aerModelableDfw,91,results/e28/aermod_share_modelable_hours.csv,"share_above_modelable[config=primary, site=DFW, fence_m=75.0] x 100"
+aerModelableSat,87,results/e28/aermod_share_modelable_hours.csv,"share_above_modelable[config=primary, site=SAT, fence_m=75.0] x 100"
+aerRingDfw1000,43,results/e28/aermod_ring_quantiles.csv,"share_above[config=primary, site=DFW, ring_m=1000.0] x 100"
+aerRingDfw300,86,results/e28/aermod_ring_quantiles.csv,"share_above[config=primary, site=DFW, ring_m=300.0] x 100"
+aerRingDfw600,83,results/e28/aermod_ring_quantiles.csv,"share_above[config=primary, site=DFW, ring_m=600.0] x 100"
+aerRingSat1000,39,results/e28/aermod_ring_quantiles.csv,"share_above[config=primary, site=SAT, ring_m=1000.0] x 100"
+aerRingSat300,83,results/e28/aermod_ring_quantiles.csv,"share_above[config=primary, site=SAT, ring_m=300.0] x 100"
+aerRingSat600,81,results/e28/aermod_ring_quantiles.csv,"share_above[config=primary, site=SAT, ring_m=600.0] x 100"
+aerSatHalfLoad150,84,results/e28/aermod_summary.csv,"share_above[config=half_load, site=SAT, fence_m=150.0] x 100"
+aerSatHalfLoad30,84,results/e28/aermod_summary.csv,"share_above[config=half_load, site=SAT, fence_m=30.0] x 100"
+aerSatHalfLoad75,84,results/e28/aermod_summary.csv,"share_above[config=half_load, site=SAT, fence_m=75.0] x 100"
+aerSatPrimary150,83,results/e28/aermod_summary.csv,"share_above[config=primary, site=SAT, fence_m=150.0] x 100"
+aerSatPrimary30,83,results/e28/aermod_summary.csv,"share_above[config=primary, site=SAT, fence_m=30.0] x 100"
+aerSatPrimary75,83,results/e28/aermod_summary.csv,"share_above[config=primary, site=SAT, fence_m=75.0] x 100"
+aerSatStack6M150,84,results/e28/aermod_summary.csv,"share_above[config=stack_6m, site=SAT, fence_m=150.0] x 100"
+aerSatStack6M30,84,results/e28/aermod_summary.csv,"share_above[config=stack_6m, site=SAT, fence_m=30.0] x 100"
+aerSatStack6M75,84,results/e28/aermod_summary.csv,"share_above[config=stack_6m, site=SAT, fence_m=75.0] x 100"
+aerSatUrban150,83,results/e28/aermod_summary.csv,"share_above[config=urban, site=SAT, fence_m=150.0] x 100"
+aerSatUrban30,83,results/e28/aermod_summary.csv,"share_above[config=urban, site=SAT, fence_m=30.0] x 100"
+aerSatUrban75,83,results/e28/aermod_summary.csv,"share_above[config=urban, site=SAT, fence_m=75.0] x 100"
+batteryCapex,334,results/e33/summary.csv,capex_usd_per_kwh_2024
+batteryCostMax,268,results/e33/battery_cost_per_avoided_engine_mwh.csv,"gross_cost_usd_per_avoided_engine_mwh[battery_h=0.25, deployment_h_per_year=160.0]"
+batteryCostTen,"4,289",results/e33/battery_cost_per_avoided_engine_mwh.csv,"gross_cost_usd_per_avoided_engine_mwh[battery_h=0.25, deployment_h_per_year=10.0]"
+censusFacilities,283,results/e20/census_v0_summary.csv,facilities
+censusGeocodeAttempted,495,results/e20/census_v0_summary.csv,records_geocode_attempted
+censusGeocoded,380,results/e20/census_v0_summary.csv,records_geocoded_match
+censusLocated,203,results/e20/census_v0_summary.csv,facilities_located
+censusOzoneSerious,144,results/e20/census_v0_summary.csv,facilities_in_ozone_serious_areas
+censusRecords,502,results/e20/census_v0_summary.csv,records
+censusVOneLocated,204,results/e20/census_v1_facilities.csv,lat notna
+censusVOneRecords,507,results/e20/census_v1_facilities.csv,sum records
+dmgEasiurHi,124,results/e27/damages_per_mwh_summary.csv,"95%[model=EASIUR, valuation=native]"
+dmgEasiurLo,31,results/e27/damages_per_mwh_summary.csv,"5%[model=EASIUR, valuation=native]"
+dmgEasiurMed,98,results/e27/damages_per_mwh_summary.csv,"50%[model=EASIUR, valuation=native]"
+dmgEpaHi,439,results/e27/damages_per_mwh_summary.csv,"95%[model=EPA-BPT-ICE, valuation=native]"
+dmgEpaLo,439,results/e27/damages_per_mwh_summary.csv,"5%[model=EPA-BPT-ICE, valuation=native]"
+dmgEpaMed,439,results/e27/damages_per_mwh_summary.csv,"50%[model=EPA-BPT-ICE, valuation=native]"
+dmgInmapHi,443,results/e27/damages_per_mwh_summary.csv,"95%[model=InMAP-ISRM, valuation=native]"
+dmgInmapLo,114,results/e27/damages_per_mwh_summary.csv,"5%[model=InMAP-ISRM, valuation=native]"
+dmgInmapMed,308,results/e27/damages_per_mwh_summary.csv,"50%[model=InMAP-ISRM, valuation=native]"
+eThirtySixDecision,not met,results/e36/e36_decision.csv,decision
+eTwentyThreeLinkedHours,2.4,results/e23/implied_runtime.csv,max full_load_hours_upper where linked
+eTwentyThreeMaxMwh,"4,453",results/e23/implied_runtime.csv,max mwh_at_tier2
+eTwentyThreeMaxNox,27.8,results/e23/implied_runtime.csv,max nox_t
+eTwentyThreeRecords,22,results/e23/implied_runtime.csv,rows
+eTwentyThreeSites,7,results/e23/implied_runtime.csv,distinct sites
+episodes,639,results/e25/episodes.csv,rows
+episodesImplied,5,results/e25/episodes.csv,implied_level >= 1
+episodesUnderHour,65,results/e25/episodes.csv,share duration_h < 1 x 100
+ercotFourCp,"88,021",results/e30/inputs.csv,ercot_4cp_2026_mw
+ercotTwelveCp,"76,695",results/e30/inputs.csv,ercot_12cp_2026_mw
+escapeBatteryH,0.25,results/e33/summary.csv,escape_battery_h_sigma1h_lt_0p7_in_90pct
+fAll,86,results/e29/h14_decision.csv,coverage_all_windows x 100
+fNov,3,results/e30/netting_share_by_month.csv,f_m_400mw[11] x 100
+fShoulder,68,results/e29/h14_decision.csv,coverage_shoulder_months x 100
+fSummer,98,results/e29/h14_decision.csv,coverage_summer_months x 100
+fWindows,33,results/e29/h14_decision.csv,windows
+hNineDecision,refuted,results/e21/h9_decision.csv,decision
+hNineFacilities,288,results/e21/h9_decision.csv,facilities_v1
+hNineUnion,0.85,results/e21/h9_decision.csv,union_recall
+hNineUnseen,0.40,results/e21/h9_decision.csv,unseen_fraction
+hNineUnseenHi,0.60,results/e21/h9_decision.csv,unseen_fraction_hi95
+hSixteenDecision,undetermined,results/e32/h16_decision.csv,part2_decision
+hTenDecision,undetermined,results/e22/h10_decision.csv,decision
+hThirteenDecision,supported,results/e28/h13_decision_aermod.csv,decision
+hTwelveABreakEven,"5,540",results/e27/h12a_native.csv,break_even_voll_for_0p1[model=InMAP-ISRM]
+hTwelveAMaxRatio,0.016,results/e27/h12a_native.csv,max_ratio_to_voll[model=InMAP-ISRM]
+hTwelveBEasiur,0.38,results/e27/h12b_native.csv,share_site_intervals_damage_gt_price[model=EASIUR]
+hTwelveBEpa,0.73,results/e27/h12b_native.csv,share_site_intervals_damage_gt_price[model=EPA-BPT-ICE]
+hTwelveBInmap,0.67,results/e27/h12b_native.csv,share_site_intervals_damage_gt_price[model=InMAP-ISRM]
+hoursWatch2016,158,results/e25/annual_summary.csv,hours_below_watch[2016]
+hoursWatch2022,13,results/e25/annual_summary.csv,hours_below_watch[2022]
+hoursWatch2023,1.2,results/e25/annual_summary.csv,hours_below_watch[2023]
+inmapCentroidInside,16,results/e27/validation.csv,published_centroid_inside_share x 100
+inmapCentroidRms,16.8,results/e27/validation.csv,published_centroid_offset_rms_km
+inmapVsl,8.26,results/e27/validation.csv,inmap_implied_vsl_musd_2011
+mseBestHi,729,results/e21/mse_v1.csv,"interval_high, lowest AIC"
+mseBestLo,355,results/e21/mse_v1.csv,"interval_low, lowest AIC"
+mseBestTotal,484,results/e21/mse_v1.csv,"total, lowest AIC"
+mseIndHi,577,results/e21/mse_v1.csv,"interval_high, independence"
+mseIndLo,336,results/e21/mse_v1.csv,"interval_low, independence"
+mseIndTotal,428,results/e21/mse_v1.csv,"total, independence"
+mseObserved,288,results/e21/mse_v1.csv,observed
+pjmDaysMatched,24,results/e36/e36_decision.csv,days_matched
+pjmDaysMatchedFed,25,results/e36/e36_decision.csv,days_matched_federal_calendar
+pjmMwDiff,0.6,results/e36/e36_decision.csv,median_abs_mw_difference_pct
+pjmPeaks,25,results/e36/e36_decision.csv,peaks_published
+pjmPeaksMatched,23,results/e36/e36_decision.csv,peaks_matched
+pjmPeaksMatchedFed,24,results/e36/e36_decision.csv,peaks_matched_federal_calendar
+preEeaIntervals,"6,476",results/e27/h12b_native.csv,intervals[model=EASIUR]
+preEeaPriceMed,84,results/e27/h12b_native.csv,median_price_2024[model=EASIUR]
+rateGWNeutral,1.13,results/e30/cost_shift_by_pipeline.csv,"rate_increase_pct[pipeline_gw=1.0, rate_basis=revenue_neutral_12cp]"
+rateGWPosted,0.98,results/e30/cost_shift_by_pipeline.csv,"rate_increase_pct[pipeline_gw=1.0, rate_basis=posted_2026]"
+rateNeutral,86.68,results/e30/inputs.csv,rate_revenue_neutral_12cp_2026
+rateTenNeutral,12.6,results/e30/cost_shift_by_pipeline.csv,"rate_increase_pct[pipeline_gw=10.0, rate_basis=revenue_neutral_12cp]"
+rateTenPosted,10.8,results/e30/cost_shift_by_pipeline.csv,"rate_increase_pct[pipeline_gw=10.0, rate_basis=posted_2026]"
+recallTabs,0.85,results/e21/recall_v1.csv,recall[source=tabs]
+recallTabsHi,0.98,results/e21/recall_v1.csv,hi95[source=tabs]
+recallTabsLo,0.55,results/e21/recall_v1.csv,lo95[source=tabs]
+recallTitleV,0.15,results/e21/recall_v1.csv,recall[source=tceq_title_v]
+reconApr,+0.15,results/e29/eia923_reconciliation.csv,relative_difference[4] x 100
+reconAug,\textminus{}0.97,results/e29/eia923_reconciliation.csv,relative_difference[8] x 100
+redEasiur2,79,results/e31/h15_decision.csv,"median_reduction[fleet=2GW, model=EASIUR] x 100"
+redEasiur71,88,results/e31/h15_decision.csv,"median_reduction[fleet=71GW, model=EASIUR] x 100"
+redEpa2,16,results/e31/h15_decision.csv,"median_reduction[fleet=2GW, model=EPA-BPT-ICE] x 100"
+redEpa71,16,results/e31/h15_decision.csv,"median_reduction[fleet=71GW, model=EPA-BPT-ICE] x 100"
+redInmap2,71,results/e31/h15_decision.csv,"median_reduction[fleet=2GW, model=InMAP-ISRM] x 100"
+redInmap71,77,results/e31/h15_decision.csv,"median_reduction[fleet=71GW, model=InMAP-ISRM] x 100"
+redTechEasiur,8,results/e31/h15_decision.csv,"median_reduction_cleanest_tech[fleet=71GW, model=EASIUR] x 100"
+redTechEpa,16,results/e31/h15_decision.csv,"median_reduction_cleanest_tech[fleet=71GW, model=EPA-BPT-ICE] x 100"
+redTechInmap,13,results/e31/h15_decision.csv,"median_reduction_cleanest_tech[fleet=71GW, model=InMAP-ISRM] x 100"
+screenMin,"1,908",results/e28/summary.csv,min_max_no2_ug_m3
+sgHoursFourHigh,24,results/e32/selfgen_value_by_v.csv,selfgen_hours_per_mw_yr_4cp[v_usd_per_mwh=1000.0]
+sgHoursFourLow,99,results/e32/selfgen_value_by_v.csv,selfgen_hours_per_mw_yr_4cp[v_usd_per_mwh=100.0]
+sgHoursTwelveHigh,1.6,results/e32/selfgen_value_by_v.csv,selfgen_hours_per_mw_yr_12cp[v_usd_per_mwh=1000.0]
+sgHoursTwelveLow,140,results/e32/selfgen_value_by_v.csv,selfgen_hours_per_mw_yr_12cp[v_usd_per_mwh=100.0]
+sgNoxFourHigh,150,results/e32/selfgen_value_by_v.csv,nox_t_per_gw_yr_4cp[v_usd_per_mwh=1000.0]
+sgNoxFourLow,618,results/e32/selfgen_value_by_v.csv,nox_t_per_gw_yr_4cp[v_usd_per_mwh=100.0]
+sgNoxTwelveHigh,10,results/e32/selfgen_value_by_v.csv,nox_t_per_gw_yr_12cp[v_usd_per_mwh=1000.0]
+sgNoxTwelveLow,875,results/e32/selfgen_value_by_v.csv,nox_t_per_gw_yr_12cp[v_usd_per_mwh=100.0]
+sgRatioHiHigh,0.88,results/e32/selfgen_value_by_v.csv,ratio_hi90[v_usd_per_mwh=1000.0]
+sgRatioHiLow,0.70,results/e32/selfgen_value_by_v.csv,ratio_hi90[v_usd_per_mwh=100.0]
+sgRatioHigh,0.54,results/e32/selfgen_value_by_v.csv,ratio_12_to_4[v_usd_per_mwh=1000.0]
+sgRatioLoHigh,0.00,results/e32/selfgen_value_by_v.csv,ratio_lo90[v_usd_per_mwh=1000.0]
+sgRatioLoLow,0.45,results/e32/selfgen_value_by_v.csv,ratio_lo90[v_usd_per_mwh=100.0]
+sgRatioLow,0.56,results/e32/selfgen_value_by_v.csv,ratio_12_to_4[v_usd_per_mwh=100.0]
+sgValueFourHigh,"1,653",results/e32/selfgen_value_by_v.csv,value_per_mwh_4cp[v_usd_per_mwh=1000.0]
+sgValueFourLow,593,results/e32/selfgen_value_by_v.csv,value_per_mwh_4cp[v_usd_per_mwh=100.0]
+sgValueTwelveHigh,899,results/e32/selfgen_value_by_v.csv,value_per_mwh_12cp[v_usd_per_mwh=1000.0]
+sgValueTwelveLow,331,results/e32/selfgen_value_by_v.csv,value_per_mwh_12cp[v_usd_per_mwh=100.0]
+shift400Neutral,29.7,results/e30/cost_shift_by_pipeline.csv,"cost_shift_musd_per_yr[pipeline_gw=0.4, rate_basis=revenue_neutral_12cp]"
+shift400Posted,25.9,results/e30/cost_shift_by_pipeline.csv,"cost_shift_musd_per_yr[pipeline_gw=0.4, rate_basis=posted_2026]"
+shiftGWNeutral,74.2,results/e30/cost_shift_by_pipeline.csv,"cost_shift_musd_per_yr[pipeline_gw=1.0, rate_basis=revenue_neutral_12cp]"
+shiftGWPosted,64.6,results/e30/cost_shift_by_pipeline.csv,"cost_shift_musd_per_yr[pipeline_gw=1.0, rate_basis=posted_2026]"
+sigmaMedOneHourHalf,0.87,results/e24/median_sigma_by_duration_and_share.csv,"duration 1, share 0.5"
+sigmaMedQuarterQuarter,0.12,results/e24/median_sigma_by_duration_and_share.csv,"duration 0.25, share 0.25"
+sigmaOneHourBattery,0.00,results/e33/summary.csv,median_sigma_1h_battery_1h
+sigmaOneHourQuarterBattery,0.44,results/e33/median_sigma_by_battery.csv,"battery_h 0.25, duration 1.0"
+sigmaShareHalfHourHalf,0.08,results/e24/share_sigma_ge_0p9_by_duration_and_share.csv,"duration 0.5, share 0.5"
+sigmaShareOneHourFull,0.84,results/e24/share_sigma_ge_0p9_by_duration_and_share.csv,"duration 1, share 1"
+sigmaShareOneHourHalf,0.31,results/e24/share_sigma_ge_0p9_by_duration_and_share.csv,"duration 1, share 0.5"
+sigmaShareTwoHourHalf,0.84,results/e24/share_sigma_ge_0p9_by_duration_and_share.csv,"duration 2, share 0.5"
+summerWinterMax,0.48,results/e27/easiur_seasonal_by_site.csv,"max summer_to_winter, ozone areas"
+summerWinterMed,0.41,results/e27/easiur_seasonal_by_site.csv,"median summer_to_winter, ozone areas"
+thermalShareP95,15,results/e24/h11_decision.csv,p95_thermal_share_of_demand_at_0p5h x 100
+titleVBexar,7,results/e22/title_v_data_centers.csv,county == Bexar
+titleVFloorGW,3.12,results/e22/title_v_data_centers.csv,sum backup_mw_floor / 1000
+titleVGenerators,"1,791",results/e22/title_v_data_centers.csv,sum generators
+titleVLinked,8,results/e22/title_v_data_centers.csv,census_facility notna
+titleVPermits,13,results/e22/title_v_data_centers.csv,rows (distinct permits)
+titleVWithCount,10,results/e22/title_v_data_centers.csv,generators notna
+twinCampuses,9,results/e24/h11_decision.csv,campuses
+uriAvoided20,601,results/e26/uri_replay_summary.csv,"avoided_shed_mwh_mean[fleet=20GW, model=EASIUR, rule=pro_rata] x 0.001"
+uriAvoided20Share,60,results/e26/uri_replay_summary.csv,"avoided_shed_mwh_mean[fleet=20GW, model=EASIUR, rule=pro_rata] x 0.000100021"
+uriDpmEasiurDw,119,results/e26/uri_replay_summary.csv,"damages_per_avoided_mwh[fleet=71GW, model=EASIUR, rule=damage_weighted]"
+uriDpmEasiurPr,167,results/e26/uri_replay_summary.csv,"damages_per_avoided_mwh[fleet=71GW, model=EASIUR, rule=pro_rata]"
+uriDpmEpaDw,439,results/e26/uri_replay_summary.csv,"damages_per_avoided_mwh[fleet=71GW, model=EPA-BPT-ICE, rule=damage_weighted]"
+uriDpmEpaPr,526,results/e26/uri_replay_summary.csv,"damages_per_avoided_mwh[fleet=71GW, model=EPA-BPT-ICE, rule=pro_rata]"
+uriDpmInmapDw,212,results/e26/uri_replay_summary.csv,"damages_per_avoided_mwh[fleet=71GW, model=InMAP-ISRM, rule=damage_weighted]"
+uriDpmInmapPr,333,results/e26/uri_replay_summary.csv,"damages_per_avoided_mwh[fleet=71GW, model=InMAP-ISRM, rule=pro_rata]"
+uriShedMax,"20,000",results/e25/uri_load_shed_hourly.csv,max hourly mean MW
+uriShedTWh,1.00,results/e25/uri_load_shed_hourly.csv,sum hourly mean MW / 1e6

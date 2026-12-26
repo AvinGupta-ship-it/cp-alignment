@@ -1,6 +1,7 @@
 """cpalloc: clause-traceable coincident-peak transmission cost allocation."""
 
 from cpalloc.allocate import Allocation, allocate, dsp_billing_demand, postage_stamp_rate
+from cpalloc.calendars import federal_holidays, nerc_holidays
 from cpalloc.determinants import coincident_demand, coincident_demand_range, ncp
 from cpalloc.errors import (
     CpallocError,
@@ -54,6 +55,7 @@ __all__ = [
     "cp_charge",
     "dsp_billing_demand",
     "expected_density",
+    "federal_holidays",
     "llmbd_expansion",
     "llmbd_new_interconnection",
     "llmbd_ncp_density",
@@ -61,6 +63,7 @@ __all__ = [
     "load_cp",
     "load_floor",
     "ncp",
+    "nerc_holidays",
     "peakset_from_starts",
     "perfect_foresight_density",
     "postage_stamp_rate",

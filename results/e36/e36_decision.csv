@@ -1,0 +1,10 @@
+,value
+criterion,reproduced days and hours match the published 5CP in every year
+years,5
+peaks_matched,23
+peaks_published,25
+days_matched,24
+peaks_matched_federal_calendar,24
+days_matched_federal_calendar,25
+median_abs_mw_difference_pct,0.6441465547622371
+decision,not met

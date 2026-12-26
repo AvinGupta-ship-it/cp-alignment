@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage{mathpazo}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[authoryear,round]{natbib}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[section]{placeins}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Facility-side flexibility, emergency curtailment and air quality: technical note},pdfauthor={Avin Gupta}}
+\input{../generated/values_txdc.tex}
+\newcommand{\pct}{\,\%}
+\newcommand{\ci}[2]{[#1, #2]}
+\graphicspath{{../figures/}}
+
+\title{Facility-side flexibility, emergency curtailment and air-quality damages of Texas
+colocation data centers: technical note}
+\author{Avin Gupta}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Purpose}
+
+This note summarizes the methods, validation and central results of the extension program
+specified in \texttt{EXTENSION\_MANUAL.md}. It records each prespecified hypothesis and its
+outcome (Table~\ref{tab:h}). Full treatments are in three manuscripts: the flagship analysis of
+what responds and at what cost, a data descriptor for the public-record inventory, and an
+analysis of co-located load under 12CP.
+
+\section*{Methods in brief}
+
+\begin{description}[leftmargin=0pt]
+\item[Instruments.] Eight instruments encoded from statute, rule, order and notice
+(\texttt{specs/instruments}), each field tied to the large-load register.
+\item[Inventory.] Four public record systems linked into \V{hNineFacilities} facilities;
+\V{titleVPermits} Title~V data center permits with at least \V{titleVFloorGW}~GW of permitted
+backup.
+\item[Campus twins.] Published IT capacity and engines for nine campuses, stated envelopes for
+the rest; combustion share $\sigma$ by instruction size and duration.
+\item[Events.] \V{episodes} reserve-shortage episodes from PRC by SCED run, 2015--2025, with the
+EEA trigger schedule; February~2021 load-shed directives by minute.
+\item[Replay.] 2,000 Monte Carlo draws of a public-record fleet; pro rata, damage-weighted and
+cleanest-technology rules; fuel limits for February~2021.
+\item[Damages.] EASIUR, InMAP and EPA benefit-per-ton values with native valuation, 2024 dollars.
+\item[Near field.] AERMOD 26135 with ARM2 and PRIME downwash for a 68-engine archetype campus in
+shortage hours, Dallas--Fort Worth and San Antonio meteorology, 2015--2023.
+\item[Co-location.] Thad Hill unit output at 33 reconstructed 12CP windows from ERCOT 60-day
+SCED disclosures, reconciled with EIA-923.
+\item[Substitutes.] Batteries of 0.25 to 4~h of facility demand added to each campus draw; gross
+cost from the 2024 installed cost of four-hour utility-scale systems.
+\item[Robustness.] H12 and H15 recomputed under seven one-at-a-time alternatives (stack height,
+EPA pairings, common VSL, all engines uncontrolled, all at Tier~2, a 2,500~MW replay target).
+\item[Portability.] PJM's summer five coincident peaks encoded as a \texttt{cpalloc} rule and
+selected from EIA-930 hourly demand for 2022--2026.
+\end{description}
+
+\section*{Validation}
+
+AERMOD and BPIP-PRIME compiled from source reproduce EPA's reference outputs (maximum relative
+difference below $10^{-6}$). Every declared emergency in the PRC era coincides with a catalog
+episode below the EEA1 trigger. Thad Hill SCED output matches EIA-923 net generation within
+1\pct{} (\V{reconAug}\pct{} and \V{reconApr}\pct). InMAP lookups use the grid projection and
+cell bounds because the archive's centroid columns are offset (root-mean-square
+\V{inmapCentroidRms}~km). Propositions P10--P14 are checked by property tests (at least
+$10^4$ cases for each randomized property) and by negative controls in which each must reduce to
+a trivial answer (\texttt{docs/specs/EXTENSION\_FRAMEWORK.md}, \S7).
+
+\section*{Central results}
+
+\begin{itemize}
+\item Operator-only curtailment is combustion beyond about two hours: \V{sigmaShareTwoHourHalf}
+of draws reach $\sigma \ge 0.9$ at two hours for a half-demand instruction, but only
+\V{sigmaShareHalfHourHalf} at 30~minutes (H11 not supported as stated).
+\item Damages per MWh: \$\V{dmgEasiurMed} (EASIUR), \$\V{dmgInmapMed} (InMAP), \$\V{dmgEpaMed}
+(EPA), medians over \V{censusLocated} sites. At most \V{hTwelveAMaxRatio} of VOLL in load-shed
+hours; above the real-time price in \V{hTwelveBInmap} (InMAP) and \V{hTwelveBEpa} (EPA) of
+pre-EEA2 site-intervals, \V{hTwelveBEasiur} under EASIUR.
+\item Fence line: modeled 1-hour NO$_2$ above 188~$\mu$g/m$^3$ beyond 75~m in
+\V{aerDfwPrimary75}\pct{} and \V{aerSatPrimary75}\pct{} of shortage hours.
+\item Deployment rules: damage-weighted dispatch cuts damages by \V{redInmap2} to
+\V{redEasiur71}\pct{} in spatially resolved models; \V{redEpa71}\pct{} with state-level values.
+\item Co-location: netting removes \V{fAll}\pct{} of a 400~MW load's 12CP determinant
+(\V{fShoulder}\pct{} in shoulder months), shifting \$\V{shift400Posted} million a year.
+\item Inventory: union recall \V{hNineUnion} on the known population; released as a documented
+partial inventory (H9 refuted).
+\item Substitutes: a quarter-hour battery brings $\sigma(1\,\text{h})$ below 0.7 in at least
+90\pct{} of draws at every campus, at a gross \$\V{batteryCostTen} per engine MWh avoided with
+ten deployment hours a year and \$\V{batteryCostMax} at the catalog's highest shortage frequency.
+\item Robustness: all \V{ablationsTotal} H12 and H15 decisions are unchanged under every
+alternative.
+\item Portability: the reproduced PJM selection matches \V{pjmDaysMatchedFed} of \V{pjmPeaks}
+published days and \V{pjmPeaksMatchedFed} day-hours with federal holidays excluded
+(\V{pjmDaysMatched} and \V{pjmPeaksMatched} with NERC holidays, the prespecified calendar, so
+the release criterion is \V{eThirtySixDecision}); the proxy differs from PJM's unrestricted
+load by a median \V{pjmMwDiff}\pct.
+\item Reported emissions: \V{eTwentyThreeRecords} inventory records at \V{eTwentyThreeSites}
+candidate sites imply at most \V{eTwentyThreeMaxMwh}~MWh of engine output a year at the Tier~2
+ceiling; where a permitted fleet is linked, the implied output is \V{eTwentyThreeLinkedHours}
+full-load hours or less.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\caption{Prespecified hypotheses and outcomes.}
+\label{tab:h}
+\small
+\input{../generated/tablex3.tex}
+\end{table}
+
+\section*{Claim boundaries}
+
+All results are model-conditioned replays and counterfactuals built from public records. None
+describes the actual operation, permit compliance or contracts of any company, and no
+concentration is measured.
+
+\end{document}

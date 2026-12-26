@@ -1,0 +1,14 @@
+id: colocation_curtailment
+name: Curtailment of net-metered co-located large loads
+legal_basis: PURA §39.169; 16 TAC §25.205; PUCT order on the Ensign–GOODNIT1 arrangement
+register: [LL-04, LL-07, LL-08, LL-09]
+status: in force; handled by the first version of ERCOT's Large Load Curtailment Manager
+trigger: curtailment conditions set in the arrangement's approval
+notice: per the approved arrangement
+duration: per the approved arrangement
+metered_quantity: net withdrawal of the co-located load
+counterparty: co-located load and host generator
+compensation: none; the Ensign order bars paid ERCOT demand response, ancillary services, ERS and TDSP load management
+eligible_resources: [tenant_it, cooling, storage, backup_engines, host_generator]
+emission_constraint: none specific to the instrument
+applies_to: new large loads net-metered with a generator registered stand-alone as of 1 September 2025

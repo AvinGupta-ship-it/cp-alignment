@@ -1,0 +1,14 @@
+id: llmbd
+name: Large-load minimum billing demand
+legal_basis: 16 TAC §25.192 (Project No. 58000)
+register: [LL-10, LL-15]
+status: adopted 17 December 2026
+trigger: annual floor on billing demand
+notice: not applicable
+duration: billing year
+metered_quantity: billing demand floored at a share of contracted peak demand and non-coincident peak
+counterparty: new large loads of 75 MW or more
+compensation: none; reduces the value of coincident-peak response (Proposition P11)
+eligible_resources: [tenant_it, cooling, storage, host_generator]
+emission_constraint: emergency engines may not be used for peak shaving (40 CFR 63.6640(f))
+applies_to: new interconnections of 75 MW or more
