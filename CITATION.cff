@@ -21,6 +21,7 @@ identifiers:
     description: Version 0.1.0
 license: BSD-3-Clause
 repository-code: "https://github.com/AvinGupta-ship-it/cp-alignment"
+url: "https://avingupta-ship-it.github.io/cp-alignment/"
 abstract: >-
   Three Python packages and study workflows on ERCOT's change from four to twelve coincident
   peaks (PUCT Project No. 58000) and on data center flexibility and backup generation in Texas.

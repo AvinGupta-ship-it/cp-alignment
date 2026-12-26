@@ -11,6 +11,8 @@ The "Methods" section records changes to the prespecified experiments.
 
 - Version 1.0.0 DOI (10.5281/zenodo.25650294) in `CITATION.cff`, the README and the
   documentation site.
+- Documentation site address (https://avingupta-ship-it.github.io/cp-alignment/) in the README, `CITATION.cff`, the MkDocs
+  configuration and each package's project URLs.
 
 ## [1.0.0] - 2026-12-26
 

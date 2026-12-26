@@ -19,6 +19,11 @@ dependencies = [
   "python-calamine>=0.3",
 ]
 
+[project.urls]
+Documentation = "https://avingupta-ship-it.github.io/cp-alignment/"
+Repository = "https://github.com/AvinGupta-ship-it/cp-alignment"
+Changelog = "https://github.com/AvinGupta-ship-it/cp-alignment/blob/main/CHANGELOG.md"
+
 [project.optional-dependencies]
 test = ["pytest>=8", "hypothesis>=6.100"]
 

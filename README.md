@@ -111,7 +111,7 @@ reference was confirmed.
 
 ## Documentation
 
-The documentation site is built from `docs/site` (`make docs`, or
+The documentation site is published at <https://avingupta-ship-it.github.io/cp-alignment/> and built from `docs/site` (`make docs`, or
 `mkdocs build -f docs/site/mkdocs.yml`): installation, guides with executed examples, methods and
 validation, the census atlas, the API reference and the API stability policy.
 

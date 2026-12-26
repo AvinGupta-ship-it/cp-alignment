@@ -1,6 +1,7 @@
 site_name: cp-alignment
 site_description: Coincident-peak allocation, large-load flexibility and data center backup in ERCOT
 site_author: Avin Gupta
+site_url: https://avingupta-ship-it.github.io/cp-alignment/
 repo_url: https://github.com/AvinGupta-ship-it/cp-alignment
 docs_dir: pages
 site_dir: ../../build/site
