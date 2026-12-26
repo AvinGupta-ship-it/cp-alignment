@@ -132,6 +132,8 @@ documentation site.
 - `Makefile` targets `data`, `experiments`, `paper`, `docs`, `test`, `check`, `hashes`,
   `check-hashes` and `release`; `tools/result_hashes.py` records the digests of all result tables
   in `results/RESULT_HASHES.txt`.
+- `.github/workflows/release.yml` builds the artifacts, tags the commit and publishes the
+  GitHub release for a given version, with notes from `.github/release-notes/`.
 - `tools/build_release.py` builds `dcatlas` and the census deposit bundle and digests the
   extension documents; CI builds wheels, installs them into a clean environment and runs the
   documentation examples.

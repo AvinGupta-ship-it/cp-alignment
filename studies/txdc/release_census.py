@@ -12,7 +12,7 @@ county.
 With ``--bundle DIR`` it also writes the deposit bundle (CSV, Parquet, GeoJSON, the permit table,
 a data dictionary and the coverage report) to DIR.
 
-Usage: python studies/txdc/release_census.py [--bundle dist/texas-dc-inventory-1.0.0]
+Usage: python studies/txdc/release_census.py [--bundle DIR] [--from-results]
 """
 
 from __future__ import annotations
@@ -68,7 +68,7 @@ def fill_counties(out: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
-def main() -> None:
+def build() -> pd.DataFrame:
     f = pd.read_parquet(ROOT / "data/interim/census/facilities_v1.parquet").reset_index(drop=True)
     out = pd.DataFrame(
         {
@@ -87,9 +87,24 @@ def main() -> None:
     path = ROOT / "results/e20/census_v1_facilities.csv"
     out.to_csv(path, index=False)
     print(path, len(out), int(out["lat"].notna().sum()))
+    return out
+
+
+def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--bundle", type=Path)
+    ap.add_argument(
+        "--from-results",
+        action="store_true",
+        help="bundle the released table in results/e20 instead of rebuilding it",
+    )
     args = ap.parse_args()
+    if args.from_results:
+        out = pd.read_csv(
+            ROOT / "results/e20/census_v1_facilities.csv", dtype={"county_fips": "string"}
+        )
+    else:
+        out = build()
     if args.bundle:
         bundle(out, args.bundle)
 

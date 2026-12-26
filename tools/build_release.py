@@ -65,7 +65,13 @@ def main() -> int:
         )
     bundle = out / "texas-dc-inventory"
     subprocess.run(
-        [sys.executable, str(root / "studies/txdc/release_census.py"), "--bundle", str(bundle)],
+        [
+            sys.executable,
+            str(root / "studies/txdc/release_census.py"),
+            "--bundle",
+            str(bundle),
+            "--from-results",
+        ],
         check=True,
         cwd=root,
     )

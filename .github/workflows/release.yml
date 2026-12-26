@@ -1,0 +1,50 @@
+name: Release
+
+# Builds the release artifacts and publishes a GitHub release for the version given, tagging the
+# commit the workflow runs on. Run it from the Actions tab ("Run workflow") on main.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release, without the leading v (must match the packages)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Check the version and the tag
+        run: |
+          for p in cpalloc cpflex dcatlas; do
+            grep -q "^version = \"$VERSION\"$" "packages/$p/pyproject.toml" || { echo "packages/$p is not at $VERSION"; exit 1; }
+          done
+          test -f ".github/release-notes/$VERSION.md" || { echo "no release notes for $VERSION"; exit 1; }
+          if git rev-parse -q --verify "refs/tags/v$VERSION" >/dev/null; then echo "tag v$VERSION exists"; exit 1; fi
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip build
+          python -m pip install -e packages/cpalloc -e packages/cpflex -e packages/dcatlas
+          python -m pip install pytest hypothesis matplotlib pyshp tabulate
+      - name: Test
+        run: python -m pytest -q packages
+      - name: Build artifacts
+        run: python tools/build_release.py --root . --out dist
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$VERSION" dist/* \
+            --target "$GITHUB_SHA" \
+            --title "cp-alignment $VERSION" \
+            --notes-file ".github/release-notes/$VERSION.md"
