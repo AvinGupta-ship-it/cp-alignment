@@ -139,7 +139,7 @@ def candidate_windows(
         if calendar is not None:
             years = range(int(local_starts.year.min()), int(local_starts.year.max()) + 1)
             holidays = set().union(*(calendar(y) for y in years))
-            candidate &= ~np.isin(local_starts.date, list(holidays))
+            candidate &= ~pd.Index(local_starts.date).isin(sorted(holidays))
     if rule.straddle == "exclude" and k > 1:
         last_month = (starts + (k - 1) * STEP).tz_convert(tz).month.to_numpy()
         candidate &= last_month == month
