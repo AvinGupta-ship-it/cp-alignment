@@ -108,7 +108,8 @@ The "Methods" section records changes to the prespecified experiments.
   decision unchanged).
 - `e28_aermod_rings.py` reports calm and missing hours and shares among modelable hours.
 - `paper/m3/si.tex` (supplement) and `studies/txdc/tables/si_tables.py`; `paper/outreach_x`
-  (one-page research summary).
+  (one-page research summary); `paper/oped_x` (op-ed draft for the researcher's decision);
+  extension entries in `paper/CITATION_CHECK.md`.
 - `release_census.py --bundle` writes the deposit bundle (CSV, Parquet, GeoJSON, permit table,
   data dictionary, coverage report).
 - Register PR-20 (AERMOD validation); source DS-50 (EPA SCRAM models; the raw manifest's model

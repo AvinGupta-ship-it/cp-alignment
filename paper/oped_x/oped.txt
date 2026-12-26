@@ -1,0 +1,53 @@
+When Texas calls on data center generators, it should choose which ones
+Avin Gupta
+During Winter Storm Fern in January, the federal government let ERCOT direct the backup
+generators of customers to run, even beyond their air permits, to keep the lights on. Months earlier,
+Senate Bill 6 gave ERCOT a standing version of the same power: new large loads, data centers
+among them, that hold enough backup to serve half their demand can be told to run it or to curtail
+during a grid emergency. Developers have told ERCOT they plan tens of gigawatts of on-site
+backup, most of it diesel. Texas is turning data center generators into a grid resource, and the rules
+for using it are still being written.
+I built models of what that resource is, using only public records: building registrations, air
+permits, emissions inventories, ERCOT’s operating data and EPA’s own air-quality tools. Three
+results stand out.
+First, the megawatts a data center gives back for more than an hour or two come from engines. In a
+colocation facility the company that receives ERCOT’s instruction controls the cooling, the batteries
+and the generators, but not its tenants’ servers. Batteries and a warming data hall can cover a few
+minutes. For an instruction to cut half of a campus’s demand for an hour, the median share
+supplied by combustion in my models is 0.87.
+Second, whether running those engines is worth it depends on when. When generators prevent
+rolling outages, the case is overwhelming: the health damages of their emissions, priced with three
+independent air-quality models, are at most 0.016 of the value Texas regulators place on lost
+electricity. Earlier in a reserve shortage, before ERCOT’s second emergency level, the comparison
+reverses under two of the three models: the health cost of a megawatt-hour from a diesel engine
+exceeds the market value of the electricity in most such intervals.
+Third, the air next to the engines matters. Using EPA’s regulatory dispersion model with the
+weather of every reserve shortage from 2015 to 2023, a campus running 68 large engines at once
+produces nitrogen dioxide above the federal one-hour standard beyond a 75-meter property line in
+86 % of those hours with Dallas–Fort Worth weather and 83 % with San Antonio weather, before
+counting the pollution already in the air. These are model results for a typical layout, not
+measurements at any site, but they say that directed deployment can concentrate exposure on the
+neighbors of the largest campuses.
+None of this argues against using backup generators in a true emergency. It argues for using them
+carefully, and the rules can do that at little cost.
+ERCOT should reserve directed deployment for imminent firm load shed. That is where the
+reliability value dwarfs the health cost, and where it is least in doubt that engine operation counts
+as emergency operation under federal rules.
+When engines are called, the order should follow damage per megawatt-hour. Public damage
+tables already rank every Texas county. In my replay of ERCOT’s shortage history, calling the
+least-damaging sites first delivers the same megawatts with 71 to 88 % less health damage than
+calling every site in proportion to its size.
+Every directed deployment should be published after the event: which sites ran, for how long and
+with which engines. Federal rules already require hour-meter records for many emergency engines;
+making them public would let regulators and neighbors check the trade-offs instead of guessing.
+
+Finally, Texas should pay for the alternatives. The instruments that pay large loads for flexibility
+exclude emergency engines, so the way to get batteries and flexible computing on the grid is to
+procure them. The demand management service the Public Utility Commission has proposed is the
+place to start.
+Texas has decided that data center backup is part of its reliability toolkit. The choice now is whether
+to use it as a blunt instrument or a precise one. The data to make it precise are already public.
+Avin Gupta is a student researcher in Texas. The models, data and code behind this piece are public at
+https://github.com/AvinGupta-ship-it/cp-alignment.
+
+

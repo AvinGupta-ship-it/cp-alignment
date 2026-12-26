@@ -34,3 +34,29 @@ issue and pages were compared with `references.bib`. Other sources were confirme
 | ghcnh | ncei.noaa.gov GHCNh product page | NOAA page |
 | cpalignment2026 | doi:10.5281/zenodo.25623600 | Zenodo record: Gupta; version v0.1.0; BSD 3-Clause; published 25 December 2026 |
 | kleinman2026 | Kleinman Center funded-project page (cited by URL in the research summary) | University of Pennsylvania page |
+
+## Extension documents (paper/m3, paper/m4, paper/m5, technical note, policy brief and outreach summary)
+
+Checked on 25 December 2026 by resolving each DOI against Crossref (journal articles) or the DOI
+resolver (data records) and by retrieving each URL.
+
+| Key | Identifier | Confirmed |
+|---|---|---|
+| cimorelli2005 | doi:10.1175/JAM2227.1 | Crossref: Cimorelli et al.; Journal of Applied Meteorology 44(5), 682–693 (2005) |
+| gilmore2019 | doi:10.1088/1748-9326/ab1ab5 | Crossref: Gilmore et al.; Environmental Research Letters 14(7), 074016 (2019) |
+| goodkind2019 | doi:10.1073/pnas.1816102116 | Crossref: Goodkind et al.; PNAS 116(18), 8775–8780 (2019) |
+| heo2016 | doi:10.1016/j.atmosenv.2016.04.026 | Crossref: Heo, Adams, Gao; Atmospheric Environment 137, 80–89 (2016) |
+| tessum2017 | doi:10.1371/journal.pone.0176131 | Crossref: Tessum, Hill, Marshall; PLOS ONE 12(4), e0176131 (2017) |
+| goodkind2019data | doi:10.5281/zenodo.3590127 | DOI resolves to Zenodo record 3590127 (InMAP ISRM marginal values, version 1.2.1) |
+| ou2019easiur | doi:10.23719/1503444 | DOI resolves to the EPA ScienceHub dataset record (catalog.data.gov) |
+| cpalignmentall | doi:10.5281/zenodo.25623599 | DOI resolves to the Zenodo concept record of this software |
+| chen2015colo | arXiv:1504.07308 | arXiv record |
+| han2024 | arXiv:2412.06288 | arXiv record |
+| brattle2024 | Brattle VOLL study PDF | URL retrieved (PDF); filed in PUCT Project No. 55837 |
+| cole2025battery | NREL/TP-6A40-93281 | Report read at docs.nrel.gov through an extraction service (the host refused direct download from the build environment); Table 2 base-year value |
+| atb2025battery | NREL 2025 ATB page | URL retrieved |
+| epa2024bpt, epaap42, epa2026aermod, epa2026aermet | EPA documents | URLs retrieved (PDF) |
+| ercot2026dc, ercoturi2021, ercotnp6792, nprr1176, doe202c2026 | ERCOT documents and pages | URLs retrieved |
+| puct2026 | PUCT Project No. 58000, Item 89 | PUCT Interchange filing retrieved (PDF) |
+| sb6 | SB 6 enrolled text | Texas Legislature Online page retrieved |
+| tceqfop | TCEQ permit pages | URL retrieved; documents named by project number under the public-notice path |

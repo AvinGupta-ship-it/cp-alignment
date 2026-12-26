@@ -35,6 +35,7 @@ DOCUMENTS = (
     "paper/technical_note_x/technical_note.pdf",
     "paper/policy_brief_x/policy_brief.pdf",
     "paper/outreach_x/outreach_summary.pdf",
+    "paper/oped_x/oped.pdf",
     "docs/public_api.txt",
 )
 

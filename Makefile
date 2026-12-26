@@ -72,6 +72,7 @@ paper:
 	for d in technical_note technical_note_x; do (cd paper/$$d && latexmk -pdf technical_note.tex) || exit 1; done
 	for d in policy_brief policy_brief_x; do (cd paper/$$d && latexmk -pdf policy_brief.tex) || exit 1; done
 	for d in outreach outreach_x; do (cd paper/$$d && latexmk -pdf outreach_summary.tex) || exit 1; done
+	cd paper/oped_x && latexmk -pdf oped.tex && pdftotext oped.pdf oped.txt
 
 docs:
 	$(PY) tools/docs_assets.py
