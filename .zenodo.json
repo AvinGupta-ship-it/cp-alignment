@@ -1,7 +1,7 @@
 {
-  "title": "cp-alignment: coincident-peak transmission allocation and large-load flexibility in ERCOT (cpalloc and cpflex)",
+  "title": "cp-alignment: coincident-peak allocation, large-load flexibility and data center backup in ERCOT (cpalloc, cpflex and dcatlas)",
   "upload_type": "software",
-  "description": "Two Python packages and a study workflow for ERCOT's change from four to twelve coincident peaks (PUCT Project No. 58000). cpalloc implements rule-specified coincident-peak and non-coincident-peak billing determinants, large-load minimum billing demands and revenue-reconciled allocation of transmission cost. cpflex implements information-constrained curtailment decisions by large flexible loads, recomputation of system peaks under aggregate response, alignment of induced reductions with grid stress, and cost incidence. The archive includes the prespecified experiments, result tables, figures and manuscript sources.",
+  "description": "Three Python packages and study workflows on ERCOT's change from four to twelve coincident peaks (PUCT Project No. 58000) and on data center flexibility and backup generation in Texas. cpalloc implements rule-specified coincident-peak and non-coincident-peak billing determinants (ERCOT 4CP and 12CP, PJM summer 5CP), large-load minimum billing demands and revenue-reconciled allocation of transmission cost. cpflex implements information-constrained curtailment decisions by large flexible loads, aggregate response, colocation campus response attribution, emergency event catalogs and deployment replays, regional damage models, AERMOD tooling and the netting algebra of co-located load. dcatlas assembles a public-record census of data centers with provenance, entity resolution and multiple-systems coverage estimates. The archive includes the prespecified experiments, result tables, figures, manuscript sources and the Texas data center inventory (version 1).",
   "creators": [
     {
       "name": "Gupta, Avin",
@@ -16,6 +16,10 @@
     "12CP",
     "demand response",
     "data centers",
-    "minimum billing demand"
-  ]
+    "minimum billing demand",
+    "backup generation",
+    "air quality",
+    "AERMOD"
+  ],
+  "version": "1.0.0"
 }

@@ -1,10 +1,19 @@
 # Changelog
 
 Release notes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions
-follow semantic versioning; the public APIs of `cpalloc` and `cpflex` will be frozen at 1.0.0.
+follow semantic versioning. From 1.0.0 the public APIs of `cpalloc`, `cpflex` and `dcatlas` are
+the names in `docs/public_api.txt` (see the documentation's API stability page).
 The "Methods" section records changes to the prespecified experiments.
 
 ## [Unreleased]
+
+## [1.0.0] - 2026-12-26
+
+First stable release. Adds the `dcatlas` census package, the Texas data center extension
+(instrument register, campus response attribution, emergency event catalog and deployment
+replay, three-model damage ensemble, AERMOD near-field study, co-location netting, census
+version 1) with experiments E19-E36 and manuscripts M3-M5, freezes the public API, and adds the
+documentation site.
 
 ### Added
 
@@ -139,7 +148,8 @@ The "Methods" section records changes to the prespecified experiments.
 
 ### Migration from 0.1.0
 
-- New package `dcatlas`; install it alongside `cpalloc` and `cpflex`.
+- New package `dcatlas`; install it alongside `cpalloc` and `cpflex`. `cpflex` 1.0.0 requires
+  `cpalloc` 1.0.0 or later.
 - `cpalloc.CoincidentPeakRule.rate` may be `None`; code that read rate fields unconditionally
   should check for it. Existing rule files load unchanged.
 - `cpalloc` rule specifications accept `peak_selection.scope`, `peaks_per_period`,

@@ -4,14 +4,14 @@ build-backend = "hatchling.build"
 
 [project]
 name = "cpflex"
-version = "0.1.0"
+version = "1.0.0"
 description = "Information-constrained flexible-load decisions, endogenous coincident-peak recomputation, incentive-stress alignment and cost incidence under coincident-peak transmission allocation"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "BSD-3-Clause"
 authors = [{ name = "Avin Gupta" }]
 dependencies = [
-  "cpalloc>=0.1.0",
+  "cpalloc>=1.0.0",
   "numpy>=2.1",
   "pandas>=2.2",
   "pyarrow>=17",
