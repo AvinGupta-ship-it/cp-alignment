@@ -7,6 +7,11 @@ The "Methods" section records changes to the prespecified experiments.
 
 ## [Unreleased]
 
+### Added
+
+- Version 1.0.0 DOI (10.5281/zenodo.25650294) in `CITATION.cff`, the README and the
+  documentation site.
+
 ## [1.0.0] - 2026-12-26
 
 First stable release. Adds the `dcatlas` census package, the Texas data center extension

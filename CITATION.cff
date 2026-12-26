@@ -14,6 +14,9 @@ identifiers:
     value: 10.5281/zenodo.25623599
     description: Concept DOI, resolving to the latest version
   - type: doi
+    value: 10.5281/zenodo.25650294
+    description: Version 1.0.0
+  - type: doi
     value: 10.5281/zenodo.25623600
     description: Version 0.1.0
 license: BSD-3-Clause

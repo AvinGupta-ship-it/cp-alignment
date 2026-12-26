@@ -174,7 +174,8 @@ and `dist/environment.txt`. Citation metadata are in `CITATION.cff` and
 
 The software and study workflow are archived on Zenodo. To cite all versions, use
 doi:[10.5281/zenodo.25623599](https://doi.org/10.5281/zenodo.25623599), which resolves to the
-latest version (currently 1.0.0); version 0.1.0 is
+latest version. Version 1.0.0 is
+doi:[10.5281/zenodo.25650294](https://doi.org/10.5281/zenodo.25650294) and version 0.1.0 is
 doi:[10.5281/zenodo.25623600](https://doi.org/10.5281/zenodo.25623600). `CITATION.cff` holds the
 same metadata in machine-readable form.
 

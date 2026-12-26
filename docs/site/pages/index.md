@@ -26,7 +26,9 @@ repository; the manuscripts are generated from those result files.
 
 Cite the software through its Zenodo concept record,
 [doi:10.5281/zenodo.25623599](https://doi.org/10.5281/zenodo.25623599), which resolves to the
-latest version. `CITATION.cff` in the repository holds the full metadata.
+latest version. Version 1.0.0 is
+[doi:10.5281/zenodo.25650294](https://doi.org/10.5281/zenodo.25650294). `CITATION.cff` in the
+repository holds the full metadata.
 
 ## Scope
 
