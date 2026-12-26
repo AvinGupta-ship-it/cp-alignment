@@ -56,7 +56,7 @@ def official_calculations(root: Path) -> tuple[dict[int, FourCPCalculation], lis
     for f in candidate_files(root):
         try:
             parsed.append(parse_4cp_calculation(f))
-        except (ParseError, ValueError, KeyError) as exc:
+        except (ParseError, ValueError, KeyError, zipfile.BadZipFile, OSError) as exc:
             failures.append({"file": f.name, "reason": str(exc)[:200]})
     return choose_final(parsed), failures
 

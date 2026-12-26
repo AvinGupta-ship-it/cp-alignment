@@ -32,9 +32,10 @@ def test_greedy_matches_lp_and_beats_pro_rata(case: tuple[list[Site], float]) ->
     g, lp, pr = damage_weighted(sites, req), lp_optimal(sites, req), pro_rata(sites, req)
     for a in (g, lp, pr):
         assert sum(a.mw.values()) == pytest.approx(req, abs=1e-6)
-        assert all(-1e-9 <= a.mw[s.name] <= s.cap_mw + 1e-6 for s in sites)
-    # HiGHS meets the equality constraint to its primal feasibility tolerance (1e-7 MW), so
-    # the LP objective may differ from the exact greedy value by that much times the damage.
+        assert all(-1e-6 <= a.mw[s.name] <= s.cap_mw + 1e-6 for s in sites)
+    # HiGHS meets the constraints to its primal feasibility tolerance (1e-7 MW), so bounds hold
+    # to that tolerance and the LP objective may differ from the exact greedy value by that
+    # much times the damage.
     tol = 1e-6 * max([1.0, *(s.damage_usd_per_mwh for s in sites)])
     assert g.damage_usd_per_h == pytest.approx(lp.damage_usd_per_h, rel=1e-7, abs=tol)
     assert g.damage_usd_per_h <= pr.damage_usd_per_h + 1e-4
